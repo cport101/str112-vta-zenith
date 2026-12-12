@@ -11,7 +11,7 @@ Library use::
     print(report.diagnosis.zenith.zenith_deg)
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 from .bands import BandSpec, band_spec, parse_band
 from .geometry import ArmGeometry, geometry_from_alignment

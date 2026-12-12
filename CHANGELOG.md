@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1 — 2026-12-12
+
+### Changed
+- CI tests on Python 3.10 and 3.13. GitHub's Ubuntu 26.04 runners have no Python 3.9 build.
+- The minimum Python version is now 3.10 (`requires-python`, ruff `target-version`, README badge).
+- The CI actions moved to Node 24 releases: `actions/checkout@v5` and `actions/setup-python@v6`.
+- Code changes asked for by ruff under 3.10: `zip(..., strict=True)` and `itertools.pairwise`. Results are unchanged.
+
+### Documentation
+- The README and LICENSE now credit **Balle Clorin ("ersol")** as the original author of the VTA analyzer script this package is derived from, with a link to the [Audio Science Review thread](https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496).
+- A notice says the original code is used under ASR's stated free-use policy for code posted on the forum.
+
 ## 1.0.0 — 2026-12-12
 
 First release. Reworked from VTA Analyzer REV-23 into a library and command-line tool.

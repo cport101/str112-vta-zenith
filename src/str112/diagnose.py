@@ -24,6 +24,7 @@ VTA (vertical bands)::
 
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import asdict, dataclass, field
 
@@ -209,7 +210,7 @@ def estimate_zenith(bands: list[BandResult], arm: ArmGeometry) -> ZenithEstimate
         slope_vs_geometry=slope,
         slope_sigma=slope_s,
         polarity_ok=polarity_ok,
-        residuals_deg={b.spec.label: float(v) for b, v in zip(lat, resid)},
+        residuals_deg={b.spec.label: float(v) for b, v in zip(lat, resid, strict=True)},
         zenith_joint_deg=zj,
         zenith_joint_sigma_deg=dzj,
         lr_fm_diff_deg=lr,
@@ -250,7 +251,7 @@ def _tracking_findings(bands: list[BandResult]) -> list[Finding]:
         groups.setdefault((b.spec.modulation, b.spec.f_low), []).append(b)
     for (mod, tone), grp in groups.items():
         ordered = sorted(grp, key=lambda b: b.spec.level_db)
-        for lo, hi in zip(ordered, ordered[1:]):
+        for lo, hi in itertools.pairwise(ordered):
             steps = (hi.spec.level_db - lo.spec.level_db) / 3.0
             expected = math.sqrt(2.0) ** steps
             for ch in ("L", "R"):

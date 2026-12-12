@@ -3,7 +3,7 @@
 **Set zenith and VTA on a phono cartridge from a WAV capture of the CBS STR-112 test record, with text reports that tell you what to adjust and by how much.**
 
 [![CI](https://github.com/cport101/str112-vta-zenith/actions/workflows/ci.yml/badge.svg)](https://github.com/cport101/str112-vta-zenith/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
 
@@ -69,7 +69,7 @@ The output is text only: an ASCII report for the terminal, Markdown for your cal
 
 ## Install
 
-Linux, Python 3.9 or newer.
+Linux, Python 3.10 or newer.
 
 ```bash
 sudo apt install libsndfile1           # soundfile's C library

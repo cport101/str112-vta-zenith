@@ -9,7 +9,7 @@ description = "VTA and zenith diagnostics for phono cartridges from CBS STR-112 
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Charles" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["numpy>=1.22", "scipy>=1.8", "soundfile>=0.12"]
 keywords = ["phono", "cartridge", "zenith", "VTA", "SRA", "IMD", "STR-112", "turntable", "REW"]
 classifiers = [

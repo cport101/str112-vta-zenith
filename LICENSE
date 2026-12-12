@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---------------------------------------------------------------------------
+
+Third-party notice
+
+Portions of this software (the signal chain and DSP in src/str112/dsp.py and
+src/str112/analysis.py) are derived from the VTA analyzer script by
+Balle Clorin ("ersol"), published on Audio Science Review in May 2026:
+
+  https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496
+
+That code is used under Audio Science Review's stated policy that code
+posted on the forum is free for public use.

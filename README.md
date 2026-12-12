@@ -269,7 +269,7 @@ tests/          pytest suite
 
 ## Credits and references
 
-- The signal chain and much of the DSP come from **VTA Analyzer REV-23** (original author: ersol, May 2026). It is a software version of **US Patent 4,359,768**, "Vertical tracking angle meter", by Abbagnaro and Gust (CBS Inc., 1982).
+- **Original author: Balle Clorin ("ersol").** The signal chain and much of the DSP come from his VTA analyzer script, posted on Audio Science Review in May 2026: ["Script for intermodulation distortion testing of vinyl playback, setting VTA, zenith etc. by test record"](https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496). This package is reworked from revision REV-23 of that script. It is a software version of **US Patent 4,359,768**, "Vertical tracking angle meter", by Abbagnaro and Gust (CBS Inc., 1982).
 - Band velocities, radii and θR = 16.5° are from **White, J. V. and Gust, D. A. (1979)**, the CBS STR-112 calibration paper.
 - The idea of setting zenith by minimising IMD across the record comes from J.R. Boisclair's WAM Engineering work (Wally Tools), discussed in [AnalogPlanet: "Stylus Zenith Angle"](https://www.analogplanet.com/content/stylus-zenith-angle-heretofore-neglected-set-parameter-considered).
 - B. B. Bauer's tracking-error IMD analysis is the basis of the FM-IM/AM-IM interpretation.
@@ -277,3 +277,5 @@ tests/          pytest suite
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The original code by Balle Clorin ("ersol") was published on [Audio Science Review](https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496). It is used here under ASR's stated policy that code posted on the forum is free for public use. The site's founder and administrator has said that this amounts to MIT-style terms.

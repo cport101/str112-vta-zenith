@@ -1,0 +1,291 @@
+{
+  "schema": "str112-vta-zenith/1",
+  "tool": "str112-vta-zenith",
+  "version": "1.0.0",
+  "created_utc": "2026-12-12T18:57:14Z",
+  "run_id": "20261212T-JICO",
+  "tag": "jico-vert400+6",
+  "arm": {
+    "effective_length_mm": 313.0,
+    "offset_deg": 17.4,
+    "overhang_mm": 13.0,
+    "name": "Kuzma Stogi REF 313, Baerwald (66/121 mm)",
+    "null_radii_mm": [
+      65.45875581969435,
+      121.7407801326159
+    ],
+    "vta_deg_per_mm": 0.18305360866799464
+  },
+  "options": {
+    "eq": "flat",
+    "rpm": 33.333,
+    "swap_channels": false,
+    "hta_sign": 1.0,
+    "theta_r_vertical_deg": 16.5,
+    "min_band_seconds": 4.0
+  },
+  "captures": [
+    {
+      "path": "STR-112_JICO.wav",
+      "sha256": "e6f4b7dc65a34a140ebede1456e6aa8ba833a1edc47c85d70288e8199b07d6c9",
+      "sample_rate_hz": 96000.0,
+      "duration_s": 28.45119791666667,
+      "channels": 2,
+      "peak_dbfs": -15.170193978259874,
+      "segments": [
+        {
+          "start_s": 0.5,
+          "end_s": 27.5,
+          "modulation": "vertical",
+          "tone_hz": 400,
+          "level_dbfs": -17.31662097034936,
+          "band": "vert400+6",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "spec": {
+        "modulation": "vertical",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+6dB",
+        "peak_vel": 0.0563,
+        "groove_radius_m": 0.114,
+        "theta_r_deg": 16.5,
+        "label": "vert400+6"
+      },
+      "source": "STR-112_JICO.wav",
+      "start_s": 0.5,
+      "end_s": 27.5,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 400.1756330631881,
+          "f_carrier_hz": 3959.8251816071092,
+          "speed_error_pct": 0.04390826579703244,
+          "low_tone_dbfs": -23.01546907878898,
+          "carrier_dbfs": -49.328023475387106,
+          "tone_ratio_db": 26.312554396598127,
+          "fm_inphase_hz": 82.5103876604242,
+          "fm_quadrature_hz": -2.9214899483062755,
+          "fm_sigma_hz": 3.4962567060196807,
+          "angle_deg": 24.145364927391704,
+          "angle_error_deg": 7.645364927391704,
+          "angle_sigma_deg": 0.3073991313922875,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 1.4587630318325027,
+          "am_phase_deg": -85.10918381340734,
+          "fm_im_pct": 10.364446889610898,
+          "am_im_pct": 0.7293815159162513,
+          "imd_pct": 13.97935128104387,
+          "sideband_asymmetry_db": -0.00950273567741533,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3559.1015496274363,
+              "pct": 9.79346324020871,
+              "dbc": -20.18127404924664
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4360.554267599687,
+              "pct": 9.804183572076898,
+              "dbc": -20.171771313569224
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3158.0030398229105,
+              "pct": 1.7357373502689397,
+              "dbc": -35.21031982234612
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4760.634899548355,
+              "pct": 0.5085226907631544,
+              "dbc": -45.873793273571366
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2757.2609035337805,
+              "pct": 0.18056673775925056,
+              "dbc": -54.867244962847366
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5161.149773928256,
+              "pct": 0.29041464080932944,
+              "dbc": -50.73962986257768
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -43.42077633570155,
+            "3": -56.231276227151426,
+            "4": -76.41819200442369,
+            "5": -91.67108195979881
+          },
+          "thd_pct": 0.6920678181014859,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 400.17563394997455,
+          "f_carrier_hz": 3959.8252558119625,
+          "speed_error_pct": 0.04390848749364906,
+          "low_tone_dbfs": -23.472894989277883,
+          "carrier_dbfs": -50.162394599826925,
+          "tone_ratio_db": 26.689499610549042,
+          "fm_inphase_hz": 76.58099217994281,
+          "fm_quadrature_hz": -12.136809637637082,
+          "fm_sigma_hz": 3.2465007785551663,
+          "angle_deg": 23.62191598256282,
+          "angle_error_deg": 7.121915982562822,
+          "angle_sigma_deg": 0.28775886709030196,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 1.4660096839763759,
+          "am_phase_deg": 87.35128086950328,
+          "fm_im_pct": 9.612493425850122,
+          "am_im_pct": 0.7330048419881879,
+          "imd_pct": 13.02570360015728,
+          "sideband_asymmetry_db": -0.6671565209462642,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3559.1021058143965,
+              "pct": 8.810852532417348,
+              "dbc": -21.099641350007985
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4360.554175920165,
+              "pct": 9.51427628074134,
+              "dbc": -20.43248482906172
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3158.0032429348466,
+              "pct": 1.1054213186709654,
+              "dbc": -39.12944328120966
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4760.6316447581385,
+              "pct": 0.44460094144884454,
+              "dbc": -47.04059244022571
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2757.255906767759,
+              "pct": 0.28096445343767945,
+              "dbc": -51.026972438366975
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5161.36517450773,
+              "pct": 0.13345962634023223,
+              "dbc": -57.493001908392564
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -41.93903327187524,
+            "3": -55.724260000373604,
+            "4": -80.38689028589812,
+            "5": -89.59557432040481
+          },
+          "thd_pct": 0.8165446243332063,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -177.67979547371758,
+      "lr_balance_db": 0.45742591048890446,
+      "angle_error_deg": 7.366385386378693,
+      "angle_sigma_deg": 0.21007662342475367,
+      "lr_angle_diff_deg": 0.5234489448288819,
+      "geometric_error_deg": null,
+      "identified_by": "auto",
+      "notes": []
+    }
+  ],
+  "diagnosis": {
+    "zenith": {
+      "n_bands": 0,
+      "radius_span_mm": 0.0,
+      "zenith_deg": null,
+      "zenith_sigma_deg": null,
+      "overhang_error_mm": null,
+      "overhang_sigma_mm": null,
+      "slope_vs_geometry": null,
+      "slope_sigma": null,
+      "polarity_ok": null,
+      "residuals_deg": {},
+      "zenith_joint_deg": null,
+      "zenith_joint_sigma_deg": null,
+      "lr_fm_diff_deg": null,
+      "lr_fm_diff_sigma_deg": null,
+      "method": "none"
+    },
+    "vta": {
+      "n_bands": 1,
+      "theta_r_deg": 16.5,
+      "vta_deg": 23.866385386378692,
+      "error_deg": 7.366385386378693,
+      "sigma_deg": 0.21007662342475367,
+      "tower_change_mm": -40.241683515451186,
+      "deg_per_mm": 0.18305360866799464,
+      "lr_diff_deg": 0.5234489448288819
+    },
+    "findings": [
+      {
+        "priority": 2,
+        "area": "vta",
+        "status": "CHECK",
+        "title": "VTA 23.87° (error +7.37° ± 0.21° vs θR 16.5°)",
+        "action": "The reading implies lowering the pivot 40 mm, beyond any tower range (±10 mm). Do not chase it: either the cartridge's built-in angle differs from the record's θR = 16.5°, or the capture EQ/phase is off. Keep this run as the baseline and use small tower steps (lower first) to minimise vertical FM-IM between runs.",
+        "evidence": "1 vertical band(s); L−R +0.52°.",
+        "confidence": "HIGH"
+      }
+    ],
+    "procedure": [
+      "Lift the arm and stop the platter before every mechanical adjustment.",
+      "The reading implies lowering the pivot 40 mm, beyond any tower range (±10 mm). Do not chase it: either the cartridge's built-in angle differs from the record's θR = 16.5°, or the capture EQ/phase is off. Keep this run as the baseline and use small tower steps (lower first) to minimise vertical FM-IM between runs.",
+      "After each small tower step, capture the vertical bands again and keep the setting with the lowest vertical FM-IM.",
+      "To measure zenith, capture the lateral bands (400 Hz and 200 Hz, +6 to +12 dB: they span 89–138 mm and let zenith and overhang be separated)."
+    ],
+    "limits": [
+      "No lateral bands analysed: zenith cannot be estimated.",
+      "Zenith and overhang both appear as a horizontal angle; they separate only with lateral bands at several radii.",
+      "VTA is the effective vertical angle (SRA, cantilever and arm together); it cannot be split into its parts.",
+      "Absolute angles depend on the record's θR and band data (White & Gust 1979); changes between runs are more reliable than absolute values.",
+      "Toe-in/toe-out direction is only right if the capture polarity is right.",
+      "L/R differences on lateral bands point to azimuth, stylus mounting or coil asymmetry, not to zenith."
+    ]
+  }
+}

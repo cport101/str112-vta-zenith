@@ -1,0 +1,18 @@
+line-length = 88
+target-version = "py39"
+
+[lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "D", "N", "PL", "RUF"]
+ignore = [
+  "D203", "D213",          # docstring layout: summary on first line
+  "N802", "N803", "N806",  # physics notation (F, R, V_low, theta_R) kept on purpose
+  "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917",  # long signal-chain functions
+  "PLR2004",               # physical thresholds are documented inline
+  "RUF001", "RUF002", "RUF003",  # intentional Unicode (θ, φ, µ, box drawing)
+]
+
+[lint.pydocstyle]
+convention = "numpy"
+
+[lint.per-file-ignores]
+"tests/*" = ["D", "PLC0415", "E501"]

@@ -1,0 +1,24 @@
+# Changelog
+
+## 1.0.0 — 2026-12-12
+
+First release. Reworked from VTA Analyzer REV-23 into a library and command-line tool.
+
+### Added
+- Zenith error from the lateral bands: measured horizontal angle minus the arm's geometric tracking error, fitted over radius, with an overhang check and a polarity check.
+- Arm geometry model (`ArmGeometry`) with Baerwald, Löfgren B and Stevenson presets; the default is the Kuzma Stogi REF 313 set-up.
+- REW-style IMD (d2L…d4H, RSS IMD %), split into FM-IM (angle) and AM-IM (tracing) by FM and AM demodulation.
+- Mistracking detection across band levels, with wall/anti-skate hints.
+- L−R horizontal-angle difference as a stylus/cantilever asymmetry check.
+- Content-based band finder for whole-side captures.
+- Inverse RIAA (magnitude and phase) via `--eq riaa`.
+- Findings with status and confidence, and an ordered corrective procedure.
+- ASCII, Markdown and JSON reports; file names that match the calibration-run layout.
+- Synthetic capture generator, `--self-test`, `--demo` and a pytest suite.
+
+### Kept from REV-23
+- Patent signal chain (FM discriminator, square-wave reference, chopper and LPF), tone-frequency detection, coherent lock-in, the angle formula and the White & Gust band table.
+
+### Removed
+- All plotting and matplotlib. Output is text only.
+- Calibration mode (PEAK_VEL back-calculation) and Spyder USER SETTINGS; everything is a command-line option or a function argument.

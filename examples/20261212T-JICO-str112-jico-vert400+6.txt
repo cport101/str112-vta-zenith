@@ -1,0 +1,92 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║         CBS STR-112 · VTA & ZENITH REPORT · str112-vta-zenith 1.0.0          ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Run                        : 20261212T-JICO  (2026-12-12T18:57:14Z)         ║
+║  Capture                    : STR-112_JICO.wav  96000 Hz, 28.5 s, peak -15.2 ║
+║                               dBFS                                           ║
+║  Arm geometry               : Kuzma Stogi REF 313, Baerwald (66/121 mm)      ║
+║                               L 313.0 mm, offset 17.40°, overhang 13.00 mm,  ║
+║                               nulls 65.5/121.7 mm                            ║
+║  Capture EQ / speed         : flat / 33.333 rpm                              ║
+║  Bands analysed             : vert400+6                                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          DIAGNOSIS · WHAT TO ADJUST                          ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  [CHECK]  VTA 23.87° (error +7.37° ± 0.21° vs θR 16.5°)  (HIGH)              ║
+║           → The reading implies lowering the pivot 40 mm, beyond any tower   ║
+║             range (±10 mm). Do not chase it: either the cartridge's built-in ║
+║             angle differs from the record's θR = 16.5°, or the capture       ║
+║             EQ/phase is off. Keep this run as the baseline and use small     ║
+║             tower steps (lower first) to minimise vertical FM-IM between     ║
+║             runs.                                                            ║
+║             1 vertical band(s); L−R +0.52°.                                  ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  CORRECTIVE PROCEDURE                                                        ║
+║   1. Lift the arm and stop the platter before every mechanical adjustment.   ║
+║   2. The reading implies lowering the pivot 40 mm, beyond any tower range    ║
+║      (±10 mm). Do not chase it: either the cartridge's built-in angle        ║
+║      differs from the record's θR = 16.5°, or the capture EQ/phase is off.   ║
+║      Keep this run as the baseline and use small tower steps (lower first)   ║
+║      to minimise vertical FM-IM between runs.                                ║
+║   3. After each small tower step, capture the vertical bands again and keep  ║
+║      the setting with the lowest vertical FM-IM.                             ║
+║   4. To measure zenith, capture the lateral bands (400 Hz and 200 Hz, +6 to  ║
+║      +12 dB: they span 89–138 mm and let zenith and overhang be separated).  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              ZENITH · LATERAL BANDS (horizontal tracking angle)              ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  No lateral bands in this run: zenith not estimated.                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      VTA · VERTICAL BANDS (θR = 16.5°)                       ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Band        r mm   VTA L    VTA R    Error ± σ     Conf    IMD L / R %      ║
+║  vert400+6    114    24.15    23.62   +7.37 ± 0.21  MEDIUM  13.98 / 13.03    ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  VTA                        : 23.87°  (error +7.37° ± 0.21°)                 ║
+║  Tower change               : -40.2 mm  (0.183°/mm; − = lower the pivot)     ║
+║  L−R VTA                    : +0.52°                                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    IMD DETAIL (REW-style, dBc re carrier)                    ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Band       Ch IMD %   d2L   d2H   d3L   d3H FM-IM% AM-IM%    H2    H3  THD% ║
+║  vert400+6  L 13.98 -20.2 -20.2 -35.2 -45.9  10.36   0.73 -43.4 -56.2  0.69  ║
+║             R 13.03 -21.1 -20.4 -39.1 -47.0   9.61   0.73 -41.9 -55.7  0.82  ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  IMD % = RSS of sidebands n=1…3 over carrier. FM-IM = part explained by the  ║
+║    tracking angle; AM-IM = tracing/amplitude part. Hn = harmonics of the low ║
+║    tone.                                                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              MEASUREMENT DETAIL                              ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Band       Ch f_low Hz f_car Hz  Speed %  Tone/car dB  F_in Hz  F_quad  SNR ║
+║  vert400+6  L   400.18  3959.83   +0.04        26.3   +82.51   -2.92    27   ║
+║             R   400.18  3959.83   +0.04        26.7   +76.58  -12.14    27   ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  vert400+6: STR-112_JICO.wav 0.5–27.5 s (auto); L/R phase -178°, balance     ║
+║      +0.46 dB                                                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          WHAT THIS RUN CANNOT TELL                           ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  • No lateral bands analysed: zenith cannot be estimated.                    ║
+║  • Zenith and overhang both appear as a horizontal angle; they separate only ║
+║    with lateral bands at several radii.                                      ║
+║  • VTA is the effective vertical angle (SRA, cantilever and arm together);   ║
+║    it cannot be split into its parts.                                        ║
+║  • Absolute angles depend on the record's θR and band data (White & Gust     ║
+║    1979); changes between runs are more reliable than absolute values.       ║
+║  • Toe-in/toe-out direction is only right if the capture polarity is right.  ║
+║  • L/R differences on lateral bands point to azimuth, stylus mounting or     ║
+║    coil asymmetry, not to zenith.                                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝

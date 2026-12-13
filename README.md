@@ -144,6 +144,7 @@ For capture settings, see [docs/CAPTURE.md](docs/CAPTURE.md).
 | `--demo` | | Analyse a **synthetic** side generated in software, with planted errors (`--demo-zenith`, `--demo-vta-error`). No recording is involved, and the report says so. |
 | `--self-test` | | Inject known errors into a synthetic side, check they're read back within 0.1°, and exit. |
 | `--list-bands` | | Print the STR-112 band table and exit. |
+| `--info` | | Print the version, credits (including the original script by Balle Clorin), references and licence, and exit. |
 
 Exit codes: `0` success, `1` self-test failed, `2` bad arguments or no band found.
 

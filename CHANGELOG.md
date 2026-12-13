@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 — 2026-12-13
+
+### Added
+- `str112 --info` prints the version, credits, references and licence. The credits thank Balle Clorin ("ersol") for his inspirational "Script for intermodulation distortion testing of vinyl playback, setting VTA, Zenith etc by test record", with a link to the Audio Science Review thread. The analysis reports still don't name him; only `--info` does.
+
 ## 1.2.1 — 2026-12-13
 
 ### Documentation

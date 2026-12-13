@@ -11,7 +11,7 @@ Library use::
     print(report.diagnosis.zenith.zenith_deg)
 """
 
-__version__ = "1.2.1"
+__version__ = "1.3.0"
 
 from .bands import BandSpec, band_spec, parse_band
 from .config import Config, ConfigError, load_config

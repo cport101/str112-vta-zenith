@@ -6,6 +6,7 @@ Pseudo-code::
 
     main(argv):
         args = parse(argv)
+        if --info:       print version, credits and licence, exit
         if --list-bands: print table, exit
         if --self-test:  synthetic side with known errors → check, exit
         arm  = geometry from --alignment or --arm-length/--offset/--overhang
@@ -49,6 +50,7 @@ examples:
   str112 side_b.wav --actions-only          only the adjustments and the procedure
   str112 --demo --demo-zenith 0.8           SYNTHETIC side with planted errors (no WAV)
   str112 --list-bands                       STR-112 band table
+  str112 --info                             version, credits and licence
 """
 
 
@@ -146,6 +148,11 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument(
         "--list-bands", action="store_true", help="print the band table and exit"
     )
+    g.add_argument(
+        "--info",
+        action="store_true",
+        help="print version, credits and licence, and exit",
+    )
     return p
 
 
@@ -215,6 +222,43 @@ def parse_inputs(args: argparse.Namespace, theta_r_vertical: float) -> list:
     return out
 
 
+ORIGINAL_SCRIPT_URL = (
+    "https://www.audiosciencereview.com/forum/index.php?threads/s"
+    "cript-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496"
+)
+
+
+def info_text() -> str:
+    """Return the ``--info`` text: version, credits, references and licence.
+
+    This is the only place in the program output that names the original
+    author; the analysis reports do not.
+    """
+    return "\n".join(
+        [
+            f"str112-vta-zenith {__version__}",
+            "VTA and zenith diagnostics from CBS STR-112 test-record captures.",
+            "",
+            "Credits",
+            '  With thanks to Balle Clorin ("ersol") for his inspirational',
+            "  'Script for intermodulation distortion testing of vinyl playback,",
+            "  setting VTA, Zenith etc by test record', published on Audio Science",
+            "  Review. This package is reworked from revision REV-23 of that script.",
+            f"  {ORIGINAL_SCRIPT_URL}",
+            "",
+            "References",
+            "  US Patent 4,359,768, Vertical tracking angle meter (Abbagnaro and Gust,",
+            "  CBS Inc., 1982).",
+            "  White, J. V. and Gust, D. A. (1979), CBS STR-112 calibration data.",
+            "",
+            "Licence",
+            "  MIT. Copyright (c) 2026 Charles. See LICENSE for the full text and",
+            "  the third-party notice.",
+            "  https://github.com/cport101/str112-vta-zenith",
+        ]
+    )
+
+
 def run_self_test(fs: float = 48000.0) -> bool:
     """Analyse a short synthetic side with known errors and check the readings.
 
@@ -250,6 +294,9 @@ def run_self_test(fs: float = 48000.0) -> bool:
 def main(argv: list[str] | None = None) -> int:
     """Run the command line. Returns the process exit code."""
     args = build_parser().parse_args(argv)
+    if args.info:
+        print(info_text())
+        return 0
     if args.list_bands:
         print(band_table_text())
         return 0

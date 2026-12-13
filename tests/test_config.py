@@ -144,3 +144,14 @@ def test_actions_only_from_config():
     assert cfg.actions_only
     args = build_parser().parse_args(["--no-actions-only"])
     assert effective_config(args).actions_only is False
+
+
+def test_info_credits_original_author(capsys):
+    assert main(["--info"]) == 0
+    out = capsys.readouterr().out
+    assert "Balle Clorin" in out and "audiosciencereview.com" in out and "MIT" in out
+
+
+def test_reports_do_not_name_original_author(capsys):
+    assert main(["--demo", "--format", "ascii,md,json"]) == 0
+    assert "Clorin" not in capsys.readouterr().out

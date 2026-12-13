@@ -194,3 +194,90 @@ The analyzer can't always tell which kind of capture it has. If the FM sits far 
 Confidence is `HIGH` when σ is under half the tolerance, `MEDIUM` under the tolerance, and `LOW` otherwise. A zenith from a single band is always `LOW`.
 
 `build_procedure` turns the `ACTION` findings into steps in the order they interact: lift the arm, set overhang, then zenith, then VTA, re-check VTF and azimuth, capture again, and stop once all results are within tolerance.
+
+## 12. Zenith sweep
+
+A single capture reads zenith from the FM of the carrier, and its accuracy depends on the band data (velocity, radius, θR) and on the capture polarity. A **sweep** adds deliberate, known changes: the cartridge is pivoted on one mounting screw while the other is moved a measured distance, captured at each position, and returned to its mark between steps. Because the change is known, the sweep measures its own scale, sign and repeatability, and it finds the IMD minimum without relying on the FM angle. `str112 --sweep` runs it; `src/str112/sweep.py` has the code.
+
+### Mount geometry
+
+Top view in the headshell, `x` forward (toward the stylus end), `y` toward the spindle:
+
+```text
+                 y (spindle side)
+                 ↑
+   inner screw ● (0, +s/2)
+                 │                      ● stylus (a, 0)
+                 │ ←── a ──→
+   outer screw ● (0, −s/2)              → x (forward, away from the pivot)
+
+   δ   movement at the moving screw (mm, along the slot)
+   φ = atan(δ / s)                     cartridge rotation; toe-in (+) turns the front toward the spindle
+   D = φ · (F_y, a)                    stylus displacement, F = fixed screw (F_y = +s/2 inner, −s/2 outer)
+   u = (cos β, −sin β)                 pivot → stylus direction in this frame (β = offset angle)
+   n = (sin β,  cos β)                 its normal
+   ΔL = D · u = φ (F_y cos β − a sin β)              effective length = overhang change
+   Δβ = φ − (D · n)/L = φ [1 − (F_y sin β + a cos β)/L]   offset change
+```
+
+With `s = 12.7 mm` (½-inch mount), a 0.1 mm step is `φ = 0.45°`. On the Kuzma 313 (β = 17.4°, L = 313 mm) with `a = 9.5 mm`:
+
+| Fixed screw | Moving screw, toe-in | ΔL per 0.1 mm | Δβ / φ |
+|---|---|---|---|
+| inner (recommended) | outer screw forward | +0.025 mm | 0.965 |
+| outer | inner screw back | −0.070 mm | 0.977 |
+
+Each step is analysed with the arm at `L + ΔL` and overhang `+ ΔL` (the pivot-to-spindle distance does not change), so the overhang shift does not leak into the zenith reading. `a` only enters ΔL and a ~3 % scale term; measure it on your cartridge if you can (`--stylus-forward`).
+
+### FM fit
+
+Toe-in by Δβ removes Δβ of needed toe-in, so each step's zenith reading is `z = c − Δβ`. A weighted line `z = c + m · Δβ` gives:
+
+- `c`, the zenith at the mark;
+- `m`, the **scale check**: −1 is expected. A positive slope means the in/out labels, the fixed screw or the capture polarity are wrong. A slope well away from −1 means the step was not what was intended, or the FM scale (band data, θR) is off; the fitted slope then corrects the result;
+- the best setting `Δβ* = −c / m` (the model slope −1 is used when the fitted one is not determined to ±0.15).
+
+The recommendation converts back: `φ* = Δβ* / (Δβ/φ)` and `δ* = s · tan φ*`, in mm at the moving screw, measured from the mark.
+
+### IMD fit
+
+To first order the AM and FM sidebands add in quadrature (`|A+F|² + |A−F|² = 2(A² + F²)`), so for each lateral band
+
+```text
+IMD_b² = AM_b² + κ_b² · HTA_b²        HTA_b = g_b + c − Δβ
+```
+
+is a parabola in Δβ with its minimum where `HTA_b = 0`, at `Δβ = g_b + c`. Subtracting the arm's geometric error `g_b` turns each band's IMD minimum into an independent zenith estimate. The small change of `g_b` from ΔL is included. These estimates are averaged and compared with the FM result.
+
+**Why IMD alone is not enough.** The minimum of the *mean* IMD over the played bands sits at `c + mean(g_b)`, not at `c`. It sets the cartridge to cancel the arm's tracking error at those radii as well as the zenith error. With B2 (138 mm, g = +0.82°) and B10 (100 mm, g = −0.72°) on the Kuzma 313 Baerwald, that pulls the result by about 0.2° (0.04 mm), and by more with an unbalanced set of bands. The sweep report shows this uncorrected minimum for comparison.
+
+### Drift and repeatability
+
+With two or more `base` captures, zenith and IMD are corrected for drift by linear interpolation between neighbouring base captures (in capture order), referred to their mean. The spread of the base captures (1σ) is the repeatability of putting the cartridge back on its mark. A step should move zenith by at least three times that; otherwise the report asks for larger steps.
+
+### Suggested sequence
+
+```text
+base → in δ → base2 → out δ → base3                 (5 captures, minimum)
+      → in 2δ → base4 → out 2δ → base5              (9 captures, most accurate)
+```
+
+- Steps on both sides of the mark, so the fit interpolates instead of extrapolating, and IMD has three or more positions for its parabola.
+- A base capture between every step, to measure repeatability and remove drift.
+- δ = 0.1 mm to start; 0.2 mm if base and base2 differ by more than a third of a step.
+- Tracks: B2–B5 and B10–B13 for the best result (the FM fit then also checks overhang and polarity), or B2 and B10 for a quick sweep.
+
+Pseudo-code:
+
+```text
+analyse_sweep(steps, arm, mount):
+    for each step (name, δ, files):
+        φ, Δβ, ΔL = mount.step(δ, arm)
+        report = analyse_captures(files, arm with L+ΔL, overhang+ΔL)
+        z, σ = report zenith;  IMD_b = mean(L, R) per lateral band
+    drift-correct z and IMD with the base captures
+    FM:  WLS z = c + m·Δβ                    → Δβ* = −c/m
+    IMD: per band  IMD_b² = p0 + p1·u + p2·u²  → u_b = −p1/(2 p2);  z_b = u_b − g_b
+    toe* = Δβ* / (Δβ/φ);  δ* = s·tan(toe*)
+    findings: sign, scale, repeatability vs step, range, FM vs IMD
+```

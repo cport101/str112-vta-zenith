@@ -20,6 +20,10 @@ Example (``examples/config_kuzma313_anna.json``)::
       "output": {"format": ["ascii", "md", "json"], "tag": "zenith"}
     }
 
+The optional ``mount`` section (``screw_spacing_mm``, ``fixed_screw``,
+``stylus_forward_mm``) describes how the cartridge is pivoted for a zenith
+sweep (``--sweep``).
+
 The arm can be given in one of three ways: ``offset_deg`` and
 ``overhang_mm``; ``alignment`` (baerwald, lofgren-b, stevenson); or
 ``null_radii_mm`` [inner, outer]. ``effective_length_mm`` is needed for the
@@ -50,6 +54,7 @@ from .geometry import (
     geometry_from_alignment,
     geometry_from_nulls,
 )
+from .sweep import CartridgeMount
 
 SCHEMA = "str112-config/1"
 FORMATS = ("ascii", "md", "json")
@@ -69,6 +74,7 @@ _SECTIONS = {
     "record": {"theta_r_vertical_deg"},
     "analysis": {"min_band_seconds"},
     "output": {"format", "out_dir", "tag", "actions_only"},
+    "mount": {"screw_spacing_mm", "fixed_screw", "stylus_forward_mm"},
 }
 
 
@@ -83,6 +89,8 @@ class Config:
     Attributes
     ----------
     arm : ArmGeometry
+    mount : CartridgeMount
+        How the cartridge is pivoted for a zenith sweep (``--sweep``).
     cartridge : dict
         Free-form cartridge attributes (name, stylus, VTF, notes...), copied
         into the reports.
@@ -102,6 +110,7 @@ class Config:
 
     arm: ArmGeometry = field(default_factory=ArmGeometry)
     cartridge: dict = field(default_factory=dict)
+    mount: CartridgeMount = field(default_factory=CartridgeMount)
     eq: str = "flat"
     rpm: float = 33.333
     swap_channels: bool = False
@@ -125,6 +134,11 @@ class Config:
                 "overhang_mm": round(self.arm.overhang_mm, 4),
             },
             "cartridge": dict(self.cartridge),
+            "mount": {
+                "screw_spacing_mm": self.mount.screw_spacing_mm,
+                "fixed_screw": self.mount.fixed_screw,
+                "stylus_forward_mm": self.mount.stylus_forward_mm,
+            },
             "capture": {
                 "eq": self.eq,
                 "rpm": self.rpm,
@@ -277,6 +291,27 @@ def config_from_dict(data: dict, source: str | None = None) -> Config:
             cfg,
             min_band_seconds=_num(
                 "analysis", "min_band_seconds", ana["min_band_seconds"]
+            ),
+        )
+    mnt = data.get("mount", {})
+    if mnt:
+        if "fixed_screw" in mnt and mnt["fixed_screw"] not in ("inner", "outer"):
+            raise ConfigError("mount.fixed_screw must be 'inner' or 'outer'")
+        d = CartridgeMount()
+        cfg = replace(
+            cfg,
+            mount=CartridgeMount(
+                _num(
+                    "mount",
+                    "screw_spacing_mm",
+                    mnt.get("screw_spacing_mm", d.screw_spacing_mm),
+                ),
+                mnt.get("fixed_screw", d.fixed_screw),
+                _num(
+                    "mount",
+                    "stylus_forward_mm",
+                    mnt.get("stylus_forward_mm", d.stylus_forward_mm),
+                ),
             ),
         )
     out = data.get("output", {})

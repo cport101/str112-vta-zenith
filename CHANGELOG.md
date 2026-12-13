@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 — 2026-12-13
+
+### Added
+- **Zenith sweep** (`--sweep`, `str112.sweep`): captures at known toe steps, made by pivoting the cartridge on one mounting screw and moving the other by a measured distance (inputs `base:f1.wav in0.1:f2.wav base2:f3.wav out0.1:f4.wav base3:f5.wav`).
+  - Mount geometry: each step becomes a rotation, an offset change and an overhang change. The overhang change is applied to the arm for that step.
+  - FM fit of zenith against the applied angle gives the zenith at the mark, a scale and sign check (slope, expected −1) and the best toe in mm at the moving screw.
+  - IMD fit: one parabola in IMD² per lateral band. Each band's minimum minus the arm's error at that radius gives a zenith estimate that is independent of the FM angle. The plain IMD minimum is shown for comparison.
+  - The base captures measure repeatability and remove drift. Findings cover the sign, the scale, a step that is too small for the repeatability, an optimum outside the swept range, and FM–IMD agreement.
+  - Reports in ASCII, Markdown and JSON (schema `str112-sweep/1`). They lead with the toe to set and end with the suggested positioning sequence.
+- `--sweep-plan` (with `--sweep-step`) prints the suggested positioning sequence. `--screw-spacing`, `--fixed-screw` and `--stylus-forward` options, plus a `mount` section in config files.
+- `--sweep-demo`: a **synthetic** 5-step sweep. Example reports are in `examples/20261213T-SWEEP-*`.
+- Docs: README "Zenith sweep", METHOD §12 (geometry, fits, why IMD alone misleads), CAPTURE, OUTPUT (sweep schema), API and LLM (a sweep task).
+- `tests/test_sweep.py`: mount geometry, step parsing, recovery of the toe with inner and outer pivots, drift, mislabelled steps, the CLI and the config.
+
 ## 1.4.0 — 2026-12-13
 
 ### Added

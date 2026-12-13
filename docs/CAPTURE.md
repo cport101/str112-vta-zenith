@@ -48,6 +48,22 @@ str112 side_b.wav --eq flat --format ascii,md,json \
 
 If REW is recording, stop the RTA first so it doesn't hold the device. Re-select the ART input in REW after idle periods, because it can revert to "Default Device".
 
+## A zenith sweep
+
+When a single capture's zenith reading needs confirming, or to set zenith by measured steps instead of by eye, run a sweep. Print the plan for your mount with `str112 --sweep-plan` (add `--fixed-screw outer` or `--sweep-step 0.2` as needed). In short:
+
+1. Mark the cartridge's position at both screws. The inner screw stays snug as the pivot; only the outer screw is loosened.
+2. Capture the same tracks at every position: B2–B5 and B10–B13 (play B1 → B13), or B2 and B10 for a quick sweep.
+3. Positions, named as you go: `base`, `in0.1`, `base2`, `out0.1`, `base3` (then `in0.2`, `base4`, `out0.2`, `base5` for the most accurate result). `in` is toe-in (front toward the spindle): with the inner screw fixed, the outer screw moves forward, away from the pivot.
+4. Measure each step with a feeler gauge or shim against a stop. Tighten both screws and lift the arm before every move.
+
+```bash
+str112 --sweep base:s1.wav in0.1:s2.wav base2:s3.wav out0.1:s4.wav base3:s5.wav \
+    --config ~/MISC/JSON/str112_rig.json --format md,json --out-dir RUN/analysis
+```
+
+Several files for one position are fine: give them the same step name, one after another (`base:b2.wav base:b10.wav`). The report gives the toe to set, in mm at the moving screw from the mark, and checks scale, sign, repeatability and the IMD minimum. See [METHOD.md §12](METHOD.md#12-zenith-sweep).
+
 ## A measurement session
 
 1. Clean the record and the stylus. Let the cartridge warm up with a few minutes of play: the calibration reports showed IMD drifting about 0.9 points between cold and warm sessions.

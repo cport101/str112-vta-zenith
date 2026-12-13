@@ -9,9 +9,12 @@ Pseudo-code::
         if --info:       print version, credits and licence, exit
         if --list-bands: print table, exit
         if --self-test:  synthetic side with known errors → check, exit
+        if --sweep-plan: print the positioning sequence, exit
         arm  = geometry from --alignment or --arm-length/--offset/--overhang
         inputs = [(path, band or None) for each positional]  # path@band allowed
         report = analyse_captures(inputs, arm, options)      # or demo audio
+        with --sweep: inputs are STEP:FILE[@BAND]; group by step →
+                      analyse_sweep(steps, arm, mount) → sweep report
         print ASCII (unless --quiet); write .txt/.md/.json to --out-dir
         exit 0, or 2 if no band was analysed
 """
@@ -34,6 +37,12 @@ from .config import parse_formats as _parse_formats
 from .geometry import ALIGNMENT_NULLS_MM, ArmGeometry, geometry_from_alignment
 from .report import render_ascii, render_json, render_markdown
 from .session import Options, analyse_captures
+from .sweep import CartridgeMount, SweepStep, analyse_sweep, group_steps, sweep_plan
+from .sweep_report import (
+    render_sweep_ascii,
+    render_sweep_json,
+    render_sweep_markdown,
+)
 from .synth import SyntheticTruth, side_audio
 
 _EXT = {"ascii": "txt", "md": "md", "json": "json"}
@@ -49,6 +58,9 @@ examples:
   str112 --config my_rig.json --write-config -   show the settings that would be used
   str112 side_b.wav --actions-only          only the adjustments and the procedure
   str112 --demo --demo-zenith 0.8           SYNTHETIC side with planted errors (no WAV)
+  str112 --sweep base:b1.wav in0.1:b2.wav base2:b3.wav out0.1:b4.wav base3:b5.wav
+                                            zenith sweep: toe steps at one screw
+  str112 --sweep-plan --sweep-step 0.1      suggested positioning sequence
   str112 --list-bands                       STR-112 band table
   str112 --info                             version, credits and licence
 """
@@ -134,6 +146,40 @@ def build_parser() -> argparse.ArgumentParser:
     )
     g.add_argument("--arm-name", default=None, help="label for reports")
 
+    g = p.add_argument_group("zenith sweep (cartridge pivoted on one screw)")
+    g.add_argument(
+        "--sweep",
+        action="store_true",
+        help="inputs are STEP:FILE[@BAND] with STEP base, base2, in0.1, out0.1 "
+        "(mm at the moving screw; in = toe-in); fit the best toe setting",
+    )
+    g.add_argument(
+        "--sweep-plan",
+        action="store_true",
+        help="print the suggested positioning sequence and exit",
+    )
+    g.add_argument(
+        "--sweep-step", type=float, default=0.1, help="step for --sweep-plan, mm"
+    )
+    g.add_argument(
+        "--screw-spacing", type=float, help="mounting screw spacing, mm (12.7)"
+    )
+    g.add_argument(
+        "--fixed-screw",
+        choices=("inner", "outer"),
+        help="screw that stays put (pivot); inner = spindle side (default inner)",
+    )
+    g.add_argument(
+        "--stylus-forward",
+        type=float,
+        help="stylus tip ahead of the screw line, mm (default 9.5)",
+    )
+    g.add_argument(
+        "--sweep-demo",
+        action="store_true",
+        help="analyse a SYNTHETIC 5-step sweep (zenith from --demo-zenith)",
+    )
+
     g = p.add_argument_group("checks")
     g.add_argument(
         "--demo",
@@ -205,6 +251,14 @@ def effective_config(args: argparse.Namespace) -> Config:
         "actions_only": args.actions_only,
     }
     cfg = replace(cfg, **{k: v for k, v in updates.items() if v is not None})
+    mount = {
+        "screw_spacing_mm": args.screw_spacing,
+        "fixed_screw": args.fixed_screw,
+        "stylus_forward_mm": args.stylus_forward,
+    }
+    mount = {k: v for k, v in mount.items() if v is not None}
+    if mount:
+        cfg = replace(cfg, mount=replace(cfg.mount, **mount))
     if args.format:
         cfg = replace(cfg, formats=_parse_formats(args.format))
     return replace(cfg, arm=arm_from_args(args, cfg.arm))
@@ -220,6 +274,103 @@ def parse_inputs(args: argparse.Namespace, theta_r_vertical: float) -> list:
             raise FileNotFoundError(f"No such capture: {path}")
         out.append((path, parse_band(label, theta_r_vertical) if label else default))
     return out
+
+
+def parse_sweep_inputs(args: argparse.Namespace, theta_r_vertical: float) -> list:
+    """Return sweep steps from ``STEP:FILE[@BAND]`` positionals."""
+    default = parse_band(args.band, theta_r_vertical) if args.band else None
+    items = []
+    for item in args.inputs:
+        step, sep, rest = item.partition(":")
+        if not sep:
+            raise ValueError(
+                f"sweep input {item!r} must be STEP:FILE, e.g. base:b1.wav"
+            )
+        path, _, label = rest.partition("@")
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"No such capture: {path}")
+        spec = parse_band(label, theta_r_vertical) if label else default
+        items.append((step, path, spec))
+    return group_steps(items)
+
+
+def demo_sweep_steps(
+    arm: ArmGeometry, mount: CartridgeMount, zenith_deg: float, rpm: float, tmp: str
+) -> list[SweepStep]:
+    """Write a SYNTHETIC 5-step sweep (B2 and B10) to ``tmp`` and return its steps."""
+    bands = [parse_band("lat400+6"), parse_band("lat200+6")]
+    steps = []
+    for i, (name, mm) in enumerate(
+        [("base", 0.0), ("in0.1", 0.1), ("base2", 0.0), ("out0.1", -0.1), ("base3", 0)]
+    ):
+        _, dbeta, dl = mount.step(mm, arm)
+        arm_t = replace(
+            arm,
+            effective_length_mm=arm.effective_length_mm + dl,
+            overhang_mm=arm.overhang_mm + dl,
+        )
+        truth = SyntheticTruth(zenith_deg - dbeta, 0.0, 0.0)
+        audio, _ = side_audio(arm_t, truth, band_seconds=6.0, bands=bands, rpm=rpm)
+        path = os.path.join(tmp, f"SYNTHETIC_sweep_{i + 1}_{name}.wav")
+        sf.write(path, audio.astype(np.float32), 48000, subtype="FLOAT")
+        steps.append(SweepStep(name, mm, [(path, None)]))
+    return steps
+
+
+def run_sweep(args: argparse.Namespace, cfg: Config, opts: Options) -> int:
+    """Run ``--sweep`` / ``--sweep-demo`` and write its reports."""
+    try:
+        if args.sweep_demo:
+            steps = demo_sweep_steps(
+                cfg.arm, cfg.mount, args.demo_zenith, cfg.rpm, tempfile.mkdtemp()
+            )
+            print(
+                "[sweep-demo] SYNTHETIC signal, not a recording: planted zenith "
+                f"{args.demo_zenith:+.2f}° at the mark",
+                file=sys.stderr,
+            )
+        else:
+            steps = parse_sweep_inputs(args, cfg.theta_r_vertical_deg)
+        tag = cfg.tag if cfg.tag != "vta-zenith" else "zenith-sweep"
+        report = analyse_sweep(
+            steps,
+            cfg.arm,
+            cfg.mount,
+            opts,
+            tag=tag,
+            run_id=args.run_id,
+            cartridge=cfg.cartridge,
+            config_file=cfg.source,
+            synthetic={"zenith_deg": args.demo_zenith} if args.sweep_demo else None,
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"str112: {exc}", file=sys.stderr)
+        return 2
+    rendered = {
+        "ascii": render_sweep_ascii(report, actions_only=cfg.actions_only),
+        "md": render_sweep_markdown(report, actions_only=cfg.actions_only),
+        "json": render_sweep_json(report),
+    }
+    _emit(rendered, cfg.formats, cfg.out_dir, f"{report.run_id}-str112-{tag}", args)
+    return 0 if any(p.n_lateral for p in report.points) else 2
+
+
+def _emit(rendered: dict, formats, out_dir, stem: str, args) -> None:
+    """Print and write rendered reports."""
+    formats = list(formats)
+    if not args.quiet:
+        if out_dir or formats == ["ascii"]:
+            print(rendered["ascii"])
+        else:
+            for f in formats:
+                print(rendered[f])
+    if out_dir:
+        os.makedirs(os.path.expanduser(out_dir), exist_ok=True)
+        for f in formats:
+            path = os.path.join(os.path.expanduser(out_dir), f"{stem}.{_EXT[f]}")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(rendered[f])
+            print(f"wrote {path}", file=sys.stderr)
 
 
 ORIGINAL_SCRIPT_URL = (
@@ -319,8 +470,15 @@ def main(argv: list[str] | None = None) -> int:
             ) as fh:
                 fh.write(text)
             print(f"wrote {args.write_config}", file=sys.stderr)
-        if not args.inputs and not args.demo:
+        if not args.inputs and not (args.demo or args.sweep_demo):
             return 0
+    if args.sweep_plan:
+        print(f"Suggested zenith sweep ({args.sweep_step:g} mm steps)")
+        for i, step in enumerate(sweep_plan(args.sweep_step, cfg.mount), 1):
+            print(f"{i:>2}. {step}")
+        return 0
+    if args.sweep or args.sweep_demo:
+        return run_sweep(args, cfg, Options(**options_dict(cfg)))
     if not args.inputs and not args.demo:
         build_parser().print_usage(sys.stderr)
         print("str112: give a capture file, or --demo / --self-test", file=sys.stderr)
@@ -370,20 +528,7 @@ def main(argv: list[str] | None = None) -> int:
         "md": render_markdown(report, actions_only=cfg.actions_only),
         "json": render_json(report),
     }
-    if not args.quiet:
-        if out_dir or formats == ["ascii"]:
-            print(rendered["ascii"])
-        else:
-            for f in formats:
-                print(rendered[f])
-    if out_dir:
-        os.makedirs(os.path.expanduser(out_dir), exist_ok=True)
-        stem = f"{report.run_id}-str112-{tag}"
-        for f in formats:
-            path = os.path.join(os.path.expanduser(out_dir), f"{stem}.{_EXT[f]}")
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(rendered[f])
-            print(f"wrote {path}", file=sys.stderr)
+    _emit(rendered, formats, out_dir, f"{report.run_id}-str112-{tag}", args)
     return 0 if report.bands else 2
 
 

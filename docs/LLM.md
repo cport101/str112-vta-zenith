@@ -28,6 +28,9 @@ Put this in the project's `AGENTS.md` or `CLAUDE.md` (or in `~/.claude/CLAUDE.md
   `integrations.str112_vta_zenith`): zenith B2-B5 + B10-B13; quick zenith B2 + B10;
   VTA B7-B9 + B15-B17; whole side B1-B17 (start on B1). Always give the operator track numbers.
   str112 does not analyse B1, B6, B14 or Side A.
+- Zenith sweep: `str112 --sweep-plan` gives the positioning steps; run
+  `str112 --sweep base:f1.wav in0.1:f2.wav base2:f3.wav out0.1:f4.wav base3:f5.wav --config RIG`
+  and act on `recommendation.toe_mm` (+ = toe-in, mm at the moving screw from the mark).
 - Run: `str112 CAPTURE.wav --config RIG.json --format md,json --out-dir RUN/analysis --tag zenith`
 - Read the JSON (`RUN/analysis/<run>-str112-zenith.json`, schema `str112-vta-zenith/1`), not the ASCII:
   - `diagnosis.findings[]`: act on `status == "ACTION"` in `priority` order; report `CHECK`.
@@ -152,6 +155,25 @@ Track map: `~/ZIP/str112-vta-zenith/folio/CBS-STR112-information-folio_rev1.json
 - mean lateral `fm_im_pct` no higher than the previous iteration.
 
 **Record** the before/after JSON file names and the final settings in the phase report.
+```
+
+### A zenith sweep as a task
+
+A sweep suits an agent well: the steps are fixed, the operator only moves one screw by a measured amount, and the result is a single number in mm. For example, `goal/phase3b_zenith_sweep.md`:
+
+```markdown
+# Phase 3b: zenith sweep
+Resources: str112 (`str112 --sweep-plan` prints the steps), rig config ~/MISC/JSON/str112_rig.json
+(its `mount` section: screw spacing, fixed screw).
+Tracks at every position: STR-112 Side B, B2–B5 and B10–B13 (play B1 → B13), or B2 + B10 for a quick sweep.
+Sequence: base → in0.1 → base2 → out0.1 → base3. Ask the operator for each move in words from the
+plan ("move the outer screw 0.1 mm forward"), and name each capture RUN/raw/sweep_<n>_<step>.wav.
+Run: `str112 --sweep base:RUN/raw/sweep_1_base.wav in0.1:... --config RIG --format md,json --out-dir RUN/analysis`
+Read RUN/analysis/<run>-str112-zenith-sweep.json (schema str112-sweep/1, docs/OUTPUT.md):
+- any finding with area `sign` or `repeatability` and status ACTION → fix and repeat the sweep;
+- else give the operator `recommendation.text` (toe in mm at the moving screw, from the mark).
+Done when: one confirming capture reads |diagnosis.zenith.zenith_deg| ≤ 0.25, and the sweep's
+fm_fit.slope is within −1 ± 0.2.
 ```
 
 ### As a machine-readable task

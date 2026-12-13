@@ -113,6 +113,20 @@ Tolerances: zenith 0.25°, overhang 0.5 mm, VTA 0.5°, L−R horizontal 0.3°.
 
 `priority` (1 first), `area` (`capture`, `zenith`, `overhang`, `vta`, `tracking`, `stylus`, `imd`), `status`, `title`, `action`, `evidence`, `confidence`.
 
+## JSON schema `str112-sweep/1` (`--sweep`)
+
+| Key | Meaning |
+|---|---|
+| `mount` | `screw_spacing_mm`, `fixed_screw`, `moving_screw`, `stylus_forward_mm`, `beta_per_toe` (Δβ per degree of rotation). |
+| `points[]` | One per position, in capture order: `name`, `toe_mm` (+ = toe-in), `toe_deg` (φ), `delta_beta_deg` (offset change), `delta_length_mm` (overhang change), `zenith_deg`, `zenith_sigma_deg`, `zenith_corr_deg` (drift-corrected), `imd_pct` and `fm_im_pct` (mean over lateral bands and channels), `imd_corr_pct`, `bands` (per band: `imd_pct`, `fm_im_pct`, `hta_deg`, `geo_deg`, `radius_mm`), `files`, `n_lateral`. |
+| `baseline` | `n` base captures, `zenith_spread_deg` and `imd_spread_pct` (1σ), `zenith_drift_deg` (last − first base). |
+| `fm_fit` | `baseline_zenith_deg` (zenith at the mark) ± `baseline_sigma_deg`, `slope` ± `slope_sigma` (expect −1), `used_slope`, `best_delta_beta_deg` ± `best_sigma_deg`, `method`. |
+| `imd_fit` | `per_band` (`minimum_delta_beta_deg`, `sigma_deg`, `geometric_error_deg`, `zenith_deg`), `zenith_deg` ± `zenith_sigma_deg`, `raw_minimum_deg` (uncorrected minimum of mean IMD), `note`. `null` when IMD could not be fitted. |
+| `recommendation` | `toe_mm` ± `toe_mm_sigma` (at the moving screw, from the mark; + = toe-in), `toe_deg`, `delta_beta_deg`, `overhang_change_mm`, `action` (true when ≥ 0.25°), `text`. |
+| `findings[]`, `procedure[]` | As in the main report. Areas: `capture`, `sign`, `scale`, `repeatability`, `range`, `imd`, `zenith`. |
+| `plan[]` | The suggested positioning sequence for this mount. |
+| `steps[]` | The full `str112-vta-zenith/1` report of every position. |
+
 ## Comparing runs
 
 ```python

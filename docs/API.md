@@ -40,6 +40,27 @@ Reads and validates a `str112-config/1` file and raises `ConfigError` with the f
 
 ### `parse_band("lat400+9") -> BandSpec`, `band_spec("lateral", 400, "+9dB") -> BandSpec`
 
+### `analyse_sweep(steps, arm=None, mount=None, options=None, tag="zenith-sweep", run_id="") -> SweepReport`
+
+Zenith sweep (`str112.sweep`). `steps` is a list of `SweepStep(name, toe_mm, inputs)` in capture order (`toe_mm` + = toe-in at the moving screw; `inputs` as for `analyse_captures`). `group_steps([(step, path, band), ...])` builds them from `base`/`in0.1`/`out0.1` names. `CartridgeMount(screw_spacing_mm=12.7, fixed_screw="inner", stylus_forward_mm=9.5)` describes the pivot; `mount.step(toe_mm, arm)` returns `(φ °, Δβ °, ΔL mm)`. `sweep_plan(step_mm, mount)` returns the suggested sequence. Render with `str112.sweep_report.render_sweep_ascii`, `render_sweep_markdown` and `render_sweep_json`.
+
+```python
+from str112 import ArmGeometry
+from str112.sweep import CartridgeMount, analyse_sweep, group_steps
+
+steps = group_steps(
+    [
+        ("base", "b1.wav", None),
+        ("in0.1", "b2.wav", None),
+        ("base2", "b3.wav", None),
+        ("out0.1", "b4.wav", None),
+        ("base3", "b5.wav", None),
+    ]
+)
+rep = analyse_sweep(steps, ArmGeometry(), CartridgeMount(fixed_screw="inner"))
+print(rep.recommendation["toe_mm"], rep.fm.slope, rep.imd.zenith_deg)
+```
+
 ### `SessionReport`
 
 Fields: `arm`, `options`, `captures`, `bands` (list of `BandResult`) and `diagnosis` (`Diagnosis`: `zenith`, `vta`, `findings`, `procedure`, `limits`). `to_dict()` returns the JSON content.

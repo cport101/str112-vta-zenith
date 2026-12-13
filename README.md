@@ -47,6 +47,7 @@ The complete reports are in [`examples/`](examples/), including one from a real 
 - [Which tracks to play](#which-tracks-to-play)
 - [Install](#install)
 - [Quick start](#quick-start)
+- [Zenith sweep](#zenith-sweep)
 - [Command-line reference](#command-line-reference)
 - [Configuration file](#configuration-file)
 - [Using it as a library](#using-it-as-a-library)
@@ -64,6 +65,7 @@ The complete reports are in [`examples/`](examples/), including one from a real 
 | Quantity | From | How | Adjustment it drives |
 |---|---|---|---|
 | **Zenith error** (stylus twist in the horizontal plane) | Lateral tracks B2–B5 and B10–B13, 89–138 mm | Measured horizontal tracking angle minus the arm's geometric tracking error at each band's radius, fitted as one constant angle | Rotate the cartridge toe-in or toe-out by the stated angle |
+| **Zenith sweep** (`--sweep`) | The same lateral tracks, captured at known toe steps | Zenith readings and IMD fitted against the applied angle; scale, sign and repeatability measured | Toe to set, in mm at one mounting screw, from a marked position |
 | **Overhang check** | The same lateral bands | Joint fit of zenith and overhang when the bands span ≥ 20 mm | Move the cartridge forward or back |
 | **VTA** (effective vertical tracking angle) | Vertical tracks B7–B9 and B15–B17 | FM of the carrier by the low tone (US Patent 4,359,768) | Raise or lower the tower, in mm, for your arm length |
 | **IMD**, REW-style | Every band | Sidebands d2L/d2H … d4L/d4H, RSS IMD %, split into **FM-IM** (angle) and **AM-IM** (tracing) | Shows which part an angle change can remove |
@@ -107,6 +109,7 @@ Every track `str112` analyses is on **Side B** of the CBS STR-112. Track numbers
 | **Zenith, best** (with overhang and polarity checks) | B2, B3, B4, B5, B10, B11, B12, B13 | `lat400+6…+15`, `lat200+6…+15` | Eight radii from 138 to 89 mm, on both sides of the 121 mm null, separate zenith from overhang. |
 | Zenith, quick | B2, B10 | `lat400+6`, `lat200+6` | Two radii 38 mm apart. Enough for zenith; too few for a reliable overhang check. |
 | **VTA** | B7, B8, B9, B15, B16, B17 | `vert400+6…+12`, `vert200+6…+12` | Six vertical bands; the level steps also show mistracking. |
+| Zenith sweep, per position | B2–B5 and B10–B13, or B2 and B10 | `lat…` (found by content) | Same tracks at every position; see [Zenith sweep](#zenith-sweep). |
 | Everything in one go | B1 → B17 in one recording | found by content | Start the recording on B1 so every group begins at its +6 dB band. |
 | IMD vs level up to +18 dB (outside `str112`) | B2–B6, B10–B14 | | REW or the envelope method; `str112` stops at +15 dB. |
 | Carrier level, speed, noise floor (outside `str112`) | B1 | | Measured carrier ÷ 4000 Hz gives the speed error. |
@@ -184,6 +187,65 @@ Band labels are `lat` or `vert`, then `400` or `200`, then the level: `lat400+6`
 
 For capture settings, see [docs/CAPTURE.md](docs/CAPTURE.md).
 
+## Zenith sweep
+
+A sweep sets zenith by measured steps. You pivot the cartridge on one mounting screw, move the other screw a known distance (0.1 mm by default), and capture at each position. Between steps you put the cartridge back on its mark. Because each change is known, `str112` can check the reading's scale, sign and repeatability. It also finds the IMD minimum independently of the FM angle, and gives the toe to set, in mm at the screw.
+
+```text
+        headshell, top view                     0.1 mm at the moving screw
+   inner screw ●──┐  (fixed, pivot)             over 12.7 mm spacing
+                  │        ● stylus             = 0.45° of toe
+   outer screw ●──┘  (moved along its slot)     in  = front toward the spindle
+                                                     = outer screw forward
+```
+
+**Suggested positioning sequence** (`str112 --sweep-plan` prints it for your mount and step size):
+
+| # | Capture | Cartridge position | Why |
+|---|---|---|---|
+| 1 | `base` | on the mark | reference |
+| 2 | `in0.1` | outer screw 0.1 mm forward (toe-in 0.45°) | first known step |
+| 3 | `base2` | back on the mark | repeatability and drift |
+| 4 | `out0.1` | outer screw 0.1 mm back (toe-out 0.45°) | step on the other side, so the fit interpolates |
+| 5 | `base3` | back on the mark | drift over the whole sweep |
+| 6–9 | `in0.2`, `base4`, `out0.2`, `base5` | ±0.2 mm, with a base between | optional: the most accurate result, and a better IMD parabola |
+
+- **Tracks at every position (Side B):** B2–B5 and B10–B13 (play B1 → B13 in one go) for the best result, or **B2 and B10** for a quick sweep. Keep the tracks, level, VTF and VTA the same throughout.
+- **Step size:** start at 0.1 mm. If `base` and `base2` differ by more than a third of a step (0.15°), the return to the mark is the limit: use 0.2 mm, or mark more precisely.
+- **Mechanics:** keep the inner (spindle-side) screw snug as the pivot. That moves the stylus least: overhang changes by +0.03 mm per 0.1 mm step, against −0.07 mm with the outer screw fixed. Measure each step with a feeler gauge or shim against a stop. Tighten both screws and lift the arm before each move.
+
+```bash
+str112 --sweep base:s1.wav in0.1:s2.wav base2:s3.wav out0.1:s4.wav base3:s5.wav \
+    --config ~/MISC/JSON/str112_rig.json --format md,json --out-dir RUN/analysis
+# several files for one position: repeat the step name, e.g. base:b2.wav base:b10.wav
+```
+
+The report leads with the toe to set from the mark, for example:
+
+```text
+║  [ACTION] Set toe +0.14 mm from the mark (+0.62°)  (HIGH)                    ║
+║           → From the marked position, pivot on the inner screw and move the  ║
+║             outer screw forward (away from the arm pivot) by 0.14 mm (toe-in ║
+║             0.62°). Overhang changes by +0.03 mm as a result.                ║
+║  [OK]     IMD minimum agrees with the FM zenith  (MEDIUM)                    ║
+║             FM +0.60°, IMD +0.60° ± 0.01° (geometry-corrected); uncorrected  ║
+║             IMD minimum at Δβ +0.43°.                                        ║
+```
+
+(From `str112 --sweep-demo`, a **synthetic** sweep with zenith +0.60° planted at the mark. The full output is in [`examples/`](examples/).)
+
+What the sweep checks, beyond a single capture:
+
+- **Scale and sign.** The zenith reading should fall by 1° for each degree of toe-in. A slope near −1 confirms the measurement. A positive slope means the in/out labels, the fixed screw or the capture polarity are wrong. If the slope is well determined and differs from −1, the recommendation uses the fitted slope.
+- **Repeatability and drift.** The spread of the base captures is how well the cartridge returns to its mark. Drift between them is removed by interpolation.
+- **IMD minimum, corrected for the arm.** Each band's IMD² is a parabola with its minimum where that band's tracking angle is zero. Subtracting the arm's own tracking error at that radius gives a zenith estimate that is independent of the FM angle. **IMD alone would mislead:** the plain IMD minimum also cancels the arm's tracking error at the played radii. In the demo it lands at +0.43° instead of +0.60°.
+
+The geometry and the fits are in [docs/METHOD.md §12](docs/METHOD.md#12-zenith-sweep). Configure the mount once in the config file:
+
+```json
+"mount": { "screw_spacing_mm": 12.7, "fixed_screw": "inner", "stylus_forward_mm": 9.5 }
+```
+
 ## Command-line reference
 
 | Option | Default | Meaning |
@@ -212,6 +274,12 @@ For capture settings, see [docs/CAPTURE.md](docs/CAPTURE.md).
 | `--demo` | | Analyse a **synthetic** side generated in software, with planted errors (`--demo-zenith`, `--demo-vta-error`). No recording is involved, and the report says so. |
 | `--self-test` | | Inject known errors into a synthetic side, check they're read back within 0.1°, and exit. |
 | `--list-bands` | | Print the STR-112 band table and exit. |
+| `--sweep` | | Inputs are `STEP:FILE[@BAND]`, with STEP `base`, `base2`, … `in0.1`, `out0.1` (mm at the moving screw; `in` = toe-in). Consecutive inputs with the same step are one position. Fits the best toe setting. |
+| `--sweep-plan` | | Print the suggested positioning sequence and exit. `--sweep-step MM` sets the step (default 0.1). |
+| `--screw-spacing` | `12.7` | Mounting screw spacing, mm. Also `mount.screw_spacing_mm`. |
+| `--fixed-screw inner\|outer` | `inner` | The screw that stays put (pivot). `inner` is the spindle side. |
+| `--stylus-forward` | `9.5` | Stylus tip ahead of the screw line, mm. Sets only the small overhang shift. |
+| `--sweep-demo` | | Analyse a **synthetic** 5-step sweep (B2 and B10) with zenith `--demo-zenith` at the mark. |
 | `--info` | | Print the version, credits (including the original script by Balle Clorin), references and licence, and exit. |
 
 Exit codes: `0` success, `1` self-test failed, `2` bad arguments or no band found.
@@ -239,6 +307,7 @@ Keep your rig's attributes in a JSON file instead of typing them on every run:
   "capture": { "eq": "flat", "rpm": 33.333, "swap_channels": false, "hta_sign": 1 },
   "record": { "theta_r_vertical_deg": 16.5 },
   "analysis": { "min_band_seconds": 4.0 },
+  "mount": { "screw_spacing_mm": 12.7, "fixed_screw": "inner", "stylus_forward_mm": 9.5 },
   "output": { "format": ["ascii", "md", "json"], "tag": "str112-zenith", "actions_only": false,
               "out_dir": "~/MISC/JSON/calibration_runs/current/analysis" }
 }
@@ -253,6 +322,7 @@ str112 --config rig.json --write-config -                    # show what will be
 
 - **Every key is optional.** Settings apply in this order, and later ones win: built-in defaults, then the config file, then command-line options.
 - **The arm can be given three ways** (use only one): `offset_deg` and `overhang_mm`; `"alignment": "baerwald" | "lofgren-b" | "stevenson"`; or `"null_radii_mm": [66, 121]`. The last two compute offset and overhang from `effective_length_mm`.
+- **`mount`** describes how the cartridge is pivoted for `--sweep` (screw spacing, which screw stays fixed, stylus distance ahead of the screws).
 - **`cartridge` is free-form.** Any keys you like (name, stylus, VTF, anti-skate, tower setting, phono stage) are copied into the report header and the JSON, so every report records the set-up it was measured with.
 - **Unknown sections or keys are rejected**, and errors name the file and line, so a typo like `offest_deg` can't be silently ignored.
 - Examples: [`examples/config_kuzma313_anna.json`](examples/config_kuzma313_anna.json) and [`examples/config_alignment_example.json`](examples/config_alignment_example.json).
@@ -333,6 +403,9 @@ Lower-level pieces can be used on their own: `str112.identify.find_bands`, `str1
   integrations.str112_vta_zenith.minimum_useful_sets): zenith B2-B5 + B10-B13, quick zenith
   B2 + B10, VTA B7-B9 + B15-B17, whole side B1-B17. Tell the operator the track numbers.
   B1, B6, B14 and Side A are not analysed by str112.
+- Zenith sweep: `str112 --sweep-plan` gives the operator's steps; run `str112 --sweep base:f1.wav
+  in0.1:f2.wav base2:f3.wav out0.1:f4.wav base3:f5.wav --config RIG` and act on
+  recommendation.toe_mm in the JSON (+ = toe-in, mm at the moving screw from the mark).
 - Rules: fix priority-1 capture findings first; never act on LOW confidence without a repeat capture;
   one adjustment at a time, operator lifts the arm, then capture again; keep VTF in spec.
 ```
@@ -422,6 +495,7 @@ Field-by-field definitions, including every JSON key, are in [docs/OUTPUT.md](do
 
 ## What one capture can and cannot tell
 
+- **A single capture can't check its own scale.** The zenith reading depends on the record's band data and on the capture polarity. A [zenith sweep](#zenith-sweep) adds known changes, so the scale, the sign and the repeatability are measured.
 - **One lateral band can't separate zenith from overhang**, because both show up as a horizontal angle at one radius. The report labels that result `LOW` confidence. Capturing the eight lateral bands (89–138 mm) separates them.
 - **A left/right difference on lateral bands isn't zenith.** Zenith affects both groove walls equally, so a difference points to the stylus being rotated on the cantilever, a coil asymmetry, or azimuth.
 - **VTA is the effective vertical angle**: SRA, cantilever and arm together. It can't be split into those parts.
@@ -433,7 +507,7 @@ Field-by-field definitions, including every JSON key, are in [docs/OUTPUT.md](do
 
 - **The demo and the self-test use synthetic signals, not recordings.** The 18.00° VTA in the demo is θR = 16.5° plus the planted 1.50° error. It isn't a cartridge measurement.
 - `str112 --self-test` builds a synthetic side (all 14 bands, Kuzma 313 Baerwald geometry), injects zenith +0.80°, VTA error +1.50° and an L−R difference of 0.30°, and requires each to be read back within 0.10°. Typical errors are under 0.03°.
-- `pytest` covers the geometry (nulls, Baerwald), the band parser, the angle/FM round trip, inverse RIAA, single-band readings, content-based band finding on a whole side, zenith/VTA/L−R recovery, polarity-inversion detection and report rendering.
+- `pytest` covers the geometry (nulls, Baerwald), the band parser, the angle/FM round trip, inverse RIAA, single-band readings, content-based band finding on a whole side, zenith/VTA/L−R recovery, polarity-inversion detection, report rendering, and synthetic zenith sweeps. The sweep tests cover inner and outer pivots, drift and mislabelled steps, and check that the recommended toe is recovered within 0.01 mm.
 - On a real capture (`examples/20261212T-JICO-*`, STR-112 vertical +6 dB, 96 kHz) the VTA readings of 24.15° L and 23.62° R agree with the original REV-23 analyzer (24.22° and 23.69°).
 
 ## Project layout
@@ -447,6 +521,8 @@ src/str112/
   identify.py   content-based band finder for whole-side captures
   analysis.py   per-band, per-channel measurement
   diagnose.py   zenith/overhang fit, VTA, findings, corrective procedure
+  sweep.py      zenith sweep: mount geometry, FM and IMD fits, positioning plan
+  sweep_report.py  sweep reports in ASCII, Markdown and JSON
   session.py    load captures, run everything, SessionReport
   report.py     ASCII, Markdown and JSON renderers
   synth.py      synthetic captures with known errors

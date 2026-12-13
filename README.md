@@ -372,4 +372,6 @@ tests/          pytest suite
 
 MIT. See [LICENSE](LICENSE).
 
-The original code by Balle Clorin ("ersol") was published on [Audio Science Review](https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496). It is used here under ASR's stated policy that code posted on the forum is free for public use. The site's founder and administrator has said that this amounts to MIT-style terms.
+The original code by Balle Clorin ("ersol") was published on [Audio Science Review](https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496). **On 13 December 2026 the author gave permission to reuse it with attribution**, and said he had meant the original to be MIT-licensed too. This package credits him above and in [LICENSE](LICENSE).
+
+ASR's stated policy also applies: code posted on the forum is free for public use, which the site's founder and administrator has described as MIT-style terms.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-13
+
+### Documentation
+- The README and LICENSE now record that the original author, Balle Clorin ("ersol"), gave permission on 13 December 2026 to reuse his code with attribution, and that he intended the original to be MIT-licensed. ASR's free-use policy is kept as a secondary note.
+
 ## 1.2.0 — 2026-12-13
 
 ### Added

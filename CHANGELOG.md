@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.0 — 2026-12-13
+
+### Added
+- `folio/`: the CBS STR-112 information folio (rev1 JSON, schema version 1.1.0), its JSON Schema and a validator that cross-checks the folio against `str112`'s band table.
+- `tests/test_folio.py`: runs the validator and checks that every band in the table maps to one used Side B track. `jsonschema` added to the `dev` extra.
+- README "Which tracks to play": an illustrated Side B track map (B1–B17), the tracks for each job (zenith B2–B5 + B10–B13, quick zenith B2 + B10, VTA B7–B9 + B15–B17, whole side B1–B17), labelling examples, and the known differences between the folio and `str112`.
+- README library and LLM sections, `docs/LLM.md` and `docs/CAPTURE.md` now cite track numbers and point to the folio.
+
+### Fixed
+- Group names: the lateral bands are record groups 2B and 4B and the vertical bands 3B and 5B (printed "3B"), not "Group 1B/2B" (folio M1). Band values unchanged.
+- Citation: White and Gust (1979) now cites the two JAES papers instead of "Gust, D. A." (folio M4).
+
+### Known, not changed
+- B6 and B14 (+18 dB lateral) are still not in the band table (folio M2).
+- Whole-side captures that start after a group's +6 dB band shift that group's labels (folio M3). Documented in the README and `docs/CAPTURE.md`.
+
 ## 1.3.0 — 2026-12-13
 
 ### Added

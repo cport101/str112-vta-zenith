@@ -7,7 +7,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
 
-Play the STR-112 two-tone bands (200 or 400 Hz plus a 4 kHz carrier), capture them, and run:
+Play Side B of the STR-112, tracks B2–B17 (two-tone bands: 200 or 400 Hz plus a 4 kHz carrier), capture them, and run:
 
 ```bash
 str112 side_b.wav
@@ -44,6 +44,7 @@ The complete reports are in [`examples/`](examples/), including one from a real 
 ## Contents
 
 - [What it measures](#what-it-measures)
+- [Which tracks to play](#which-tracks-to-play)
 - [Install](#install)
 - [Quick start](#quick-start)
 - [Command-line reference](#command-line-reference)
@@ -62,14 +63,81 @@ The complete reports are in [`examples/`](examples/), including one from a real 
 
 | Quantity | From | How | Adjustment it drives |
 |---|---|---|---|
-| **Zenith error** (stylus twist in the horizontal plane) | Lateral bands, Group 1B, 89–138 mm | Measured horizontal tracking angle minus the arm's geometric tracking error at each band's radius, fitted as one constant angle | Rotate the cartridge toe-in or toe-out by the stated angle |
+| **Zenith error** (stylus twist in the horizontal plane) | Lateral tracks B2–B5 and B10–B13, 89–138 mm | Measured horizontal tracking angle minus the arm's geometric tracking error at each band's radius, fitted as one constant angle | Rotate the cartridge toe-in or toe-out by the stated angle |
 | **Overhang check** | The same lateral bands | Joint fit of zenith and overhang when the bands span ≥ 20 mm | Move the cartridge forward or back |
-| **VTA** (effective vertical tracking angle) | Vertical bands, Group 2B | FM of the carrier by the low tone (US Patent 4,359,768) | Raise or lower the tower, in mm, for your arm length |
+| **VTA** (effective vertical tracking angle) | Vertical tracks B7–B9 and B15–B17 | FM of the carrier by the low tone (US Patent 4,359,768) | Raise or lower the tower, in mm, for your arm length |
 | **IMD**, REW-style | Every band | Sidebands d2L/d2H … d4L/d4H, RSS IMD %, split into **FM-IM** (angle) and **AM-IM** (tracing) | Shows which part an angle change can remove |
 | **Mistracking onset** | Bands of rising level | IMD growth per 3 dB step and the H3 jump, per channel | VTF / anti-skate checks; which groove wall fails first |
-| **Stylus/cantilever asymmetry** | Lateral bands | Left minus right horizontal angle (zenith is the same for both walls) | Inspect the stylus; zenith can only split the difference |
+| **Stylus/cantilever asymmetry** | Lateral tracks | Left minus right horizontal angle (zenith is the same for both walls) | Inspect the stylus; zenith can only split the difference |
 
 The output is text only: an ASCII report for the terminal, Markdown for your calibration notes, and JSON for scripts and archives.
+
+## Which tracks to play
+
+Every track `str112` analyses is on **Side B** of the CBS STR-112. Track numbers below are the record's own (B1 is the first band of Side B, at the outer edge). The full track map, with the record's text, levels, radii and sources, is the information folio in [`folio/`](folio/README.md); this section is taken from it.
+
+```text
+ STR-112 Side B, outer edge → inner         ✔ analysed by str112   ✘ skipped
+ ─────────────────────────────────────────────────────────────────────────────────────────
+ B1   Band 1B   4 kHz carrier alone, −18 dB                    ✘  carrier level / speed check in REW
+ B2   Group 2B  lateral 400 Hz +6 dB   138 mm  lat400+6        ✔  zenith · IMD
+ B3             lateral 400 Hz +9 dB   135 mm  lat400+9        ✔  zenith · IMD
+ B4             lateral 400 Hz +12 dB  132 mm  lat400+12       ✔  zenith · IMD
+ B5             lateral 400 Hz +15 dB  128 mm  lat400+15       ✔  zenith · IMD · mistracking
+ B6             lateral 400 Hz +18 dB      –   (lat400+18)     ✘  not in the band table
+ B7   Group 3B  vertical 400 Hz +6 dB  114 mm  vert400+6       ✔  VTA · IMD
+ B8             vertical 400 Hz +9 dB  110 mm  vert400+9       ✔  VTA · IMD
+ B9             vertical 400 Hz +12 dB 105 mm  vert400+12      ✔  VTA · IMD · mistracking
+ B10  Group 4B  lateral 200 Hz +6 dB   100 mm  lat200+6        ✔  zenith · IMD
+ B11            lateral 200 Hz +9 dB    97 mm  lat200+9        ✔  zenith · IMD
+ B12            lateral 200 Hz +12 dB   94 mm  lat200+12       ✔  zenith · IMD
+ B13            lateral 200 Hz +15 dB   89 mm  lat200+15       ✔  zenith · IMD · mistracking
+ B14            lateral 200 Hz +18 dB      –   (lat200+18)     ✘  not in the band table
+ B15  "3B"*     vertical 200 Hz +6 dB   77 mm  vert200+6       ✔  VTA · IMD
+ B16            vertical 200 Hz +9 dB   72 mm  vert200+9       ✔  VTA · IMD
+ B17            vertical 200 Hz +12 dB  67 mm  vert200+12      ✔  VTA · IMD · mistracking
+ ─────────────────────────────────────────────────────────────────────────────────────────
+ * printed "Group 3B" a second time on the record; the folio calls it 5B.
+```
+
+**What to play for each job**
+
+| Job | Tracks | Band labels | Why these |
+|---|---|---|---|
+| **Zenith, best** (with overhang and polarity checks) | B2, B3, B4, B5, B10, B11, B12, B13 | `lat400+6…+15`, `lat200+6…+15` | Eight radii from 138 to 89 mm, on both sides of the 121 mm null, separate zenith from overhang. |
+| Zenith, quick | B2, B10 | `lat400+6`, `lat200+6` | Two radii 38 mm apart. Enough for zenith; too few for a reliable overhang check. |
+| **VTA** | B7, B8, B9, B15, B16, B17 | `vert400+6…+12`, `vert200+6…+12` | Six vertical bands; the level steps also show mistracking. |
+| Everything in one go | B1 → B17 in one recording | found by content | Start the recording on B1 so every group begins at its +6 dB band. |
+| IMD vs level up to +18 dB (outside `str112`) | B2–B6, B10–B14 | | REW or the envelope method; `str112` stops at +15 dB. |
+| Carrier level, speed, noise floor (outside `str112`) | B1 | | Measured carrier ÷ 4000 Hz gives the speed error. |
+| VTF / anti-skate, compliance, stylus ringing (outside `str112`) | Side A: A5–A12 (300 Hz tracking), A1–A4 and A13–A16 (square waves) | | See the folio's `procedures`. |
+
+Let each track play for at least 4 s (8 s is better). Capture at 48 kHz or more, 16-bit or more, with the loudest band (B5) between −20 and −3 dBFS.
+
+**Labelling.** A whole-side file needs no labels. If you record single tracks, label each file with its band so nothing is guessed:
+
+```bash
+str112 b2.wav@lat400+6 b3.wav@lat400+9 b4.wav@lat400+12 b5.wav@lat400+15 \
+       b10.wav@lat200+6 b11.wav@lat200+9 b12.wav@lat200+12 b13.wav@lat200+15   # zenith
+str112 b7.wav@vert400+6 b8.wav@vert400+9 b9.wav@vert400+12 \
+       b15.wav@vert200+6 b16.wav@vert200+9 b17.wav@vert200+12                   # VTA
+```
+
+**Known differences between the folio and `str112`** (flagged, not changed in the band table):
+
+- **B6 and B14 (+18 dB lateral) aren't in `str112`'s band table.** In a whole-side capture they are found and dropped as "level above table", so mistracking at the top lateral level isn't reported. Adding them needs their groove radius and velocity, which the CBS texts don't give.
+- **Partial whole-group captures shift labels.** The band finder labels levels upward from the quietest band in each group. A recording that starts at B3 would call B3 "+6 dB". Start at B1, or label single-track files with `@`.
+- **The record's θR.** The cover says the vertical cut is about 15°; CBS measured an effective 16.5° ± 1°, which is what `str112` uses (`--theta-r-vertical`).
+- **Speed.** Neither CBS text states the speed; `str112` assumes 33⅓ rpm. Check the label, and use B1 to measure speed.
+
+Check the folio against its schema and against `str112`'s band table at any time (CI runs this too):
+
+```bash
+python3 -I folio/validate_str112_folio.py folio/CBS-STR112-information-folio_rev1.json \
+    folio/CBS-STR112-information-folio.schema.json src
+# tracks 33, groups 9, str112 bands cross-checked 14
+# ALL CHECKS PASSED
+```
 
 ## Install
 
@@ -89,11 +157,11 @@ Dependencies are `numpy`, `scipy` and `soundfile`. There's no plotting library.
 ## Quick start
 
 ```bash
-# A whole side: bands are found and labelled from their content
+# A whole side (tracks B1–B17): bands are found and labelled from their content
 str112 side_b.wav
 
-# One file per band, labelled with @
-str112 lat400_6.wav@lat400+6 lat200_9.wav@lat200+9 vert400_6.wav@vert400+6
+# One file per track, labelled with @ (B2 = lat400+6, B11 = lat200+9, B7 = vert400+6)
+str112 b2.wav@lat400+6 b11.wav@lat200+9 b7.wav@vert400+6
 
 # A single band
 str112 band.wav --band lat400+9
@@ -112,7 +180,7 @@ str112 side_b.wav --format md,json --tag zenith \
     --out-dir ~/MISC/JSON/calibration_runs/20261212T190000Z/analysis
 ```
 
-Band labels are `lat` or `vert`, then `400` or `200`, then the level: `lat400+6`, `vert200+12`. Run `str112 --list-bands` for the table.
+Band labels are `lat` or `vert`, then `400` or `200`, then the level: `lat400+6`, `vert200+12`. Run `str112 --list-bands` for the table, and see [Which tracks to play](#which-tracks-to-play) for the track each label belongs to.
 
 For capture settings, see [docs/CAPTURE.md](docs/CAPTURE.md).
 
@@ -219,6 +287,25 @@ open("report.md", "w").write(render_markdown(report))
 data = report.to_dict()  # same content as the JSON output
 ```
 
+To find the tracks for a job from your own code (or an agent's), read the folio. It's plain JSON, so it needs nothing from `str112`:
+
+```python
+import json
+
+folio = json.load(open("folio/CBS-STR112-information-folio_rev1.json"))
+integ = folio["integrations"]["str112_vta_zenith"]
+tracks = {t["track_id"]: t for t in folio["tracks"]}
+
+for tid in integ["minimum_useful_sets"]["zenith_best"]:  # also: zenith_quick, vta
+    t = tracks[tid]
+    print(tid, t["str112"]["band_label"], t["groove_radius_mm"], "mm")
+# B2 lat400+6 138 mm … B13 lat200+15 89 mm
+
+label_to_track = integ["band_label_map"]  # "vert400+6" → "B7"
+```
+
+Each analysed band carries its label in `report.bands[i].spec.label` (`"band"` in the JSON), so `band_label_map` turns report rows back into record tracks.
+
 Lower-level pieces can be used on their own: `str112.identify.find_bands`, `str112.analysis.analyse_band`, `str112.diagnose.estimate_zenith`, `str112.geometry.ArmGeometry.tracking_error_deg` and the DSP blocks in `str112.dsp`. See [docs/API.md](docs/API.md).
 
 ## LLM-assisted calibration
@@ -227,6 +314,7 @@ Lower-level pieces can be used on their own: `str112.identify.find_bands`, `str1
 
 1. **Describe the tool once**, in a file the agent always reads: `AGENTS.md` or `CLAUDE.md` in your calibration project (or `~/.claude/CLAUDE.md`), or a Claude Code skill.
 2. **Pin the rig in a config file** (above), so the agent never guesses the arm geometry.
+   **Give it the folio** ([`folio/`](folio/README.md)) so it tells you exactly which tracks to play instead of guessing from the record's cover.
 3. **Name the tool in the goal or task** as the measurement to run, with pass criteria written against JSON fields.
 4. **Have the agent read the JSON**, not the ASCII. The ASCII and Markdown are for you.
 
@@ -241,6 +329,10 @@ Lower-level pieces can be used on their own: `str112.identify.find_bands`, `str1
 - Read RUN/analysis/<run>-str112-zenith.json (schema str112-vta-zenith/1, fields in docs/OUTPUT.md):
   diagnosis.findings[] (act on status ACTION in priority order), diagnosis.procedure[] (steps for
   the operator), diagnosis.zenith.zenith_deg (+ = toe-in), diagnosis.vta.tower_change_mm.
+- Tracks (Side B, from folio/CBS-STR112-information-folio_rev1.json,
+  integrations.str112_vta_zenith.minimum_useful_sets): zenith B2-B5 + B10-B13, quick zenith
+  B2 + B10, VTA B7-B9 + B15-B17, whole side B1-B17. Tell the operator the track numbers.
+  B1, B6, B14 and Side A are not analysed by str112.
 - Rules: fix priority-1 capture findings first; never act on LOW confidence without a repeat capture;
   one adjustment at a time, operator lifts the arm, then capture again; keep VTF in spec.
 ```
@@ -249,9 +341,11 @@ Lower-level pieces can be used on their own: `str112.identify.find_bands`, `str1
 
 ```markdown
 # Phase 3: zenith
-Resource: str112 (~/ZIP/str112-vta-zenith/README.md), rig config ~/MISC/JSON/str112_rig.json.
-Record: CBS STR-112 side B, lateral bands lat400 +6…+15 and lat200 +6…+15.
-Loop: capture → `str112 WAV --config RIG --format md,json --out-dir RUN/analysis --tag zenith-<n>`
+Resources: str112 (~/ZIP/str112-vta-zenith/README.md), the STR-112 folio
+(~/ZIP/str112-vta-zenith/folio/), rig config ~/MISC/JSON/str112_rig.json.
+Record: CBS STR-112 Side B, tracks B2–B5 and B10–B13 (lat400 +6…+15, lat200 +6…+15).
+Track map: folio/CBS-STR112-information-folio_rev1.json.
+Loop: play B2–B5, B10–B13 and capture → `str112 WAV --config RIG --format md,json --out-dir RUN/analysis --tag zenith-<n>`
       → fix capture findings → apply ONE zenith ACTION → repeat.
 Done when: diagnosis.zenith.polarity_ok is true, |zenith_deg| ≤ 0.25 (or ≤ 2σ) on two captures in
 a row, no overhang ACTION, and mean lateral fm_im_pct no higher than the previous iteration.
@@ -358,6 +452,7 @@ src/str112/
   synth.py      synthetic captures with known errors
   cli.py        str112 command
 docs/           METHOD, CAPTURE, OUTPUT, API, LLM
+folio/          CBS STR-112 information folio (JSON), its schema and validator
 examples/       reports from a real capture and from the demo
 tests/          pytest suite
 ```
@@ -365,7 +460,8 @@ tests/          pytest suite
 ## Credits and references
 
 - **Original author: Balle Clorin ("ersol").** The signal chain and much of the DSP come from his VTA analyzer script, posted on Audio Science Review in May 2026: ["Script for intermodulation distortion testing of vinyl playback, setting VTA, zenith etc. by test record"](https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496). This package is reworked from revision REV-23 of that script. It is a software version of **US Patent 4,359,768**, "Vertical tracking angle meter", by Abbagnaro and Gust (CBS Inc., 1982).
-- Band velocities, radii and θR = 16.5° are from **White, J. V. and Gust, D. A. (1979)**, the CBS STR-112 calibration paper.
+- Band velocities, radii and θR = 16.5° are from **White and Gust (1979)**: "Measurement of FM Distortion in Phonographs", JAES 27(3), 121–133, and "Three FM Methods for Measuring Tracking Angles of Phono Pickups", JAES 27(4), 242–249.
+- The track map and record data are from the CBS STR-112 cover and track list, collected with sources in [`folio/`](folio/README.md).
 - The idea of setting zenith by minimising IMD across the record comes from J.R. Boisclair's WAM Engineering work (Wally Tools), discussed in [AnalogPlanet: "Stylus Zenith Angle"](https://www.analogplanet.com/content/stylus-zenith-angle-heretofore-neglected-set-parameter-considered).
 - B. B. Bauer's tracking-error IMD analysis is the basis of the FM-IM/AM-IM interpretation.
 

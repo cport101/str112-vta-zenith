@@ -1,0 +1,1928 @@
+{
+  "schema_version": "1.1.0",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "changes": [
+        "Nominal displacements recomputed with the record's 6 dB = x2 convention (A5-A12 and IMD bands).",
+        "IMD bands: nominal low-tone displacement/velocity, groove radius, sideband frequencies, str112 band label.",
+        "Added effective theta_R 16.5 deg, level_scale, speed assumption, references R1-R4.",
+        "Added integrations.str112_vta_zenith (salient tracks, label map, known mismatches) and test_suite_index.",
+        "Added procedures.fm_tracking_angle; resolved two source issues; added five more."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "changes": [
+        "Initial folio."
+      ]
+    }
+  ],
+  "record": {
+    "record_id": "CBS_STR_112",
+    "catalog_number": "STR-112",
+    "manufacturer": "CBS Laboratories",
+    "title": "Square Wave Tracking and Intermodulation Test Record",
+    "cutting_vertical_angle_deg": 15,
+    "cutting_angle_approximate": true,
+    "pressing_plant": "Columbia Records Pressing Plant, Pitman",
+    "replaces": [
+      "STR-110",
+      "STR-111"
+    ],
+    "speed_rpm": null,
+    "release_year": null,
+    "track_count": 33,
+    "cutting_vertical_angle_note": "15 deg is the nominal cutting angle stated on the cover (S1). The effective vertical recording angle measured by CBS is 16.5 deg +/- 1 deg (see record.effective_vertical_recording_angle_deg); FM/VTA analysis uses 16.5.",
+    "effective_vertical_recording_angle_deg": 16.5,
+    "effective_vertical_recording_angle_tolerance_deg": 1.0,
+    "effective_vertical_recording_angle_source": [
+      "R2",
+      "R3"
+    ],
+    "speed_rpm_assumed": 33.333,
+    "speed_rpm_note": "Speed is not stated in S1/S2; speed_rpm stays null. 33 1/3 rpm is the value str112-vta-zenith assumes (--rpm default) and is consistent with the 67-138 mm band radii of a 12-inch LP. Confirm from the label.",
+    "diameter_in": null,
+    "level_scale": {
+      "zero_db_reference_um_peak": 11.2,
+      "zero_db_definition": "Peak displacement of the '0 dB music level' (S1). Equals the peak amplitude of a 1 kHz tone at 5 cm/s rms: 5*sqrt(2)/(2*pi*1000) cm = 11.25 um (derived).",
+      "source_notation": "1,12x10E-3 cm (S2) = 1.12e-3 cm = 11.2 um",
+      "db_step_convention": "6 dB = x2, 3 dB = x sqrt(2) (nominal doubling)",
+      "convention_evidence": [
+        "+18 dB lateral = 89.6 um = 8 x 11.2 (S1)",
+        "+12 dB vertical = 44.8 um = 4 x 11.2 (S1)",
+        "B1 -18 dB = 1.4 um = 11.2 / 8 (S1, S2)"
+      ],
+      "nominal_table_um_peak": {
+        "+6": 22.4,
+        "+9": 31.678,
+        "+12": 44.8,
+        "+15": 63.357,
+        "+18": 89.6
+      },
+      "note": "Exact 20*log10 ratios give values 0.2-0.6 % lower (e.g. 88.96 um at +18 dB); the record's own figures follow the doubling convention. Measured per-band amplitudes are printed on the record label and override these nominal values."
+    }
+  },
+  "units": {
+    "frequency": "Hz",
+    "displacement": "um peak unless specified",
+    "velocity": "cm/s",
+    "tracking_force": "gf",
+    "compliance": "um/mN",
+    "level": "dB with explicit reference",
+    "radius": "mm",
+    "angle": "deg",
+    "compliance_conversion": "1 cu = 1e-6 cm/dyn = 1 um/mN = 1 mm/N"
+  },
+  "groups": [
+    {
+      "group_id": "1A",
+      "source_label": "1A",
+      "test_type": "square_wave",
+      "radial_region": "outer",
+      "track_ids": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "order_on_side": 1
+    },
+    {
+      "group_id": "2A",
+      "source_label": "2A",
+      "test_type": "tracking_compliance",
+      "radial_region": "middle",
+      "track_ids": [
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9"
+      ],
+      "order_on_side": 2
+    },
+    {
+      "group_id": "3A",
+      "source_label": "3A",
+      "test_type": "tracking_compliance",
+      "radial_region": "middle",
+      "track_ids": [
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "order_on_side": 3
+    },
+    {
+      "group_id": "4A",
+      "source_label": "4A",
+      "test_type": "square_wave",
+      "radial_region": "inner",
+      "track_ids": [
+        "A13",
+        "A14",
+        "A15",
+        "A16"
+      ],
+      "order_on_side": 4
+    },
+    {
+      "group_id": "1B",
+      "source_label": "Band 1B",
+      "test_type": "imd_reference",
+      "radial_region": "outer",
+      "track_ids": [
+        "B1"
+      ],
+      "order_on_side": 1
+    },
+    {
+      "group_id": "2B",
+      "source_label": "2B",
+      "test_type": "intermodulation",
+      "radial_region": "outer",
+      "track_ids": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "order_on_side": 2,
+      "str112_family": "lateral 400 Hz"
+    },
+    {
+      "group_id": "3B",
+      "source_label": "3B",
+      "test_type": "intermodulation",
+      "radial_region": "outer",
+      "track_ids": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "order_on_side": 3,
+      "str112_family": "vertical 400 Hz"
+    },
+    {
+      "group_id": "4B",
+      "source_label": "4B",
+      "test_type": "intermodulation",
+      "radial_region": "inner",
+      "track_ids": [
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14"
+      ],
+      "order_on_side": 4,
+      "str112_family": "lateral 200 Hz"
+    },
+    {
+      "group_id": "5B",
+      "source_label": "3B",
+      "test_type": "intermodulation",
+      "radial_region": "inner",
+      "track_ids": [
+        "B15",
+        "B16",
+        "B17"
+      ],
+      "order_on_side": 5,
+      "str112_family": "vertical 200 Hz",
+      "note": "Printed label repeats '3B'. Use group_id 5B internally; source_label keeps the printed text."
+    }
+  ],
+  "tracks": [
+    {
+      "group_id": "1A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "outer",
+      "track_id": "A1",
+      "modulation_mode": "lateral",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 5,
+      "velocity_rms_cm_s": 5,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 1,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "1A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "outer",
+      "track_id": "A2",
+      "modulation_mode": "left",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 3.54,
+      "velocity_rms_cm_s": 3.54,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 2,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "1A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "outer",
+      "track_id": "A3",
+      "modulation_mode": "right",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 3.54,
+      "velocity_rms_cm_s": 3.54,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 3,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "1A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "outer",
+      "track_id": "A4",
+      "modulation_mode": "vertical",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 5,
+      "velocity_rms_cm_s": 5,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 4,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "2A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A5",
+      "modulation_mode": "lateral",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 6,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 22.4,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 4.2223,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 5,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "2A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A6",
+      "modulation_mode": "lateral",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 9,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 31.678,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 5.9712,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 6,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "2A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A7",
+      "modulation_mode": "lateral",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 12,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 44.8,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 8.4446,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 7,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "2A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A8",
+      "modulation_mode": "lateral",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 15,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 63.357,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 11.9425,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 8,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "2A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A9",
+      "modulation_mode": "lateral",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 18,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 89.6,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 16.8892,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 9,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "3A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A10",
+      "modulation_mode": "vertical",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 6,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 22.4,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 4.2223,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 10,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "3A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A11",
+      "modulation_mode": "vertical",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 9,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 31.678,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 5.9712,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 11,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "3A",
+      "test_type": "tracking_compliance",
+      "side": "A",
+      "radial_region": "middle",
+      "track_id": "A12",
+      "modulation_mode": "vertical",
+      "frequency_hz": 300,
+      "waveform": "sine",
+      "level_db": 12,
+      "level_reference": "11.2 um peak displacement",
+      "nominal_displacement_peak_um": 44.8,
+      "displacement_basis": "nominal, record convention (6 dB = x2 re 11.2 um); the measured amplitude printed on the record label overrides it",
+      "velocity_peak_cm_s": 8.4446,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 12,
+      "measured_label_displacement_peak_um": null,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "4A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "inner",
+      "track_id": "A13",
+      "modulation_mode": "lateral",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 5,
+      "velocity_rms_cm_s": 5,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 13,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "4A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "inner",
+      "track_id": "A14",
+      "modulation_mode": "left",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 3.54,
+      "velocity_rms_cm_s": 3.54,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 14,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "4A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "inner",
+      "track_id": "A15",
+      "modulation_mode": "right",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 3.54,
+      "velocity_rms_cm_s": 3.54,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 15,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "4A",
+      "test_type": "square_wave",
+      "side": "A",
+      "radial_region": "inner",
+      "track_id": "A16",
+      "modulation_mode": "vertical",
+      "frequency_hz": 1000,
+      "groove_displacement_waveform": "triangle",
+      "ideal_velocity_waveform": "square",
+      "velocity_peak_cm_s": 5,
+      "velocity_rms_cm_s": 5,
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 16,
+      "str112": {
+        "used": false,
+        "reason": "Side A; str112 analyses Side B two-tone bands only."
+      }
+    },
+    {
+      "group_id": "1B",
+      "test_type": "imd_reference",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B1",
+      "modulation_mode": "lateral",
+      "frequency_hz": 4000,
+      "waveform": "sine",
+      "displacement_peak_um": 1.4,
+      "level_db": -18,
+      "level_reference": "11.2 um peak displacement (0 dB music level)",
+      "velocity_level_db": -6,
+      "velocity_level_reference": "5 cm/s rms",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 1,
+      "level_check": "Consistent both ways: 11.2/8 = 1.4 um; and 2.5 cm/s rms at 4 kHz -> 3.54 cm/s peak -> 1.41 um. Verified arithmetic.",
+      "velocity_peak_cm_s": 3.5186,
+      "str112": {
+        "used": false,
+        "reason": "Carrier only, no low tone; str112 band finder skips it.",
+        "other_uses": [
+          "set carrier level on an IMD meter (S1)",
+          "speed check: measured carrier frequency / 4000 Hz",
+          "carrier-only noise and THD baseline for the IMD bands"
+        ]
+      }
+    },
+    {
+      "group_id": "2B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B2",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 6,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 2,
+      "nominal_low_frequency_displacement_peak_um": 22.4,
+      "nominal_low_frequency_velocity_peak_cm_s": 5.6297,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": 138,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat400+6",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "2B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B3",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 9,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 3,
+      "nominal_low_frequency_displacement_peak_um": 31.678,
+      "nominal_low_frequency_velocity_peak_cm_s": 7.9615,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": 135,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat400+9",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "2B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B4",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 12,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 4,
+      "nominal_low_frequency_displacement_peak_um": 44.8,
+      "nominal_low_frequency_velocity_peak_cm_s": 11.2595,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": 132,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat400+12",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "2B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B5",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 15,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 5,
+      "nominal_low_frequency_displacement_peak_um": 63.357,
+      "nominal_low_frequency_velocity_peak_cm_s": 15.9234,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": 128,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat400+15",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "2B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B6",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 18,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 6,
+      "nominal_low_frequency_displacement_peak_um": 89.6,
+      "nominal_low_frequency_velocity_peak_cm_s": 22.5189,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": null,
+      "groove_radius_source": "not tabulated in str112 / White & Gust data available here",
+      "str112": {
+        "used": false,
+        "band_label": "lat400+18",
+        "reason": "+18 dB is not in str112 BAND_TABLE. In a whole-side capture identify.find_bands labels it 'level above table' and drops it.",
+        "other_uses": [
+          "IMD vs level up to +18 dB (REW, envelope method)",
+          "mistracking onset at the maximum lateral level"
+        ]
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "3B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B7",
+      "modulation_mode": "vertical",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 6,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "vertical",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 7,
+      "nominal_low_frequency_displacement_peak_um": 22.4,
+      "nominal_low_frequency_velocity_peak_cm_s": 5.6297,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": 114,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "vert400+6",
+        "role": [
+          "vertical tracking angle (VTA)",
+          "tower change mm",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 16.5
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "3B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B8",
+      "modulation_mode": "vertical",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 9,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "vertical",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 8,
+      "nominal_low_frequency_displacement_peak_um": 31.678,
+      "nominal_low_frequency_velocity_peak_cm_s": 7.9615,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": 110,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "vert400+9",
+        "role": [
+          "vertical tracking angle (VTA)",
+          "tower change mm",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 16.5
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "3B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "outer",
+      "track_id": "B9",
+      "modulation_mode": "vertical",
+      "low_frequency_hz": 400,
+      "low_frequency_level_db": 12,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "vertical",
+      "first_order_sidebands_hz": [
+        3600,
+        4400
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 9,
+      "nominal_low_frequency_displacement_peak_um": 44.8,
+      "nominal_low_frequency_velocity_peak_cm_s": 11.2595,
+      "nominal_basis": "derived from S1; peak velocity agrees with White & Gust (1979) Table 2 as used by str112 (0.0563 m/s at +6 dB)",
+      "groove_radius_mm": 105,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "vert400+12",
+        "role": [
+          "vertical tracking angle (VTA)",
+          "tower change mm",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 16.5
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3600,
+        "d2H": 4400,
+        "d3L": 3200,
+        "d3H": 4800,
+        "d4L": 2800,
+        "d4H": 5200
+      }
+    },
+    {
+      "group_id": "4B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B10",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 6,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 10,
+      "nominal_low_frequency_displacement_peak_um": 22.4,
+      "nominal_low_frequency_velocity_peak_cm_s": 2.8149,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": 100,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat200+6",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    },
+    {
+      "group_id": "4B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B11",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 9,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 11,
+      "nominal_low_frequency_displacement_peak_um": 31.678,
+      "nominal_low_frequency_velocity_peak_cm_s": 3.9808,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": 97,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat200+9",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    },
+    {
+      "group_id": "4B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B12",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 12,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 12,
+      "nominal_low_frequency_displacement_peak_um": 44.8,
+      "nominal_low_frequency_velocity_peak_cm_s": 5.6297,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": 94,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat200+12",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    },
+    {
+      "group_id": "4B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B13",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 15,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 13,
+      "nominal_low_frequency_displacement_peak_um": 63.357,
+      "nominal_low_frequency_velocity_peak_cm_s": 7.9617,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": 89,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "lat200+15",
+        "role": [
+          "horizontal tracking angle",
+          "zenith fit",
+          "overhang check",
+          "polarity check",
+          "L-R stylus asymmetry",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 0.0
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    },
+    {
+      "group_id": "4B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B14",
+      "modulation_mode": "lateral",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 18,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "lateral",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 14,
+      "nominal_low_frequency_displacement_peak_um": 89.6,
+      "nominal_low_frequency_velocity_peak_cm_s": 11.2595,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": null,
+      "groove_radius_source": "not tabulated in str112 / White & Gust data available here",
+      "str112": {
+        "used": false,
+        "band_label": "lat200+18",
+        "reason": "+18 dB is not in str112 BAND_TABLE. In a whole-side capture identify.find_bands labels it 'level above table' and drops it.",
+        "other_uses": [
+          "IMD vs level up to +18 dB (REW, envelope method)",
+          "mistracking onset at the maximum lateral level"
+        ]
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    },
+    {
+      "group_id": "5B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B15",
+      "modulation_mode": "vertical",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 6,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "vertical",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 15,
+      "nominal_low_frequency_displacement_peak_um": 22.4,
+      "nominal_low_frequency_velocity_peak_cm_s": 2.8149,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": 77,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "vert200+6",
+        "role": [
+          "vertical tracking angle (VTA)",
+          "tower change mm",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 16.5
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    },
+    {
+      "group_id": "5B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B16",
+      "modulation_mode": "vertical",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 9,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "vertical",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 16,
+      "nominal_low_frequency_displacement_peak_um": 31.678,
+      "nominal_low_frequency_velocity_peak_cm_s": 3.9808,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": 72,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "vert200+9",
+        "role": [
+          "vertical tracking angle (VTA)",
+          "tower change mm",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 16.5
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    },
+    {
+      "group_id": "5B",
+      "test_type": "intermodulation",
+      "side": "B",
+      "radial_region": "inner",
+      "track_id": "B17",
+      "modulation_mode": "vertical",
+      "low_frequency_hz": 200,
+      "low_frequency_level_db": 12,
+      "low_frequency_level_reference": "dB re 11.2 um peak; +6 dB is 'the standard level according to the RIAA curve', 6 dB above the amplitude of 1 kHz at 5 cm/s rms (S1)",
+      "low_frequency_displacement_peak_um": null,
+      "carrier_frequency_hz": 4000,
+      "carrier_displacement_peak_um": 1.4,
+      "carrier_reference_track": "B1",
+      "carrier_modulation_mode": "vertical",
+      "first_order_sidebands_hz": [
+        3800,
+        4200
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "order_on_side": 17,
+      "nominal_low_frequency_displacement_peak_um": 44.8,
+      "nominal_low_frequency_velocity_peak_cm_s": 5.6297,
+      "nominal_basis": "ESTIMATE: S1 says only that the 200 Hz bands are 'similar' to the 400 Hz bands. Same displacement as 400 Hz (half the velocity) is the assumption of REV-23 and str112; not confirmed by CBS text.",
+      "groove_radius_mm": 67,
+      "groove_radius_source": "White & Gust (1979) Table 2 via str112 src/str112/bands.py; not in the CBS texts",
+      "str112": {
+        "used": true,
+        "band_label": "vert200+12",
+        "role": [
+          "vertical tracking angle (VTA)",
+          "tower change mm",
+          "IMD (FM-IM/AM-IM)",
+          "mistracking onset"
+        ],
+        "theta_r_deg": 16.5
+      },
+      "imd_sidebands_hz": {
+        "d2L": 3800,
+        "d2H": 4200,
+        "d3L": 3600,
+        "d3H": 4400,
+        "d4L": 3400,
+        "d4H": 4600
+      }
+    }
+  ],
+  "procedures": {
+    "square_wave": {
+      "track_ids": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A13",
+        "A14",
+        "A15",
+        "A16"
+      ],
+      "source_method": [
+        "Verify flat velocity response using a CBS frequency response test record.",
+        "Observe reproduced waveform and oscillations on horizontal portions.",
+        "Compare outer and inner groups."
+      ],
+      "interpretation": "Magnitude and duration of oscillations depend on stylus assembly and damping; ideal velocity response approaches a square wave. Not a unique effective tip mass measurement.",
+      "source_physics": {
+        "acceleration_formula": "V**2/R",
+        "velocity_unit": "cm/s",
+        "radius_unit": "cm",
+        "acceleration_unit": "cm/s^2",
+        "example_velocity_cm_s": 50,
+        "example_radius_cm": 0.00178,
+        "example_acceleration_cm_s2": 1400000,
+        "example_acceleration_g": 1400,
+        "example_acceleration_g_exact": 1432.0,
+        "note": "The example uses V = 50 cm/s, ten times this record's 5 cm/s square-wave bands. At 5 cm/s and R = 17.8 um, V^2/R = 1.4e4 cm/s^2 (about 14 g). Whether 50 is an OCR error for 5 cannot be told from the text; the source value is kept."
+      },
+      "digital_extension": [
+        "Capture unclipped waveform; account for playback EQ and acquisition bandwidth to recover velocity response.",
+        "Measure overshoot, ringing frequency, settling time and waveform symmetry; compare matched modes and radii."
+      ],
+      "piezo_loading": {
+        "source": "S1",
+        "rule": "r = 1/(omega*c) above the highest frequency of interest; 3000 ohm usually enough",
+        "applies_to": "crystal/ceramic (amplitude-responsive) pickups only"
+      }
+    },
+    "tracking_compliance": {
+      "track_ids": [
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "source_method": [
+        "Start at +6 dB and progress in 3 dB steps.",
+        "Detect mistracking by listening or waveform distortion on an oscilloscope.",
+        "Adjust VTF and/or antiskating as appropriate.",
+        "For compliance, gradually reduce VTF or increase amplitude until onset of mistracking.",
+        "Use actual peak displacement marked on record."
+      ],
+      "frequency_hz": 300,
+      "formulas": {
+        "source_cgs": "C_cm_per_dyne = A_cm / (980 * F_gf)",
+        "derived_si": "C_um_per_mN = A_um / (9.80665 * F_gf)",
+        "force_conversion_source_dyn_per_gf": 980,
+        "force_conversion_si_mN_per_gf": 9.80665
+      },
+      "assumptions": [
+        "45 degree groove sidewalls for lateral formula",
+        "CBS threshold method estimates dynamic compliance at 300 Hz, not 100 Hz or 10 Hz."
+      ],
+      "digital_extension": [
+        "Log VTF, antiskating, channel waveforms, HD2/HD3 and onset criterion.",
+        "Do not extrapolate compliance to another frequency without a validated model.",
+        "Stay within manufacturer VTF limits; report bounds if onset cannot safely be measured."
+      ],
+      "source_reported_max_displacement_um": {
+        "lateral": 89.6,
+        "vertical": 44.8,
+        "note": "Consistent with the nominal table: 89.6 = 8 x 11.2, 44.8 = 4 x 11.2. S1's 'four times the nominal level' takes +6 dB (22.4 um) as nominal."
+      },
+      "worked_example": {
+        "status": "illustrative arithmetic, not a measurement",
+        "case": "mistracking onset on A9 (+18 dB lateral, 89.6 um) when VTF is lowered to 0.6 gf",
+        "C_um_per_mN": 15.23,
+        "C_cu": 15.23,
+        "cgs_check_cm_per_dyn": 1.524e-05
+      }
+    },
+    "intermodulation": {
+      "track_ids": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17"
+      ],
+      "reference_track": "B1",
+      "source_method": [
+        "Set carrier level using B1.",
+        "High-pass filter output to remove low-frequency tone while retaining carrier modulation.",
+        "Measure peak-to-peak carrier envelope at crest and trough."
+      ],
+      "formula_source_transcription": "I.M. = [(Amax = Amin)/(Amax + Amin)] x 100%.",
+      "formula_interpreted": "100 * (Amax - Amin) / (Amax + Amin)",
+      "formula_status": "Interpreted correction of an apparent transcription error ('=' for '-'); the envelope formula with a minus sign is the standard one. Verify against the printed cover.",
+      "interpretation": "Amplitude modulation estimate, not necessarily equivalent to total spectral IMD. Possible causes include stylus-point impedance, tracking distortion and transducer nonlinearities.",
+      "digital_extension": [
+        "Use carrier envelope or calibrated spectral analysis; retain relevant sidebands.",
+        "Report envelope IMD separately from spectral sideband metrics and specify filter and estimator.",
+        "For vertical tests use appropriate channel difference after verifying polarity."
+      ]
+    },
+    "fm_tracking_angle": {
+      "status": "method from R1-R3 as implemented in str112-vta-zenith; not on the CBS cover",
+      "track_ids": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B15",
+        "B16",
+        "B17"
+      ],
+      "principle": "A tracking-angle error frequency-modulates the 4 kHz carrier at the low-tone rate. The FM component in phase with the low tone's velocity gives the angle; the quadrature component comes from tracing.",
+      "formula": "theta_P = arctan(tan(theta_R) + C*R*F/V)",
+      "C": "2*pi*rpm / (60 * f_carrier * cos(theta_R))",
+      "variables": {
+        "F": "in-phase peak FM deviation, Hz",
+        "R": "groove radius, m",
+        "V": "peak velocity of the low tone, m/s",
+        "theta_R": "16.5 deg vertical, 0 deg lateral"
+      },
+      "sensitivity_example": "lat400+6 (R 138 mm): 1 deg error ~ 8 Hz deviation ~ 1 % first-order IMD",
+      "zenith_model": "HTA(r_i) = g(r_i) + z, g = arm geometric tracking error; z fitted over lateral bands",
+      "vta_adjustment": "tower change mm = -error_deg / (57.3 / L_mm deg/mm); 0.183 deg/mm at L = 313 mm",
+      "references": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    }
+  },
+  "integrations": {
+    "str112_vta_zenith": {
+      "repo": "cport101/str112-vta-zenith",
+      "version": "1.3.0",
+      "commit": "c7927de",
+      "checked": "2026-12-13",
+      "purpose": "zenith, overhang check and VTA from FM of the 4 kHz carrier; REW-style IMD",
+      "salient_track_ids": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B15",
+        "B16",
+        "B17"
+      ],
+      "minimum_useful_sets": {
+        "zenith_best": [
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B10",
+          "B11",
+          "B12",
+          "B13"
+        ],
+        "zenith_quick": [
+          "B2",
+          "B10"
+        ],
+        "vta": [
+          "B7",
+          "B8",
+          "B9",
+          "B15",
+          "B16",
+          "B17"
+        ],
+        "whole_side": "capture B1-B17 in one file; bands found by content"
+      },
+      "on_record_not_analysed": {
+        "B1": "carrier only",
+        "B6": "+18 dB lateral 400 Hz, outside str112 band table",
+        "B14": "+18 dB lateral 200 Hz, outside str112 band table",
+        "A1-A16": "Side A is not analysed by str112"
+      },
+      "band_label_map": {
+        "lat400+6": "B2",
+        "lat400+9": "B3",
+        "lat400+12": "B4",
+        "lat400+15": "B5",
+        "lat400+18": "B6",
+        "vert400+6": "B7",
+        "vert400+9": "B8",
+        "vert400+12": "B9",
+        "lat200+6": "B10",
+        "lat200+9": "B11",
+        "lat200+12": "B12",
+        "lat200+15": "B13",
+        "lat200+18": "B14",
+        "vert200+6": "B15",
+        "vert200+9": "B16",
+        "vert200+12": "B17"
+      },
+      "capture_requirements": {
+        "min_band_seconds": 4,
+        "recommended_band_seconds": 8,
+        "sample_rate_hz_min": 48000,
+        "bit_depth_min": 16,
+        "peak_dbfs_range_on_loudest_band": [
+          -20,
+          -3
+        ],
+        "eq": "flat preferred; use --eq riaa for a RIAA-equalised capture"
+      },
+      "known_mismatches": [
+        {
+          "id": "M1",
+          "issue": "str112 calls lateral bands 'Group 1B' and vertical bands 'Group 2B' (README, bands.py). On the record 1B is the 4 kHz reference band and the two-tone bands are 2B-5B.",
+          "where": [
+            "README.md line 65, 67",
+            "src/str112/bands.py lines 7, 32, 46"
+          ],
+          "suggested_fix": "Name them by record group: lateral = 2B + 4B, vertical = 3B + 5B (printed '3B')."
+        },
+        {
+          "id": "M2",
+          "issue": "B6 and B14 (+18 dB lateral) are on the record but not in BAND_TABLE.",
+          "effect": "Dropped as 'level above table'; mistracking at the top lateral level is not reported.",
+          "suggested_fix": "Add +18 dB lateral entries once radius and velocity are known (W&G Table 2 or measured)."
+        },
+        {
+          "id": "M3",
+          "issue": "identify.find_bands labels levels relative to the quietest band in each group. A whole-side capture that starts after the +6 dB band would shift every label up one step.",
+          "mitigation": "For partial captures, label files explicitly (file.wav@lat400+9)."
+        },
+        {
+          "id": "M4",
+          "issue": "README.md line 368 and cli.py line 252 cite 'Gust, D. A.'; the 1979 JAES co-author is Arthur J. Gust.",
+          "suggested_fix": "White, J. V. and Gust, A. J. (1979); cite R1 and/or R2."
+        }
+      ]
+    }
+  },
+  "test_suite_index": {
+    "status": "assistant-added task map; track IDs from the folio",
+    "tasks": [
+      {
+        "task": "zenith and overhang",
+        "tracks": [
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B10",
+          "B11",
+          "B12",
+          "B13"
+        ],
+        "tool": "str112"
+      },
+      {
+        "task": "VTA / SRA (effective)",
+        "tracks": [
+          "B7",
+          "B8",
+          "B9",
+          "B15",
+          "B16",
+          "B17"
+        ],
+        "tool": "str112"
+      },
+      {
+        "task": "IMD vs level, lateral",
+        "tracks": [
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14"
+        ],
+        "tool": "str112 (+6..+15) or REW / envelope method (all)"
+      },
+      {
+        "task": "IMD vs level, vertical",
+        "tracks": [
+          "B7",
+          "B8",
+          "B9",
+          "B15",
+          "B16",
+          "B17"
+        ],
+        "tool": "str112 or REW"
+      },
+      {
+        "task": "carrier level, speed, noise baseline",
+        "tracks": [
+          "B1"
+        ],
+        "tool": "REW / meter"
+      },
+      {
+        "task": "VTF and anti-skate by tracking limit",
+        "tracks": [
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "tool": "scope or HD2/HD3"
+      },
+      {
+        "task": "dynamic compliance at 300 Hz",
+        "tracks": [
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "tool": "threshold method, procedures.tracking_compliance"
+      },
+      {
+        "task": "stylus damping / ringing",
+        "tracks": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A13",
+          "A14",
+          "A15",
+          "A16"
+        ],
+        "tool": "waveform capture, procedures.square_wave"
+      },
+      {
+        "task": "channel identity and polarity",
+        "tracks": [
+          "A2",
+          "A3",
+          "A1",
+          "A4"
+        ],
+        "tool": "left/right single-channel bands; lateral in phase, vertical in antiphase"
+      },
+      {
+        "task": "outer vs inner radius comparison",
+        "tracks": [
+          "A1-A4 vs A13-A16",
+          "B2-B9 vs B10-B17"
+        ],
+        "tool": "any"
+      }
+    ]
+  },
+  "analysis_guidance": {
+    "status": "assistant-added implementation guidance, not CBS specification",
+    "capture_metadata_fields": [
+      "cartridge",
+      "stylus_profile",
+      "tonearm",
+      "track_id",
+      "vtf_gf",
+      "antiskating_setting",
+      "load_ohm",
+      "load_pf",
+      "phono_equalization",
+      "sample_rate_hz",
+      "bit_depth",
+      "capture_file",
+      "record_copy_id",
+      "repeat_index"
+    ],
+    "channel_matrix": {
+      "lateral": "(L+R)/2",
+      "vertical": "(L-R)/2",
+      "left": "L",
+      "right": "R",
+      "condition": "Verify channel polarity and gain first.",
+      "str112_note": "str112 analyses L and R separately; vertical bands use sign -1 on L (antiphase walls) and flag bands whose L/R low-tone phase is wrong."
+    },
+    "missing_data_policy": "null means not supplied; never substitute guessed values. Fields named nominal_* are derived and carry a *_basis note; values marked ESTIMATE must not be reported as record data. No universal pass/fail thresholds supplied.",
+    "provenance_policy": "Track metadata and source methods come from supplied texts; nominal calculations, normalized group IDs, digital extensions and interpreted formula are assistant-derived. Fields under integrations, test_suite_index, procedures.fm_tracking_angle and groove_radius_mm come from str112-vta-zenith or R1-R3, not from S1/S2."
+  },
+  "source_issues": [
+    {
+      "issue": "Final Side B group repeats label 3B",
+      "resolution": "Unique internal ID 5B; original label retained."
+    },
+    {
+      "issue": "Reference notation 1.12 x 10E-3 cm is ambiguous",
+      "resolution": "11.2 um; confirmed by arithmetic (B1 1.4 um = 11.2/8, and 1 kHz at 5 cm/s rms = 11.25 um). Original text kept in sources.",
+      "status": "resolved in 1.1.0"
+    },
+    {
+      "issue": "Manual says +18 dB is 'four times the nominal level' and gives 89.6 um",
+      "resolution": "Not a contradiction: 'nominal' means the +6 dB level (22.4 um), and the record uses 6 dB = x2. v1.1.0 derives nominal values with that convention (see record.level_scale).",
+      "status": "resolved in 1.1.0"
+    },
+    {
+      "issue": "IMD numerator transcribed with equals sign",
+      "resolution": "Preserve source and separately provide conventional envelope difference formula."
+    },
+    {
+      "issue": "OCR-like ym/pm, sec?, and 1/we notation",
+      "resolution": "Normalize displacement to um and acceleration to cm/s^2 where context supports it; retain raw text."
+    },
+    {
+      "issue": "Figures and actual per-band calibrated amplitudes not supplied",
+      "resolution": "Do not invent figures or measured values."
+    },
+    {
+      "issue": "Cover gives 15 deg cutting angle; CBS measured effective theta_R = 16.5 +/- 1 deg",
+      "resolution": "Both kept; FM/VTA analysis uses 16.5 (R2, R3)."
+    },
+    {
+      "issue": "Band radii are not in the CBS texts",
+      "resolution": "Radii for IMD bands taken from str112 (White & Gust 1979 Table 2); +18 dB and Side A radii unknown (null)."
+    },
+    {
+      "issue": "200 Hz band levels described only as 'similar' to 400 Hz",
+      "resolution": "Nominal values marked ESTIMATE (constant displacement)."
+    },
+    {
+      "issue": "Square-wave acceleration example uses V = 50 cm/s; record bands are 5 cm/s",
+      "resolution": "Source value kept; note added under procedures.square_wave.source_physics."
+    },
+    {
+      "issue": "Speed and release year not stated",
+      "resolution": "speed_rpm and release_year stay null; speed_rpm_assumed = 33.333."
+    }
+  ],
+  "references": [
+    {
+      "ref_id": "R1",
+      "citation": "White, J. V.; Gust, A. J. (1979). Measurement of FM Distortion in Phonographs. JAES 27(3), 121-133.",
+      "url": "https://www.aes.org/e-lib/browse.cfm?elib=3221",
+      "verification": "metadata and abstract checked 2026-12-13; full text not read",
+      "relevance": "FM of 4 kHz by 400 Hz on STR-112; real FM = tracking angle, imaginary FM = tracing"
+    },
+    {
+      "ref_id": "R2",
+      "citation": "White, J. V.; Gust, A. J. (1979). Three FM Methods for Measuring Tracking Angles of Phono Pickups. JAES 27(4), 242-249.",
+      "url": "https://www.aes.org/e-lib/browse.cfm?elib=3213",
+      "verification": "metadata and abstract checked 2026-12-13; full text not read",
+      "relevance": "VTA by FM methods using STR-112; calibration tolerance about +/-5 %"
+    },
+    {
+      "ref_id": "R3",
+      "citation": "Abbagnaro, L. A.; Gust, A. J. Vertical tracking angle meter. US Patent 4,359,768 (filed 1981-04-06, granted 1982-11-16), CBS Inc.",
+      "url": "https://patents.google.com/patent/US4359768",
+      "verification": "bibliographic data and theta_R = 16.5 +/- 1 deg checked 2026-12-13",
+      "relevance": "signal chain implemented by REV-23 and str112; STR-112 effective vertical angle"
+    },
+    {
+      "ref_id": "R4",
+      "citation": "Clorin, B. ('ersol'). VTA analyzer script REV-23, Audio Science Review, May 2026.",
+      "url": "https://www.audiosciencereview.com/forum/index.php?threads/script-for-intermodulation-distortion-testing-of-vinyl-playback-setting-vta-zenith-etc-by-test-record.66496",
+      "verification": "as cited by str112 1.3.0; not opened here",
+      "relevance": "origin of str112 band table and DSP"
+    }
+  ],
+  "sources": [
+    {
+      "filename": "cbs_str_112_info.txt",
+      "source_id": "S1",
+      "verbatim_text": "CBS LABORATORIES\n\nSTR 112\n\nSQUARE WAVE TRACKING AND INTERMODULATION\n\nTEST RECORD\n\nThe STR-112 permits detailed study of tracking capabilities of\nstereophonic phonograph pickups. The square wave modulation\nallows a rapid appraisal of stylus-tip mass, damping, and tracking.\nLow frequency compliance and tracking are determined by means\nof 300 Hz bands of progressively increasing amplitude.\nIntermodulation distortion measurements are made possible by\ngraduated 200 and 400 Hz intermodulation test bands. Furthermore,\nall of these tests are provided in left-right or lateral-vertical\nmodulation modes. The STR-112 has been cut with vertical angle\napproximating 15°, which is representative of current recording\npractice. It replaces the now-obsolete STR-110 and STR-111 Test\nRecords.\n\nSQUARE-WAVE TESTS\n\nTwo groups of four 1000 Hz square-wave test bands are provided on\nthe STR-112, Side A, at the outer and inner radii of the disc. These\nbands are placed in a _lateral-left-right-vertical modulation\nsequence. The actual modulation excursion, as viewed under a\nmicroscope, is a triangle wave. Therefore, playback with an ideal\nvelocity responsive pickup will yield a square wave. The velocity at\nthe “slopes” is 5 cm per second in the lateral or vertical mode and\n3.54 cm per second in the left and right mode (the rms and maximum\nvelocities of such a wave being identical).\n\nIf the record were infinitely rigid, and the effective stylus-tip\nimpedance zero, then the stylus motion at each groove wall would\nbe projected as a series of V-shaped segments topped by an arc\nwith a radius equal to the radius of the stylus (Figure 1). The normal\nacceleration at the arc-shaped portion is given by equation V2/R\nwhere V is the linear groove velocity in cm per second and R is the\nstylus tip radius in centimeters. With V = 50 cm per second and R =\n.0007 inch (.00178 cm) accelerations of the order of 1,400,000 cm\nper sec? (equivalent to 1400 G units) would occur. Acceleration at\nthe bottom of the V-shaped segment would be infinite. However,\nbecause of the vertical pickup force, the sylus actually deforms the\nelastic groove wall. Also, the mass and damping of the stylus are not\nzero. The abrupt changes in slope tend to cause oscillations of the\ndynamic system comprising the stylus assembly and groove\n\nFIGURE 1.  THEORETICAL AND PRACTICAL WAVEFORMS\n\ncompliance. This is illustrated by the broken line. With a velocity\nresponsive pickup (magnetic, moving coil, etc.), the square wave\nwill exhibit oscillations on its horizontal portions which correspond\nto the slopes of the V. The magnitude and duration of these\noscillations will depend upon the sylus assembly and damping.\nIdeally, a square wave will be approached.\n\nA piezoelectric (crystal, ceramic) pickup is amplitude responsive,\nand, therefore, its voltage function will portray a triangular wave. To\nconvert a crystal or ceramic pickup to veloicty-responsive\noperation, a resistor, r, should be connected across its terminals; the\nrelationship between r and the pickup capacity, c, being such that r\n= 1/we above the-highest frequency of interest. Usually, a 3000-ohm\nresistor will suffice for this purpose.\n\nPrior to testing the square wave response of any pickup, its velocity\nresponse-frequency characteristic should be verified with one of the\nCBS Laboratories Frequency Response Test Records. If the\ncharacteristic is not “flat,” then the square wave will be altered and\nits interpretation becomes difficult.\n\nTRACKING\n\nTracking bands with high level lateral and vertical modulation are\nprovided between the outer and inner square-wave bands on Side A.\nThese bands may be used to examine the tracking ability of a\ncartridge as well as to calculate the compliance of the pickup in the\nlateral and vertical modes.\n\nThese bands contain sine. wave modulation recorded in increments\nof increasingly higher level. Both lateral and vertical bands begin at\nthe level of +6 dB relative to 11.2 ym which is equivalent to the “O\ndB” music level at 300 Hz, and increase in 3 dB steps. The lateral\nband reaches +18 dB which is four times the nominal level or 89.6\npm, and is representative of the maximum excursion reached on\nrecorded musical program. The vertical peak amplitude reaches\n+12 dB or 44.8 pm. This level is limited by the thickness of the\nlacquer coating available on recording masters. The +12 dB level\nalso represents the maximum modulation excursion encountered on\nmusic program discs.\n\nTo use these bands for determining tracking ability, begin with the\n+6 dB signal and determine if mistracking occurs on this or subse-\nquent higher levels by listening or by observing waveform distortion\non an oscilloscope. Adjustments of vertical tracking force and/or\nantiskating force may permit tracking the higher levels.\n\nThe 300 Hz compliance value of the pickup may be easily deter-\nmined by the following method. Referring to Figure 2, let the normal\nstylus force against the groove by Fy dynes. (Dynes are obtained by\nmultiplying grams by 980.) This is an average force. As the stylus\nfollows the groove modulation, this force will be modulated by the\nquantity Ay/Cy, where Ay is the vertical peak amplitude and Cy is the\nvertical pickup compliance. If Fy is gradually diminished or the\namplitude is increased, eventually the quantity Av/Cy equals Fy,\nthen the stylus loses contact with the groove and mistracking occurs.\nIn that instance the vertical compliance may be calculated by the\nequation:\n\nCv = Av/Fv (dynes) cm/dyne\n   = Av/980 F (grams) cm/dyne\n\nA similar situation takes place with lateral modulation of peak am-\nplitude Ay when the groove has 45° sidewalls and the following\napplies:\n\nCL = AL/Fv (dynes) cm/dyne\n   = AL/980 F (grams) cm/dyne\n\nThe lateral and vertical amplitudes of the 300 Hz bands have been\nmeasured with precision, and are appropriately labeled on\nthe record.\n\nFIGURE 2. COMPLIANCE MEASUREMENT\n\nINTERMODULATION TESTS\n\nIntermodulation tests are valuable for studying those forms of\ndistortion which occur when the presence of one signal affects\nthe amplitude of another signal. For example, when a large-\namplitude low-frequency wave is reproduced with a pickup which\nhas an unduly high stylus-point impedance, the instantaneous\nforce between the stylus and the groove wall may vary from\nalmost twice the steady-state force to practically zero. This effect\nby itself will not cause significant distortion in the low-frequency\nsignal, however, it might greatly affect the amplitude of a high-\nfrequency signal superimposed upon the low-frequency signal.\nThe resulting “modulation” of the high-frequency signal by the\nlow-frequency signal will give rise to unpleasant sum and dif-\nference inharmonic components. Another common cause of\nintermodulation is misalignment between the motion of the stylus\nand the groove modulation, i.e., “tracking distortion.” Additionally,\nany nonlinearities in the transducer mechanism will cause inter-\nmodulation between two simultaneous tones.\n\nIn the STR-112, intermodulation test tones were recorded by com-\nbining variable amplitude 400 and 200 Hz tones, respectively,\nwith a 4000 Hz tone of constant amplitude. To observe this inter-\nmodulation, the pickup output is connected to an oscilloscope\nafter passing through a high-pass filter to eliminate the low\nfrequency tone. If there is no intermodulation, the high-frequency\nsignal will have a constant amplitude; if there is intermodulation,\nthen it will have the appearance of a modulated carrier as shown\nin Figure 3. To a first approximation, the degree of intermod-\nulation can be ascertained by measuring the peak-to-peak\namplitudes at the crest and the trough of the wave. Let these\nbe Amax and Amin. The intermodulation is then given by the\nequation:\n\nI.M. = [(Amax = Amin)/(Amax + Amin)] x 100%.\n\nFIGURE 3.  HIGH PASS FILTER OUTPUT WAVEFORMS\n\nTwo sets of intermodulation test bands have been provided on Side\nB of the STR-112. The outer set contains 400 and 4000 Hz tones, the\ninner set 200 and 4000 Hz tones. This allows the intermodulation\ntests to take place at frequencies where the greatest recorded am-\nplitudes are apt to occur and also permits the record to be used\nwith intermodulation test meters.\n\nFirst on Side B is a lateral 4000 Hz band recorded at a level 6 dB\nbelow the standard recording level of 5 cm per second rms, and\nwhich corresponds to a peak amplitude of 1.4 pm. This level was\nchosen sufficiently low to obtain a radius of curvature of groove\nmodulation substantially greater than the stylus radius. This first\nband may be conveniently used to set the carrier level on the inter-\nmodulation meter. On the next band, a 400 Hz lateral tone is added\nat the standard level according to the RIAA curve. This level is 6 dB\nabove the amplitude of a 1000 Hz tone recorded at 5 cm per second\nrms. On the succeeding bands, the 4000 Hz tone remains constant\nbut the 400 Hz tone is increased in 3 dB steps until a +18 dB level is\nobtained. In general, amplitudes of this magnitude are seldom en-\ncountered during music program reproduction.\n\nIn the next band group, the 4000 Hz tone has the same amplitude as\nin the first band, but is recorded in the vertical mode. The 400 Hz\ntones at +6, +9, +12 dB also are recorded in the vertical mode.\nHigher levels of vertical modulation were not provided because of\nthickness limitations of the master lacquer disc. For the same\nreason, vertical modulation at a level greater than +12 dB at low\nfrequencies is not likely to be found in commercial stereophonic\nrecords.\n\nThe 200-4000 Hz bands, lateral and vertical, are similar to the\n400-4000 Hz bands, and are located on the inside half of Side B.\n"
+    },
+    {
+      "filename": "cbs_str_112_info_tracks.txt",
+      "source_id": "S2",
+      "verbatim_text": "Trackslist \nGroup 1A: 1000 cps Square Wave.\t\nA1\t\tLateral 5.0 cm. per sec.\nA2\t\tLeft 3.54 cm. per sec.\nA3\t\tRight 3.54 cm. per sec.\nA4\t\tVertical 5.0 cm. per sec.\nGroup 2A: 300 cps Lateral Tracking Test. dB re 1,12x10E-3 cm peak amplitude.\t\nA5\t\t+6 dB\nA6\t\t+9 dB\nA7\t\t+12 dB\nA8\t\t+15 dB\nA9\t\t+18 dB\nGroup 3A: 300 cps Vertical Tracking Test. dB re 1,12x10E-3 cm peak amplitude.\t\nA10\t\t+6 dB\nA11\t\t+9 dB\nA12\t\t+12 dB\nGroup 4A: Identical to Group 1A: 1000 cps Square Wave.\t\nA13\t\tLateral 5.0 cm. per sec.\nA14\t\tLeft 3.54 cm. per sec.\nA15\t\tRight 3.54 cm. per sec.\nA16\t\tVertical 5.0 cm. per sec.\nBand 1B:\t\nB1\t\t4000 cps Reference Tone: -18 dB re 1.12 x 10E-3 cm. peak amplitude; constant level for all intermodulation test bands.\nGroup 2B Lateral Intermodulation Test: 400 cps:\t\nB2\t\t+6 dB\nB3\t\t+9 dB\nB4\t\t+12 dB\nB5\t\t+15 dB\nB6\t\t+18 dB\nGroup 3B Vertical Intermodulation Test: 400 cps:\t\nB7\t\t+6 dB\nB8\t\t+9 dB\nB9\t\t+12 dB\nGroup 4B Lateral Intermodulation Test: 200 cps:\t\nB10\t\t+6 dB\nB11\t\t+9 dB\nB12\t\t+12 dB\nB13\t\t+15 dB\nB14\t\t+18 dB\nGroup 3B Vertical Intermodulation Test: 200 cps:\t\nB15\t\t+6 dB\nB16\t\t+9 dB\nB17\t\t+12 dB\nPressed By – Columbia Records Pressing Plant, Pitman\ntest record from CBS laboratories for broadcasters etc.\n\nCBS STR-112 (VTA 15°) replaced CBS Test Records STR-110 (VTA 2.5° according to text on back cover of STR-160) and STR-111 (this one, VTA 15° according to text on back cover of STR-160). STR-112 has test procedure instructions and test result interpretation info on back cover which is very useful in regards to STR-111 (same titles but new cut/matrix numbers, otherwise seemingly identical STR-112)\n"
+    }
+  ]
+}

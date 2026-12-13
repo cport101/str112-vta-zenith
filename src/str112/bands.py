@@ -4,10 +4,14 @@
 
 The STR-112 bands used here are the two-tone intermodulation bands of
 Side B: a low tone (400 Hz or 200 Hz) plus a 4 kHz carrier, cut either
-laterally (Group 1B, horizontal tracking) or vertically (Group 2B, vertical
-tracking). Peak velocities and groove radii come from White & Gust (1979),
-Table 2, as used by the VTA analyzer REV-23. The 200 Hz velocities are
-constant-displacement estimates (half the 400 Hz value).
+laterally (record groups 2B and 4B, tracks B2-B5 and B10-B13: horizontal
+tracking) or vertically (groups 3B and 5B, the latter printed '3B' on the
+record, tracks B7-B9 and B15-B17: vertical tracking). Band 1B (B1) is the
+carrier-only reference and the +18 dB lateral tracks (B6, B14) are not in
+the table; see folio/ for the full track map. Peak velocities and groove
+radii come from White & Gust (1979), Table 2, as used by the VTA analyzer
+REV-23. The 200 Hz velocities are constant-displacement estimates (half the
+400 Hz value).
 
 Examples
 --------
@@ -29,7 +33,7 @@ F_CARRIER_HZ = 4000.0
 
 # {modulation: {tone_pair: {level: (peak_vel m/s, groove_radius m)}}}
 BAND_TABLE: dict[str, dict[int, dict[str, tuple[float, float]]]] = {
-    "lateral": {  # Group 1B → horizontal tracking angle (zenith)
+    "lateral": {  # groups 2B (B2-B5) and 4B (B10-B13) → horizontal angle, zenith
         400: {
             "+6dB": (0.0563, 0.138),
             "+9dB": (0.0796, 0.135),
@@ -43,7 +47,7 @@ BAND_TABLE: dict[str, dict[int, dict[str, tuple[float, float]]]] = {
             "+15dB": (0.07960, 0.089),
         },
     },
-    "vertical": {  # Group 2B → vertical tracking angle (VTA)
+    "vertical": {  # groups 3B (B7-B9) and 5B (B15-B17) → vertical angle, VTA
         400: {
             "+6dB": (0.0563, 0.114),
             "+9dB": (0.0796, 0.110),

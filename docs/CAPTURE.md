@@ -14,12 +14,18 @@
 
 ## What to capture
 
-| Goal | Bands | Notes |
-|---|---|---|
-| **Zenith (best)** | all eight lateral bands: lat400 +6…+15 and lat200 +6…+15 | 89–138 mm, either side of the 121 mm null; separates zenith from overhang and confirms polarity |
-| Zenith (quick) | lat400+6 and lat200+6 | two radii, about 40 mm apart |
-| VTA | vert400 +6…+12, vert200 +6…+12 | the level steps also show mistracking |
-| Everything | the whole of Side B in one recording | bands are found by content |
+All analysed tracks are on **Side B**. Track numbers are the record's (B1 is the first band of Side B).
+
+| Goal | Tracks to play | Band labels | Notes |
+|---|---|---|---|
+| **Zenith (best)** | B2–B5 and B10–B13 | lat400 +6…+15, lat200 +6…+15 | 89–138 mm, either side of the 121 mm null; separates zenith from overhang and confirms polarity |
+| Zenith (quick) | B2 and B10 | lat400+6, lat200+6 | two radii, 38 mm apart |
+| VTA | B7–B9 and B15–B17 | vert400 +6…+12, vert200 +6…+12 | the level steps also show mistracking |
+| Everything | B1–B17 in one recording | found by content | start **before** B2 so the +6 dB bands are captured (see below) |
+
+Skipped by `str112`: B1 (4 kHz carrier only), B6 and B14 (+18 dB lateral, not in the band table) and all of Side A. B1 is still useful in REW as a speed check (measured carrier ÷ 4000 Hz).
+
+**Partial captures.** In a whole-side file the band finder labels levels upward from the quietest band of each group. If a capture starts at B3, then B3 is labelled +6 dB and every label in that group is one step low. When you record only part of a group, save one file per track and label it, for example `b3.wav@lat400+9`.
 
 Let each band play for at least 8 s. The analyser trims about 0.5 s at each edge.
 

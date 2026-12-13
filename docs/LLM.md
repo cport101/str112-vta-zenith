@@ -5,9 +5,10 @@
 The pattern is simple:
 
 1. **Describe the tool once**, in a file the agent always reads (`AGENTS.md`, `CLAUDE.md`, or a skill).
-2. **Pin the set-up in a config file**, so the agent never guesses the arm geometry.
-3. **Name it in the goal or task** as the measurement to run, with pass criteria in terms of its JSON fields.
-4. **Have the agent read the JSON**, not the ASCII. The ASCII and Markdown are for you.
+2. **Give it the track map** (the STR-112 folio), so it names the exact tracks to play.
+3. **Pin the set-up in a config file**, so the agent never guesses the arm geometry.
+4. **Name it in the goal or task** as the measurement to run, with pass criteria in terms of its JSON fields.
+5. **Have the agent read the JSON**, not the ASCII. The ASCII and Markdown are for you.
 
 ## 1. Tell the agent about the tool
 
@@ -23,6 +24,10 @@ Put this in the project's `AGENTS.md` or `CLAUDE.md` (or in `~/.claude/CLAUDE.md
   Never type the arm geometry by hand; if the rig changes, update the config file and say so.
 - Input: a stereo WAV of STR-112 Side B (whole side, bands found by content) or one file
   per band labelled `file.wav@lat400+6`. Captures through a RIAA stage need `--eq riaa`.
+- Tracks to play (all Side B; map in ~/ZIP/str112-vta-zenith/folio/CBS-STR112-information-folio_rev1.json,
+  `integrations.str112_vta_zenith`): zenith B2-B5 + B10-B13; quick zenith B2 + B10;
+  VTA B7-B9 + B15-B17; whole side B1-B17 (start on B1). Always give the operator track numbers.
+  str112 does not analyse B1, B6, B14 or Side A.
 - Run: `str112 CAPTURE.wav --config RIG.json --format md,json --out-dir RUN/analysis --tag zenith`
 - Read the JSON (`RUN/analysis/<run>-str112-zenith.json`, schema `str112-vta-zenith/1`), not the ASCII:
   - `diagnosis.findings[]`: act on `status == "ACTION"` in `priority` order; report `CHECK`.
@@ -98,11 +103,28 @@ def str112_analyse(capture: str, config: str) -> dict:
     return rep.to_dict()
 ```
 
-## 2. Pin the set-up in a config file
+## 2. Give it the track map
+
+The agent must tell you which tracks to play, and it shouldn't work that out from the record's cover. [`folio/CBS-STR112-information-folio_rev1.json`](../folio/README.md) is the reference: every STR-112 track with its group, level, radius and source text, and an `integrations.str112_vta_zenith` block written for this tool:
+
+| Key | What the agent gets |
+|---|---|
+| `minimum_useful_sets.zenith_best` | `B2 B3 B4 B5 B10 B11 B12 B13` |
+| `minimum_useful_sets.zenith_quick` | `B2 B10` |
+| `minimum_useful_sets.vta` | `B7 B8 B9 B15 B16 B17` |
+| `minimum_useful_sets.whole_side` | capture B1–B17 in one file |
+| `band_label_map` | `lat400+6 → B2` … `vert200+12 → B17` (report band → record track) |
+| `on_record_not_analysed` | B1, B6, B14 and Side A, with the reason |
+| `capture_requirements` | band length, sample rate, bit depth, peak level, EQ |
+| `known_mismatches` | the differences between the folio and `str112`, so the agent can warn about them |
+
+Put the folio path in the agent's instructions or attach the file to a claude.ai project, and ask it to name track numbers ("play B7 to B9") whenever it asks for a capture.
+
+## 3. Pin the set-up in a config file
 
 The agent should read the rig from a file, never from memory. Start from [`examples/config_kuzma313_anna.json`](../examples/config_kuzma313_anna.json) and see [Configuration file](../README.md#configuration-file) in the README. The `cartridge` section is free-form. It's copied into every report, so each JSON file records the VTF, anti-skate and tower setting it was measured with. Update it when the agent or you change something.
 
-## 3. Put it in a goal or project
+## 4. Put it in a goal or project
 
 ### As a task in a `goal/` folder
 
@@ -114,10 +136,11 @@ A calibration goal can name `str112` as the measurement for the zenith and VTA p
 **Resource:** `str112` (docs: ~/ZIP/str112-vta-zenith/README.md), rig config
 `~/MISC/JSON/str112_rig.json`.
 
-**Record:** CBS STR-112, Side B, lateral bands lat400 +6…+15 and lat200 +6…+15 (89–138 mm).
+**Record:** CBS STR-112, Side B, tracks B2–B5 and B10–B13 (lat400 +6…+15 and lat200 +6…+15, 89–138 mm).
+Track map: `~/ZIP/str112-vta-zenith/folio/CBS-STR112-information-folio_rev1.json`.
 
 **Procedure**
-1. Capture the lateral bands (flat output, 48 kHz or more) to `RUN/raw/str112_lateral_<n>.wav`.
+1. Ask the operator to play B2–B5 and B10–B13 (or B1–B13 in one go) and capture them (flat output, 48 kHz or more) to `RUN/raw/str112_lateral_<n>.wav`.
 2. `str112 RUN/raw/str112_lateral_<n>.wav --config RIG --format md,json --out-dir RUN/analysis --tag zenith-<n>`
 3. If `diagnosis.zenith.polarity_ok` is false, or a priority-1 finding exists: fix the capture, repeat.
 4. Apply the zenith ACTION (rotate by `zenith_deg`, + = toe-in). One change per iteration.
@@ -159,7 +182,7 @@ If your goal files are JSON (like a `calibration_goal.json`), add a phase that r
 
 In a claude.ai project, add the README and `docs/OUTPUT.md` as project knowledge, and paste the `AGENTS.md` snippet into the project instructions. The assistant can then interpret uploaded report JSON or Markdown and plan the next adjustment. It can't run the tool from there, so you run `str112` locally and upload the `.json`.
 
-## 4. Why JSON for the agent
+## 5. Why JSON for the agent
 
 - **Fixed schema** (`str112-vta-zenith/1`): the field names in [OUTPUT.md](OUTPUT.md) don't change within a schema version.
 - **Decisions are already made**: `status`, `confidence` and `procedure` encode the thresholds, so the agent doesn't invent its own.

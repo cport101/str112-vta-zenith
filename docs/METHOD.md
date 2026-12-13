@@ -6,12 +6,14 @@ This document explains what `str112` measures, why it works, and how each step i
 
 CBS STR-112 Side B carries two-tone bands. Each one is a low tone `f_low` (400 Hz or 200 Hz) plus a 4 kHz carrier at a lower level:
 
-| Group | Modulation | Low tone | Levels | Radii | Measures |
-|---|---|---|---|---|---|
-| 1B | lateral (L and R in phase) | 400 Hz | +6, +9, +12, +15 dB | 138, 135, 132, 128 mm | horizontal tracking angle → zenith |
-| 1B | lateral | 200 Hz | +6, +9, +12, +15 dB | 100, 97, 94, 89 mm | horizontal tracking angle → zenith |
-| 2B | vertical (L and R in antiphase) | 400 Hz | +6, +9, +12 dB | 114, 110, 105 mm | vertical tracking angle (VTA) |
-| 2B | vertical | 200 Hz | +6, +9, +12 dB | 77, 72, 67 mm | VTA |
+| Record group | Tracks | Modulation | Low tone | Levels | Radii | Measures |
+|---|---|---|---|---|---|---|
+| 2B | B2–B5 | lateral (L and R in phase) | 400 Hz | +6, +9, +12, +15 dB | 138, 135, 132, 128 mm | horizontal tracking angle → zenith |
+| 3B | B7–B9 | vertical (L and R in antiphase) | 400 Hz | +6, +9, +12 dB | 114, 110, 105 mm | vertical tracking angle (VTA) |
+| 4B | B10–B13 | lateral | 200 Hz | +6, +9, +12, +15 dB | 100, 97, 94, 89 mm | horizontal tracking angle → zenith |
+| 5B (printed "3B") | B15–B17 | vertical | 200 Hz | +6, +9, +12 dB | 77, 72, 67 mm | VTA |
+
+Band 1B (B1) is the 4 kHz carrier alone, and B6 and B14 are the +18 dB lateral tracks; `str112` does not analyse those three. The complete track map, with sources, is the folio in [`folio/`](../folio/README.md). Earlier versions of this document called the lateral bands "Group 1B" and the vertical bands "Group 2B"; those are not the record's group names.
 
 The peak velocities `V` of the 400 Hz bands are from White & Gust (1979), Table 2. The 200 Hz values are constant-displacement estimates (half the 400 Hz value), as in REV-23. Run `str112 --list-bands` to see the table.
 

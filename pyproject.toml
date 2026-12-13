@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "str112-vta-zenith"
-version = "1.3.0"
+version = "1.4.0"
 description = "VTA and zenith diagnostics for phono cartridges from CBS STR-112 test-record captures, with a corrective procedure in ASCII, Markdown and JSON."
 readme = "README.md"
 license = { text = "MIT" }
@@ -21,7 +21,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff>=0.5"]
+dev = ["pytest>=7", "ruff>=0.5", "jsonschema>=4.10"]
 
 [project.scripts]
 str112 = "str112.cli:main"

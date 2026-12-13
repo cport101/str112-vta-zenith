@@ -115,6 +115,13 @@ def _sb(c, name: str) -> float:
     return next(b["dbc"] for b in c.sidebands if b["name"] == name)
 
 
+def _cartridge_text(cart: dict) -> str:
+    """One line from free-form cartridge attributes, name first."""
+    name = str(cart.get("name", ""))
+    rest = ", ".join(f"{k} {v}" for k, v in cart.items() if k != "name")
+    return f"{name} ({rest})" if name and rest else name or rest
+
+
 def _worst(*conf: str) -> str:
     return max(conf, key=["HIGH", "MEDIUM", "LOW"].index)
 
@@ -144,6 +151,10 @@ def render_ascii(rep: SessionReport, width: int = REPORT_WIDTH) -> str:
             f"{c.path.rsplit('/', 1)[-1]}  {c.sample_rate_hz:.0f} Hz, "
             f"{c.duration_s:.1f} s, peak {c.peak_dbfs:.1f} dBFS",
         )
+    if rep.cartridge:
+        box.field("Cartridge", _cartridge_text(rep.cartridge))
+    if rep.config_file:
+        box.field("Config", rep.config_file)
     box.field("Arm geometry", rep.arm.name)
     nulls = rep.arm.null_radii_mm()
     box.field(
@@ -327,6 +338,12 @@ def render_markdown(rep: SessionReport) -> str:
         f"| Run ID | `{rep.run_id}` |",
         f"| Created | {rep.created_utc} |",
         f"| Tool | {rep.tool} {rep.version} |",
+        *(
+            [f"| Cartridge | {_cartridge_text(rep.cartridge)} |"]
+            if rep.cartridge
+            else []
+        ),
+        *([f"| Config | `{rep.config_file}` |"] if rep.config_file else []),
         f"| Arm | {rep.arm.name}: L {rep.arm.effective_length_mm:.1f} mm, offset "
         f"{rep.arm.offset_deg:.2f}°, overhang {rep.arm.overhang_mm:.2f} mm"
         + (f", nulls {nulls[0]:.1f}/{nulls[1]:.1f} mm |" if nulls else " |"),

@@ -21,18 +21,20 @@ import argparse
 import os
 import sys
 import tempfile
+from dataclasses import replace
 
 import numpy as np
 import soundfile as sf
 
 from . import __version__
-from .bands import THETA_R_VERTICAL_DEG, band_table_text, parse_band
+from .bands import band_table_text, parse_band
+from .config import Config, ConfigError, dump_config, load_config, options_dict
+from .config import parse_formats as _parse_formats
 from .geometry import ALIGNMENT_NULLS_MM, ArmGeometry, geometry_from_alignment
 from .report import render_ascii, render_json, render_markdown
 from .session import Options, analyse_captures
 from .synth import SyntheticTruth, side_audio
 
-FORMATS = ("ascii", "md", "json")
 _EXT = {"ascii": "txt", "md": "md", "json": "json"}
 
 EPILOG = """\
@@ -42,6 +44,8 @@ examples:
   str112 band.wav --band lat200+9           a single band
   str112 side_b.wav --eq riaa               capture made through a RIAA stage
   str112 side_b.wav --format md,json --out-dir ~/MISC/JSON/calibration_runs/RUN/analysis
+  str112 side_b.wav --config my_rig.json    arm, cartridge and outputs from a file
+  str112 --config my_rig.json --write-config -   show the settings that would be used
   str112 --demo --demo-zenith 0.8           synthetic side with a known zenith error
   str112 --list-bands                       STR-112 band table
 """
@@ -49,7 +53,6 @@ examples:
 
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser."""
-    d = ArmGeometry()
     p = argparse.ArgumentParser(
         prog="str112",
         description=(
@@ -65,10 +68,24 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--band", help="band of every unlabelled input, e.g. lat400+9")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
 
+    g = p.add_argument_group("configuration")
+    g.add_argument(
+        "--config",
+        metavar="FILE",
+        help="JSON file with arm, cartridge, capture and output settings; "
+        "options given on the command line override it",
+    )
+    g.add_argument(
+        "--write-config",
+        metavar="FILE",
+        help="write the effective settings as a config file ('-' = stdout); "
+        "exits unless captures are given",
+    )
+
     g = p.add_argument_group("output")
-    g.add_argument("--format", default="ascii", help="ascii, md, json, or a comma list")
+    g.add_argument("--format", help="ascii, md, json, or a comma list (default ascii)")
     g.add_argument("--out-dir", help="write <run>-str112-<tag>.{txt,md,json} here")
-    g.add_argument("--tag", default="vta-zenith", help="label in output file names")
+    g.add_argument("--tag", help="label in output file names (default vta-zenith)")
     g.add_argument("--run-id", default="", help="run id (default: UTC time stamp)")
     g.add_argument("--quiet", action="store_true", help="do not print the ASCII report")
 
@@ -76,37 +93,31 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument(
         "--eq",
         choices=("flat", "riaa"),
-        default="flat",
         help="flat = preamp bypass/flat; riaa = undo RIAA (default flat)",
     )
-    g.add_argument("--rpm", type=float, default=33.333)
-    g.add_argument("--swap-channels", action="store_true", help="L and R reversed")
+    g.add_argument("--rpm", type=float, help="turntable speed (default 33.333)")
+    g.add_argument(
+        "--swap-channels",
+        action=argparse.BooleanOptionalAction,
+        help="L and R reversed in the capture",
+    )
     g.add_argument(
         "--hta-sign",
         type=float,
         choices=(1.0, -1.0),
-        default=1.0,
-        help="horizontal sign convention (+1 or -1)",
+        help="horizontal sign convention, +1 or -1 (default +1)",
     )
     g.add_argument(
         "--theta-r-vertical",
         type=float,
-        default=THETA_R_VERTICAL_DEG,
         help="record's vertical angle θR in degrees (default 16.5)",
     )
-    g.add_argument("--min-band-seconds", type=float, default=4.0)
+    g.add_argument("--min-band-seconds", type=float, help="default 4")
 
     g = p.add_argument_group("arm geometry (defaults: Kuzma 313, Baerwald)")
-    g.add_argument(
-        "--arm-length",
-        type=float,
-        default=d.effective_length_mm,
-        help="effective length, mm",
-    )
-    g.add_argument(
-        "--offset", type=float, default=d.offset_deg, help="offset angle, degrees"
-    )
-    g.add_argument("--overhang", type=float, default=d.overhang_mm, help="overhang, mm")
+    g.add_argument("--arm-length", type=float, help="effective length, mm")
+    g.add_argument("--offset", type=float, help="offset angle, degrees")
+    g.add_argument("--overhang", type=float, help="overhang, mm")
     g.add_argument(
         "--alignment",
         choices=sorted(ALIGNMENT_NULLS_MM),
@@ -127,44 +138,68 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
-def arm_from_args(args: argparse.Namespace) -> ArmGeometry:
-    """Build the arm geometry from the command line."""
+def arm_from_args(
+    args: argparse.Namespace, base: ArmGeometry | None = None
+) -> ArmGeometry:
+    """Apply the command-line arm options on top of ``base`` (config or default).
+
+    ``--alignment`` recomputes offset and overhang for the arm length; then
+    each of ``--arm-length``, ``--offset`` and ``--overhang`` that was given
+    replaces that one value.
+    """
+    arm = base or ArmGeometry()
+    length = args.arm_length if args.arm_length is not None else arm.effective_length_mm
+    changed = False
     if args.alignment:
-        arm = geometry_from_alignment(args.arm_length, args.alignment)
-    else:
-        d = ArmGeometry()
-        custom = (args.arm_length, args.offset, args.overhang) != (
-            d.effective_length_mm,
-            d.offset_deg,
-            d.overhang_mm,
-        )
-        arm = ArmGeometry(
-            args.arm_length,
-            args.offset,
-            args.overhang,
-            f"{args.arm_length:.0f} mm, offset {args.offset}°, overhang "
-            f"{args.overhang} mm"
-            if custom
-            else d.name,
+        arm = geometry_from_alignment(length, args.alignment)
+        changed = True
+    for attr, value in (
+        ("effective_length_mm", args.arm_length),
+        ("offset_deg", args.offset),
+        ("overhang_mm", args.overhang),
+    ):
+        if value is not None and value != getattr(arm, attr):
+            arm = replace(arm, **{attr: value})
+            changed = True
+    if changed and not args.arm_name:
+        arm = replace(
+            arm,
+            name=f"{arm.effective_length_mm:.0f} mm, offset {arm.offset_deg:.2f}°, "
+            f"overhang {arm.overhang_mm:.2f} mm",
         )
     if args.arm_name:
-        arm = ArmGeometry(
-            arm.effective_length_mm, arm.offset_deg, arm.overhang_mm, args.arm_name
-        )
+        arm = replace(arm, name=args.arm_name)
     return arm
 
 
-def parse_inputs(args: argparse.Namespace) -> list:
+def effective_config(args: argparse.Namespace) -> Config:
+    """Merge built-in defaults, the --config file and command-line options."""
+    cfg = load_config(args.config) if args.config else Config()
+    updates = {
+        "eq": args.eq,
+        "rpm": args.rpm,
+        "swap_channels": args.swap_channels,
+        "hta_sign": args.hta_sign,
+        "theta_r_vertical_deg": args.theta_r_vertical,
+        "min_band_seconds": args.min_band_seconds,
+        "out_dir": args.out_dir,
+        "tag": args.tag,
+    }
+    cfg = replace(cfg, **{k: v for k, v in updates.items() if v is not None})
+    if args.format:
+        cfg = replace(cfg, formats=_parse_formats(args.format))
+    return replace(cfg, arm=arm_from_args(args, cfg.arm))
+
+
+def parse_inputs(args: argparse.Namespace, theta_r_vertical: float) -> list:
     """Return [(path, BandSpec or None)] from positionals and --band."""
-    default = parse_band(args.band, args.theta_r_vertical) if args.band else None
+    default = parse_band(args.band, theta_r_vertical) if args.band else None
     out = []
     for item in args.inputs:
         path, _, label = item.partition("@")
         if not os.path.isfile(path):
             raise FileNotFoundError(f"No such capture: {path}")
-        out.append(
-            (path, parse_band(label, args.theta_r_vertical) if label else default)
-        )
+        out.append((path, parse_band(label, theta_r_vertical) if label else default))
     return out
 
 
@@ -209,31 +244,34 @@ def main(argv: list[str] | None = None) -> int:
     if args.self_test:
         return 0 if run_self_test() else 1
 
-    formats = [f.strip() for f in args.format.split(",") if f.strip()]
-    bad = [f for f in formats if f not in FORMATS]
-    if bad:
-        print(
-            f"str112: unknown format(s) {bad}; choose from {FORMATS}", file=sys.stderr
-        )
+    try:
+        cfg = effective_config(args)
+    except ConfigError as exc:
+        print(f"str112: {exc}", file=sys.stderr)
         return 2
+    if args.write_config:
+        text = dump_config(cfg)
+        if args.write_config == "-":
+            sys.stdout.write(text)
+        else:
+            with open(
+                os.path.expanduser(args.write_config), "w", encoding="utf-8"
+            ) as fh:
+                fh.write(text)
+            print(f"wrote {args.write_config}", file=sys.stderr)
+        if not args.inputs and not args.demo:
+            return 0
     if not args.inputs and not args.demo:
         build_parser().print_usage(sys.stderr)
         print("str112: give a capture file, or --demo / --self-test", file=sys.stderr)
         return 2
 
-    arm = arm_from_args(args)
-    opts = Options(
-        eq=args.eq,
-        rpm=args.rpm,
-        swap_channels=args.swap_channels,
-        hta_sign=args.hta_sign,
-        theta_r_vertical_deg=args.theta_r_vertical,
-        min_band_seconds=args.min_band_seconds,
-    )
+    formats, out_dir, tag = list(cfg.formats), cfg.out_dir, cfg.tag
+    opts = Options(**options_dict(cfg))
     try:
         if args.demo:
             truth = SyntheticTruth(args.demo_zenith, args.demo_vta_error, 0.0)
-            audio, _ = side_audio(arm, truth, rpm=args.rpm)
+            audio, _ = side_audio(cfg.arm, truth, rpm=cfg.rpm)
             tmp = tempfile.mkdtemp()
             path = os.path.join(tmp, "demo_side_b.wav")
             sf.write(path, audio.astype(np.float32), 48000, subtype="FLOAT")
@@ -244,8 +282,16 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
         else:
-            inputs = parse_inputs(args)
-        report = analyse_captures(inputs, arm, opts, tag=args.tag, run_id=args.run_id)
+            inputs = parse_inputs(args, cfg.theta_r_vertical_deg)
+        report = analyse_captures(
+            inputs,
+            cfg.arm,
+            opts,
+            tag=tag,
+            run_id=args.run_id,
+            cartridge=cfg.cartridge,
+            config_file=cfg.source,
+        )
     except (FileNotFoundError, ValueError) as exc:
         print(f"str112: {exc}", file=sys.stderr)
         return 2
@@ -256,16 +302,16 @@ def main(argv: list[str] | None = None) -> int:
         "json": render_json(report),
     }
     if not args.quiet:
-        if args.out_dir or formats == ["ascii"]:
+        if out_dir or formats == ["ascii"]:
             print(rendered["ascii"])
         else:
             for f in formats:
                 print(rendered[f])
-    if args.out_dir:
-        os.makedirs(os.path.expanduser(args.out_dir), exist_ok=True)
-        stem = f"{report.run_id}-str112-{args.tag}"
+    if out_dir:
+        os.makedirs(os.path.expanduser(out_dir), exist_ok=True)
+        stem = f"{report.run_id}-str112-{tag}"
         for f in formats:
-            path = os.path.join(os.path.expanduser(args.out_dir), f"{stem}.{_EXT[f]}")
+            path = os.path.join(os.path.expanduser(out_dir), f"{stem}.{_EXT[f]}")
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(rendered[f])
             print(f"wrote {path}", file=sys.stderr)

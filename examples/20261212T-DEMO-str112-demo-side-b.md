@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Run ID | `20261212T-DEMO` |
-| Created | 2026-12-12T18:57:08Z |
-| Tool | str112-vta-zenith 1.0.0 |
+| Created | 2026-12-13T05:46:30Z |
+| Tool | str112-vta-zenith 1.1.0 |
 | Arm | Kuzma Stogi REF 313, Baerwald (66/121 mm): L 313.0 mm, offset 17.40°, overhang 13.00 mm, nulls 65.5/121.7 mm |
 | Capture EQ / speed | flat / 33.333 rpm |
 | Bands | lat400+6 lat400+9 lat400+12 lat400+15 lat200+6 lat200+9 lat200+12 lat200+15 vert400+6 vert400+9 vert400+12 vert200+6 vert200+9 vert200+12 |

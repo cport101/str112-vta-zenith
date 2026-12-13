@@ -1,8 +1,8 @@
 {
   "schema": "str112-vta-zenith/1",
   "tool": "str112-vta-zenith",
-  "version": "1.0.0",
-  "created_utc": "2026-12-12T18:57:08Z",
+  "version": "1.1.0",
+  "created_utc": "2026-12-13T05:46:30Z",
   "run_id": "20261212T-DEMO",
   "tag": "demo-side-b",
   "arm": {
@@ -16,6 +16,8 @@
     ],
     "vta_deg_per_mm": 0.18305360866799464
   },
+  "cartridge": {},
+  "config_file": null,
   "options": {
     "eq": "flat",
     "rpm": 33.333,
@@ -26,8 +28,8 @@
   },
   "captures": [
     {
-      "path": "/tmp/tmpman4yoi3/demo_side_b.wav",
-      "sha256": "6eb4a0ae87a7f470d6f55c8566d84f35896b612d7bd48e397247dbe2427e90a4",
+      "path": "/tmp/tmpcqw9i7_5/demo_side_b.wav",
+      "sha256": "c8b5e3bc49c4d59fc2674dc54ecdaf5b3bc4e27fa23adec45523092f552b66ee",
       "sample_rate_hz": 48000.0,
       "duration_s": 162.5,
       "channels": 2,

@@ -34,6 +34,10 @@ Loads and analyses each `(path, BandSpec | None)` and returns the full report. P
 
 ### `Options(eq="flat", rpm=33.333, swap_channels=False, hta_sign=1.0, theta_r_vertical_deg=16.5, min_band_seconds=4.0)`
 
+### `load_config(path) -> Config`
+
+Reads and validates a `str112-config/1` file and raises `ConfigError` with the file name and reason. `Config` has `arm`, `cartridge`, the capture/record/analysis settings, `formats`, `out_dir`, `tag` and `source`. `str112.config.options_dict(cfg)` gives the keyword arguments for `Options`, and `dump_config(cfg)` gives the JSON text.
+
 ### `parse_band("lat400+9") -> BandSpec`, `band_spec("lateral", 400, "+9dB") -> BandSpec`
 
 ### `SessionReport`
@@ -65,7 +69,8 @@ The package has no global state and no printing, so a wrapper can call it inside
 
 ```python
 from pathlib import Path
-from str112 import analyse_captures, ArmGeometry, render_json, render_markdown
+from str112 import Options, analyse_captures, load_config, render_json, render_markdown
+from str112.config import options_dict
 
 
 def run_str112(capture: Path, run_dir: Path, arm: ArmGeometry) -> dict:

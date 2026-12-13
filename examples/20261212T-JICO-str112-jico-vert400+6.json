@@ -1,8 +1,8 @@
 {
   "schema": "str112-vta-zenith/1",
   "tool": "str112-vta-zenith",
-  "version": "1.0.0",
-  "created_utc": "2026-12-12T18:57:14Z",
+  "version": "1.1.0",
+  "created_utc": "2026-12-13T05:46:37Z",
   "run_id": "20261212T-JICO",
   "tag": "jico-vert400+6",
   "arm": {
@@ -16,6 +16,8 @@
     ],
     "vta_deg_per_mm": 0.18305360866799464
   },
+  "cartridge": {},
+  "config_file": null,
   "options": {
     "eq": "flat",
     "rpm": 33.333,

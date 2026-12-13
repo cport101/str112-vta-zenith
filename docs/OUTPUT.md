@@ -43,6 +43,8 @@ Tolerances: zenith 0.25°, overhang 0.5 mm, VTA 0.5°, L−R horizontal 0.3°.
   "schema": "str112-vta-zenith/1",
   "tool", "version", "created_utc", "run_id", "tag",
   "arm": {effective_length_mm, offset_deg, overhang_mm, name, null_radii_mm, vta_deg_per_mm},
+  "cartridge": {free-form attributes from the config file},
+  "config_file": path or null,
   "options": {eq, rpm, swap_channels, hta_sign, theta_r_vertical_deg, min_band_seconds},
   "captures": [{path, sha256, sample_rate_hz, duration_s, channels, peak_dbfs,
                 segments: [{start_s, end_s, modulation, tone_hz, level_dbfs, band, reason}]}],

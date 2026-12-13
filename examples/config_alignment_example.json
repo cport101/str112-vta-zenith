@@ -1,0 +1,10 @@
+{
+  "schema": "str112-config/1",
+  "arm": {
+    "name": "Generic 9-inch arm, Löfgren B",
+    "effective_length_mm": 229.0,
+    "alignment": "lofgren-b"
+  },
+  "cartridge": { "name": "Example MM cartridge" },
+  "capture": { "eq": "riaa" }
+}

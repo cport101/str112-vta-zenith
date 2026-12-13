@@ -1,0 +1,32 @@
+{
+  "schema": "str112-config/1",
+  "arm": {
+    "name": "Kuzma Stogi REF 313 VTA, Baerwald",
+    "effective_length_mm": 313.0,
+    "offset_deg": 17.4,
+    "overhang_mm": 13.0
+  },
+  "cartridge": {
+    "name": "Ortofon MC Anna Boron",
+    "vtf_g": 2.64,
+    "anti_skate": "7 mm",
+    "vta_tower": "-1 mm (outer ring zeroed)",
+    "phono_stage": "Plinius Koru, 66 dB, 100 ohm"
+  },
+  "capture": {
+    "eq": "flat",
+    "rpm": 33.333,
+    "swap_channels": false,
+    "hta_sign": 1
+  },
+  "record": {
+    "theta_r_vertical_deg": 16.5
+  },
+  "analysis": {
+    "min_band_seconds": 4.0
+  },
+  "output": {
+    "format": ["ascii", "md", "json"],
+    "tag": "str112-zenith"
+  }
+}

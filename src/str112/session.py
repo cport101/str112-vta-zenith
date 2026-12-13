@@ -92,6 +92,8 @@ class SessionReport:
     captures: list
     bands: list
     diagnosis: Diagnosis
+    cartridge: dict = field(default_factory=dict)
+    config_file: str | None = None
 
     def to_dict(self) -> dict:
         """Return a JSON-ready dict."""
@@ -107,6 +109,8 @@ class SessionReport:
                 "null_radii_mm": self.arm.null_radii_mm(),
                 "vta_deg_per_mm": self.arm.vta_deg_per_mm,
             },
+            "cartridge": dict(self.cartridge),
+            "config_file": self.config_file,
             "options": asdict(self.options),
             "captures": [asdict(c) for c in self.captures],
             "bands": [b.to_dict() for b in self.bands],
@@ -227,6 +231,8 @@ def analyse_captures(
     options: Options | None = None,
     tag: str = "vta-zenith",
     run_id: str = "",
+    cartridge: dict | None = None,
+    config_file: str | None = None,
 ) -> SessionReport:
     """Analyse one or more captures and diagnose the set-up.
 
@@ -241,6 +247,10 @@ def analyse_captures(
         Label used in output file names.
     run_id : str
         Calibration run id (free text).
+    cartridge : dict, optional
+        Cartridge attributes to copy into the reports (from a config file).
+    config_file : str, optional
+        Path of the configuration used, for the record.
 
     Returns
     -------
@@ -287,4 +297,6 @@ def analyse_captures(
         captures=captures,
         bands=bands,
         diagnosis=diagnose(bands, arm, notes, options.eq),
+        cartridge=dict(cartridge or {}),
+        config_file=config_file,
     )

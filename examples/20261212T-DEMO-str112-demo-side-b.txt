@@ -1,7 +1,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║         CBS STR-112 · VTA & ZENITH REPORT · str112-vta-zenith 1.0.0          ║
+║         CBS STR-112 · VTA & ZENITH REPORT · str112-vta-zenith 1.1.0          ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
-║  Run                        : 20261212T-DEMO  (2026-12-12T18:57:08Z)         ║
+║  Run                        : 20261212T-DEMO  (2026-12-13T05:46:30Z)         ║
 ║  Capture                    : demo_side_b.wav  48000 Hz, 162.5 s, peak -9.1  ║
 ║                               dBFS                                           ║
 ║  Arm geometry               : Kuzma Stogi REF 313, Baerwald (66/121 mm)      ║

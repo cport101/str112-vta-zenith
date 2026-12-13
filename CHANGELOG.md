@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — 2026-12-13
+
+### Added
+- JSON configuration files (`--config FILE`, schema `str112-config/1`) holding the arm geometry (explicit, by alignment, or by null radii), free-form cartridge attributes, capture, record, analysis and output settings. Precedence: defaults, then config, then command-line options. Unknown keys are rejected; errors name the file and line.
+- `--write-config FILE|-` writes the effective settings as a config file.
+- `--no-swap-channels`, so a config's `swap_channels: true` can be overridden.
+- Cartridge attributes and the config path appear in the ASCII/Markdown header and the JSON (`cartridge`, `config_file`).
+- Library: `load_config`, `Config`, `ConfigError`; `analyse_captures(..., cartridge=, config_file=)`.
+- docs/LLM.md and a README section on LLM-assisted calibration: AGENTS.md/CLAUDE.md snippet, Claude Code skill, tool definition, goal/task examples.
+- Example configs in `examples/`; tests for config loading, validation and CLI precedence.
+
 ## 1.0.1 — 2026-12-12
 
 ### Changed

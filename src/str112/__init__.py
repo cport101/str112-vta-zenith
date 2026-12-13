@@ -11,9 +11,10 @@ Library use::
     print(report.diagnosis.zenith.zenith_deg)
 """
 
-__version__ = "1.0.1"
+__version__ = "1.1.0"
 
 from .bands import BandSpec, band_spec, parse_band
+from .config import Config, ConfigError, load_config
 from .geometry import ArmGeometry, geometry_from_alignment
 from .report import render_ascii, render_json, render_markdown
 from .session import Options, SessionReport, analyse_captures
@@ -21,12 +22,15 @@ from .session import Options, SessionReport, analyse_captures
 __all__ = [
     "ArmGeometry",
     "BandSpec",
+    "Config",
+    "ConfigError",
     "Options",
     "SessionReport",
     "__version__",
     "analyse_captures",
     "band_spec",
     "geometry_from_alignment",
+    "load_config",
     "parse_band",
     "render_ascii",
     "render_json",

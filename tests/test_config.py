@@ -112,3 +112,35 @@ def test_write_config_round_trip(tmp_path, capsys):
     assert abs(r1 - 60.325) < 0.01 and abs(r2 - 117.42) < 0.01
     assert main(["--config", str(out), "--write-config", "-"]) == 0
     assert json.loads(capsys.readouterr().out)["schema"] == "str112-config/1"
+
+
+def test_actions_only_and_synthetic_label(tmp_path, capsys):
+    assert main(["--demo", "--actions-only", "--run-id", "T"]) == 0
+    out = capsys.readouterr().out
+    assert "CORRECTIVE PROCEDURE" in out and "SYNTHETIC TEST SIGNAL" in out
+    assert "ZENITH · LATERAL BANDS" not in out and "IMD DETAIL" not in out
+    assert (
+        main(
+            [
+                "--demo",
+                "--format",
+                "json",
+                "--quiet",
+                "--out-dir",
+                str(tmp_path),
+                "--run-id",
+                "T",
+            ]
+        )
+        == 0
+    )
+    data = json.loads((tmp_path / "T-str112-vta-zenith.json").read_text())
+    assert data["synthetic"]["vta_error_deg"] == 1.5
+    assert data["bands"]  # JSON stays complete
+
+
+def test_actions_only_from_config():
+    cfg = config_from_dict({"output": {"actions_only": True}})
+    assert cfg.actions_only
+    args = build_parser().parse_args(["--no-actions-only"])
+    assert effective_config(args).actions_only is False

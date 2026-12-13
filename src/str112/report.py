@@ -115,6 +115,19 @@ def _sb(c, name: str) -> float:
     return next(b["dbc"] for b in c.sidebands if b["name"] == name)
 
 
+def _diagnosis_rows(box: ReportBox, dg) -> None:
+    """Add the findings and the corrective procedure to a box."""
+    for x in dg.findings:
+        box.row(f"{_STATUS[x.status]} {x.title}  ({x.confidence})", hang=9)
+        if x.action != x.evidence:
+            box.row(f"         → {x.action}", hang=2)
+        box.row(f"           {x.evidence}", hang=0)
+    box.rule()
+    box.row("CORRECTIVE PROCEDURE")
+    for i, s in enumerate(dg.procedure, 1):
+        box.row(f"{i:>2}. {s}", hang=3)
+
+
 def _cartridge_text(cart: dict) -> str:
     """One line from free-form cartridge attributes, name first."""
     name = str(cart.get("name", ""))
@@ -137,13 +150,43 @@ def _ver(rep: SessionReport) -> list[BandResult]:
 # ── ASCII ────────────────────────────────────────────────────────────────────
 
 
-def render_ascii(rep: SessionReport, width: int = REPORT_WIDTH) -> str:
-    """Render the report for a terminal."""
+def _synthetic_text(syn: dict) -> str:
+    """One sentence that says a report comes from a synthetic signal."""
+    return (
+        "SYNTHETIC TEST SIGNAL (--demo): generated in software, not a recording. "
+        f"Planted errors: zenith {syn['zenith_deg']:+.2f}°, VTA error "
+        f"{syn['vta_error_deg']:+.2f}° (so VTA reads θR + error = "
+        f"{syn['theta_r_vertical_deg'] + syn['vta_error_deg']:.2f}°). "
+        "The numbers show the analyser recovering known errors, not a real cartridge."
+    )
+
+
+def render_ascii(
+    rep: SessionReport, width: int = REPORT_WIDTH, actions_only: bool = False
+) -> str:
+    """Render the report for a terminal.
+
+    With ``actions_only`` only the diagnosis and corrective procedure are
+    rendered (plus the synthetic-signal warning for demo runs).
+    """
     out = []
     dg = rep.diagnosis
 
+    if actions_only:
+        box = ReportBox(width)
+        box.top(f"STR-112 · WHAT TO ADJUST · run {rep.run_id}")
+        if rep.synthetic:
+            box.row(_synthetic_text(rep.synthetic), hang=2)
+            box.rule()
+        _diagnosis_rows(box, dg)
+        box.bottom()
+        return box.text() + "\n"
+
     box = ReportBox(width)
     box.top(f"CBS STR-112 · VTA & ZENITH REPORT · {rep.tool} {rep.version}")
+    if rep.synthetic:
+        box.row(_synthetic_text(rep.synthetic), hang=2)
+        box.rule()
     box.field("Run", f"{rep.run_id}  ({rep.created_utc})")
     for c in rep.captures:
         box.field(
@@ -171,15 +214,7 @@ def render_ascii(rep: SessionReport, width: int = REPORT_WIDTH) -> str:
     # Verdict and procedure.
     box = ReportBox(width)
     box.top("DIAGNOSIS · WHAT TO ADJUST")
-    for x in dg.findings:
-        box.row(f"{_STATUS[x.status]} {x.title}  ({x.confidence})", hang=9)
-        if x.action != x.evidence:
-            box.row(f"         → {x.action}", hang=2)
-        box.row(f"           {x.evidence}", hang=0)
-    box.rule()
-    box.row("CORRECTIVE PROCEDURE")
-    for i, s in enumerate(dg.procedure, 1):
-        box.row(f"{i:>2}. {s}", hang=3)
+    _diagnosis_rows(box, dg)
     box.bottom()
     out.append(box.text())
 
@@ -326,8 +361,12 @@ def render_ascii(rep: SessionReport, width: int = REPORT_WIDTH) -> str:
 # ── Markdown ─────────────────────────────────────────────────────────────────
 
 
-def render_markdown(rep: SessionReport) -> str:
-    """Render the report as Markdown, in the layout of the calibration reports."""
+def render_markdown(rep: SessionReport, actions_only: bool = False) -> str:
+    """Render the report as Markdown, in the layout of the calibration reports.
+
+    With ``actions_only`` only the header, summary and corrective procedure
+    are rendered.
+    """
     dg, z, v = rep.diagnosis, rep.diagnosis.zenith, rep.diagnosis.vta
     nulls = rep.arm.null_radii_mm()
     md = [
@@ -350,6 +389,7 @@ def render_markdown(rep: SessionReport) -> str:
         f"| Capture EQ / speed | {rep.options.eq} / {rep.options.rpm:g} rpm |",
         f"| Bands | {' '.join(b.spec.label for b in rep.bands) or 'none'} |",
         "",
+        *([f"> **{_synthetic_text(rep.synthetic)}**", ""] if rep.synthetic else []),
         "## 1. Summary",
         "",
     ]
@@ -358,6 +398,8 @@ def render_markdown(rep: SessionReport) -> str:
             md.append(f"- **{x.title}** ({x.confidence}). {x.action}")
     md += ["", "## 2. Corrective procedure", ""]
     md += [f"{i}. {s}" for i, s in enumerate(dg.procedure, 1)]
+    if actions_only:
+        return "\n".join([*md, ""])
     md += [
         "",
         "## 3. Findings",

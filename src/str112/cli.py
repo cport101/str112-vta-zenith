@@ -46,7 +46,8 @@ examples:
   str112 side_b.wav --format md,json --out-dir ~/MISC/JSON/calibration_runs/RUN/analysis
   str112 side_b.wav --config my_rig.json    arm, cartridge and outputs from a file
   str112 --config my_rig.json --write-config -   show the settings that would be used
-  str112 --demo --demo-zenith 0.8           synthetic side with a known zenith error
+  str112 side_b.wav --actions-only          only the adjustments and the procedure
+  str112 --demo --demo-zenith 0.8           SYNTHETIC side with planted errors (no WAV)
   str112 --list-bands                       STR-112 band table
 """
 
@@ -88,6 +89,12 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--tag", help="label in output file names (default vta-zenith)")
     g.add_argument("--run-id", default="", help="run id (default: UTC time stamp)")
     g.add_argument("--quiet", action="store_true", help="do not print the ASCII report")
+    g.add_argument(
+        "--actions-only",
+        action=argparse.BooleanOptionalAction,
+        help="ASCII and Markdown show only the adjustments and corrective procedure "
+        "(JSON stays complete)",
+    )
 
     g = p.add_argument_group("capture")
     g.add_argument(
@@ -126,7 +133,11 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--arm-name", default=None, help="label for reports")
 
     g = p.add_argument_group("checks")
-    g.add_argument("--demo", action="store_true", help="analyse a synthetic side")
+    g.add_argument(
+        "--demo",
+        action="store_true",
+        help="analyse a SYNTHETIC side with planted errors (not a recording)",
+    )
     g.add_argument("--demo-zenith", type=float, default=0.8)
     g.add_argument("--demo-vta-error", type=float, default=1.5)
     g.add_argument(
@@ -184,6 +195,7 @@ def effective_config(args: argparse.Namespace) -> Config:
         "min_band_seconds": args.min_band_seconds,
         "out_dir": args.out_dir,
         "tag": args.tag,
+        "actions_only": args.actions_only,
     }
     cfg = replace(cfg, **{k: v for k, v in updates.items() if v is not None})
     if args.format:
@@ -273,12 +285,12 @@ def main(argv: list[str] | None = None) -> int:
             truth = SyntheticTruth(args.demo_zenith, args.demo_vta_error, 0.0)
             audio, _ = side_audio(cfg.arm, truth, rpm=cfg.rpm)
             tmp = tempfile.mkdtemp()
-            path = os.path.join(tmp, "demo_side_b.wav")
+            path = os.path.join(tmp, "SYNTHETIC_demo_side_b.wav")
             sf.write(path, audio.astype(np.float32), 48000, subtype="FLOAT")
             inputs = [(path, None)]
             print(
-                f"[demo] synthetic side: zenith {args.demo_zenith:+.2f}°, "
-                f"VTA error {args.demo_vta_error:+.2f}°",
+                "[demo] SYNTHETIC signal, not a recording: planted zenith "
+                f"{args.demo_zenith:+.2f}°, VTA error {args.demo_vta_error:+.2f}°",
                 file=sys.stderr,
             )
         else:
@@ -291,14 +303,23 @@ def main(argv: list[str] | None = None) -> int:
             run_id=args.run_id,
             cartridge=cfg.cartridge,
             config_file=cfg.source,
+            synthetic=(
+                {
+                    "zenith_deg": args.demo_zenith,
+                    "vta_error_deg": args.demo_vta_error,
+                    "theta_r_vertical_deg": cfg.theta_r_vertical_deg,
+                }
+                if args.demo
+                else None
+            ),
         )
     except (FileNotFoundError, ValueError) as exc:
         print(f"str112: {exc}", file=sys.stderr)
         return 2
 
     rendered = {
-        "ascii": render_ascii(report),
-        "md": render_markdown(report),
+        "ascii": render_ascii(report, actions_only=cfg.actions_only),
+        "md": render_markdown(report, actions_only=cfg.actions_only),
         "json": render_json(report),
     }
     if not args.quiet:

@@ -13,7 +13,9 @@ Play the STR-112 two-tone bands (200 or 400 Hz plus a 4 kHz carrier), capture th
 str112 side_b.wav
 ```
 
-You get a report that starts with the corrective procedure and then shows the evidence, laid out like the IMD readings REW gives on the same bands:
+You get a report that starts with the corrective procedure and then shows the evidence, laid out like the IMD readings REW gives on the same bands. Add `--actions-only` to see only the adjustments and the procedure.
+
+The excerpt below is from the **synthetic demo** (`str112 --demo`), not from a real cartridge. The demo generates a Side B in software with known errors planted in it: zenith +0.80° and VTA θR + 1.50° = 18.00°. It shows that the analyser reads those errors back. Demo reports say this in their header.
 
 ```text
 ╔══════════════════════════════════════════════════════════════════════════════╗
@@ -35,7 +37,7 @@ You get a report that starts with the corrective procedure and then shows the ev
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
-That excerpt comes from the built-in demo (`str112 --demo`). The complete reports are in [`examples/`](examples/).
+The complete reports are in [`examples/`](examples/), including one from a real capture (the JICO vertical +6 dB band).
 
 ---
 
@@ -127,6 +129,7 @@ For capture settings, see [docs/CAPTURE.md](docs/CAPTURE.md).
 | `--tag TEXT` | `vta-zenith` | Label in output file names. |
 | `--run-id TEXT` | UTC time stamp | Run id in reports and file names. |
 | `--quiet` | | Don't print to the terminal. |
+| `--actions-only` | off | ASCII and Markdown show only the findings and the corrective procedure. JSON stays complete. Also `output.actions_only` in a config file. |
 | `--eq flat\|riaa` | `flat` | `riaa` undoes RIAA equalisation (magnitude **and** phase) before analysis. |
 | `--rpm` | `33.333` | Turntable speed. |
 | `--swap-channels` / `--no-swap-channels` | off | The capture has L and R reversed. |
@@ -138,7 +141,7 @@ For capture settings, see [docs/CAPTURE.md](docs/CAPTURE.md).
 | `--overhang` | `13` | Overhang, mm. |
 | `--alignment` | | `baerwald`, `lofgren-b` or `stevenson`: computes offset and overhang from the arm length. |
 | `--arm-name` | | Label for reports. |
-| `--demo` | | Analyse a synthetic side (`--demo-zenith`, `--demo-vta-error`). |
+| `--demo` | | Analyse a **synthetic** side generated in software, with planted errors (`--demo-zenith`, `--demo-vta-error`). No recording is involved, and the report says so. |
 | `--self-test` | | Inject known errors into a synthetic side, check they're read back within 0.1°, and exit. |
 | `--list-bands` | | Print the STR-112 band table and exit. |
 
@@ -167,7 +170,7 @@ Keep your rig's attributes in a JSON file instead of typing them on every run:
   "capture": { "eq": "flat", "rpm": 33.333, "swap_channels": false, "hta_sign": 1 },
   "record": { "theta_r_vertical_deg": 16.5 },
   "analysis": { "min_band_seconds": 4.0 },
-  "output": { "format": ["ascii", "md", "json"], "tag": "str112-zenith",
+  "output": { "format": ["ascii", "md", "json"], "tag": "str112-zenith", "actions_only": false,
               "out_dir": "~/MISC/JSON/calibration_runs/current/analysis" }
 }
 ```
@@ -333,6 +336,7 @@ Field-by-field definitions, including every JSON key, are in [docs/OUTPUT.md](do
 
 ## Validation
 
+- **The demo and the self-test use synthetic signals, not recordings.** The 18.00° VTA in the demo is θR = 16.5° plus the planted 1.50° error. It isn't a cartridge measurement.
 - `str112 --self-test` builds a synthetic side (all 14 bands, Kuzma 313 Baerwald geometry), injects zenith +0.80°, VTA error +1.50° and an L−R difference of 0.30°, and requires each to be read back within 0.10°. Typical errors are under 0.03°.
 - `pytest` covers the geometry (nulls, Baerwald), the band parser, the angle/FM round trip, inverse RIAA, single-band readings, content-based band finding on a whole side, zenith/VTA/L−R recovery, polarity-inversion detection and report rendering.
 - On a real capture (`examples/20261212T-JICO-*`, STR-112 vertical +6 dB, 96 kHz) the VTA readings of 24.15° L and 23.62° R agree with the original REV-23 analyzer (24.22° and 23.69°).

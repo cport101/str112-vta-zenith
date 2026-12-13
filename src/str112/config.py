@@ -68,7 +68,7 @@ _SECTIONS = {
     "capture": {"eq", "rpm", "swap_channels", "hta_sign"},
     "record": {"theta_r_vertical_deg"},
     "analysis": {"min_band_seconds"},
-    "output": {"format", "out_dir", "tag"},
+    "output": {"format", "out_dir", "tag", "actions_only"},
 }
 
 
@@ -111,6 +111,7 @@ class Config:
     formats: tuple = ("ascii",)
     out_dir: str | None = None
     tag: str = "vta-zenith"
+    actions_only: bool = False
     source: str | None = None
 
     def to_dict(self) -> dict:
@@ -132,7 +133,11 @@ class Config:
             },
             "record": {"theta_r_vertical_deg": self.theta_r_vertical_deg},
             "analysis": {"min_band_seconds": self.min_band_seconds},
-            "output": {"format": list(self.formats), "tag": self.tag},
+            "output": {
+                "format": list(self.formats),
+                "tag": self.tag,
+                "actions_only": self.actions_only,
+            },
         }
         if self.out_dir:
             out["output"]["out_dir"] = self.out_dir
@@ -279,6 +284,10 @@ def config_from_dict(data: dict, source: str | None = None) -> Config:
         cfg = replace(cfg, formats=parse_formats(out["format"]))
     if "out_dir" in out:
         cfg = replace(cfg, out_dir=str(out["out_dir"]))
+    if "actions_only" in out:
+        if not isinstance(out["actions_only"], bool):
+            raise ConfigError("output.actions_only must be true or false")
+        cfg = replace(cfg, actions_only=out["actions_only"])
     if "tag" in out:
         cfg = replace(cfg, tag=str(out["tag"]))
     return cfg

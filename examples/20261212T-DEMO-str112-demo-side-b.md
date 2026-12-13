@@ -3,11 +3,13 @@
 | | |
 |---|---|
 | Run ID | `20261212T-DEMO` |
-| Created | 2026-12-13T05:46:30Z |
-| Tool | str112-vta-zenith 1.1.0 |
+| Created | 2026-12-13T12:30:04Z |
+| Tool | str112-vta-zenith 1.2.0 |
 | Arm | Kuzma Stogi REF 313, Baerwald (66/121 mm): L 313.0 mm, offset 17.40°, overhang 13.00 mm, nulls 65.5/121.7 mm |
 | Capture EQ / speed | flat / 33.333 rpm |
 | Bands | lat400+6 lat400+9 lat400+12 lat400+15 lat200+6 lat200+9 lat200+12 lat200+15 vert400+6 vert400+9 vert400+12 vert200+6 vert200+9 vert200+12 |
+
+> **SYNTHETIC TEST SIGNAL (--demo): generated in software, not a recording. Planted errors: zenith +0.80°, VTA error +1.50° (so VTA reads θR + error = 18.00°). The numbers show the analyser recovering known errors, not a real cartridge.**
 
 ## 1. Summary
 
@@ -102,20 +104,20 @@ Sidebands in dBc re carrier. IMD % is the root-sum-square of sidebands n = 1–3
 
 | Band | Source | Span (s) | Found by | L/R phase | Balance L−R | f_low L (Hz) | f_carrier L (Hz) | Speed | Conf L / R |
 |---|---|---|---|---|---|---|---|---|---|
-| lat400+6 | demo_side_b.wav | 2.0–11.0 | auto | -0° | +0.00 dB | 400.00 | 4000.00 | +0.00 % | HIGH / HIGH |
-| lat400+9 | demo_side_b.wav | 13.5–22.5 | auto | -0° | -0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| lat400+12 | demo_side_b.wav | 25.0–34.0 | auto | +0° | -0.00 dB | 400.00 | 4000.00 | +0.00 % | HIGH / HIGH |
-| lat400+15 | demo_side_b.wav | 36.5–45.5 | auto | +0° | +0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| lat200+6 | demo_side_b.wav | 48.0–57.0 | auto | -0° | -0.00 dB | 200.00 | 4000.00 | +0.00 % | HIGH / HIGH |
-| lat200+9 | demo_side_b.wav | 59.5–68.5 | auto | -0° | -0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| lat200+12 | demo_side_b.wav | 71.0–80.0 | auto | +0° | +0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| lat200+15 | demo_side_b.wav | 82.5–91.5 | auto | +0° | -0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| vert400+6 | demo_side_b.wav | 94.0–103.0 | auto | +180° | +0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| vert400+9 | demo_side_b.wav | 105.5–114.5 | auto | +180° | -0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| vert400+12 | demo_side_b.wav | 117.0–126.0 | auto | +180° | -0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| vert200+6 | demo_side_b.wav | 128.5–137.5 | auto | -180° | +0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| vert200+9 | demo_side_b.wav | 140.0–149.0 | auto | +180° | -0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
-| vert200+12 | demo_side_b.wav | 151.5–160.5 | auto | +180° | -0.00 dB | 200.00 | 4000.00 | +0.00 % | HIGH / HIGH |
+| lat400+6 | SYNTHETIC_demo_side_b.wav | 2.0–11.0 | auto | -0° | +0.00 dB | 400.00 | 4000.00 | +0.00 % | HIGH / HIGH |
+| lat400+9 | SYNTHETIC_demo_side_b.wav | 13.5–22.5 | auto | -0° | -0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| lat400+12 | SYNTHETIC_demo_side_b.wav | 25.0–34.0 | auto | +0° | -0.00 dB | 400.00 | 4000.00 | +0.00 % | HIGH / HIGH |
+| lat400+15 | SYNTHETIC_demo_side_b.wav | 36.5–45.5 | auto | +0° | +0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| lat200+6 | SYNTHETIC_demo_side_b.wav | 48.0–57.0 | auto | -0° | -0.00 dB | 200.00 | 4000.00 | +0.00 % | HIGH / HIGH |
+| lat200+9 | SYNTHETIC_demo_side_b.wav | 59.5–68.5 | auto | -0° | -0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| lat200+12 | SYNTHETIC_demo_side_b.wav | 71.0–80.0 | auto | +0° | +0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| lat200+15 | SYNTHETIC_demo_side_b.wav | 82.5–91.5 | auto | +0° | -0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| vert400+6 | SYNTHETIC_demo_side_b.wav | 94.0–103.0 | auto | +180° | +0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| vert400+9 | SYNTHETIC_demo_side_b.wav | 105.5–114.5 | auto | +180° | -0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| vert400+12 | SYNTHETIC_demo_side_b.wav | 117.0–126.0 | auto | +180° | -0.00 dB | 400.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| vert200+6 | SYNTHETIC_demo_side_b.wav | 128.5–137.5 | auto | -180° | +0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| vert200+9 | SYNTHETIC_demo_side_b.wav | 140.0–149.0 | auto | +180° | -0.00 dB | 200.00 | 4000.00 | -0.00 % | HIGH / HIGH |
+| vert200+12 | SYNTHETIC_demo_side_b.wav | 151.5–160.5 | auto | +180° | -0.00 dB | 200.00 | 4000.00 | +0.00 % | HIGH / HIGH |
 
 ## 8. Limits of this run
 

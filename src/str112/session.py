@@ -94,6 +94,7 @@ class SessionReport:
     diagnosis: Diagnosis
     cartridge: dict = field(default_factory=dict)
     config_file: str | None = None
+    synthetic: dict | None = None
 
     def to_dict(self) -> dict:
         """Return a JSON-ready dict."""
@@ -111,6 +112,7 @@ class SessionReport:
             },
             "cartridge": dict(self.cartridge),
             "config_file": self.config_file,
+            "synthetic": self.synthetic,
             "options": asdict(self.options),
             "captures": [asdict(c) for c in self.captures],
             "bands": [b.to_dict() for b in self.bands],
@@ -233,6 +235,7 @@ def analyse_captures(
     run_id: str = "",
     cartridge: dict | None = None,
     config_file: str | None = None,
+    synthetic: dict | None = None,
 ) -> SessionReport:
     """Analyse one or more captures and diagnose the set-up.
 
@@ -251,6 +254,9 @@ def analyse_captures(
         Cartridge attributes to copy into the reports (from a config file).
     config_file : str, optional
         Path of the configuration used, for the record.
+    synthetic : dict, optional
+        For demo runs: the planted errors. Reports then say plainly that the
+        input is a synthetic signal, not a recording.
 
     Returns
     -------
@@ -299,4 +305,5 @@ def analyse_captures(
         diagnosis=diagnose(bands, arm, notes, options.eq),
         cartridge=dict(cartridge or {}),
         config_file=config_file,
+        synthetic=synthetic,
     )

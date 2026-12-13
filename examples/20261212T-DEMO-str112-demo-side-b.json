@@ -1,8 +1,8 @@
 {
   "schema": "str112-vta-zenith/1",
   "tool": "str112-vta-zenith",
-  "version": "1.1.0",
-  "created_utc": "2026-12-13T05:46:30Z",
+  "version": "1.2.0",
+  "created_utc": "2026-12-13T12:30:04Z",
   "run_id": "20261212T-DEMO",
   "tag": "demo-side-b",
   "arm": {
@@ -18,6 +18,11 @@
   },
   "cartridge": {},
   "config_file": null,
+  "synthetic": {
+    "zenith_deg": 0.8,
+    "vta_error_deg": 1.5,
+    "theta_r_vertical_deg": 16.5
+  },
   "options": {
     "eq": "flat",
     "rpm": 33.333,
@@ -28,8 +33,8 @@
   },
   "captures": [
     {
-      "path": "/tmp/tmpcqw9i7_5/demo_side_b.wav",
-      "sha256": "c8b5e3bc49c4d59fc2674dc54ecdaf5b3bc4e27fa23adec45523092f552b66ee",
+      "path": "/tmp/tmp0kvlb8f_/SYNTHETIC_demo_side_b.wav",
+      "sha256": "d83b85de3b1c1dc7ed1553a8d8f50efd75083eea962d8e825c9d489ddf504c97",
       "sample_rate_hz": 48000.0,
       "duration_s": 162.5,
       "channels": 2,
@@ -176,7 +181,7 @@
         "theta_r_deg": 0.0,
         "label": "lat400+6"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 2.0,
       "end_s": 11.0,
       "channels": {
@@ -363,7 +368,7 @@
         "theta_r_deg": 0.0,
         "label": "lat400+9"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 13.5,
       "end_s": 22.5,
       "channels": {
@@ -550,7 +555,7 @@
         "theta_r_deg": 0.0,
         "label": "lat400+12"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 25.0,
       "end_s": 34.0,
       "channels": {
@@ -737,7 +742,7 @@
         "theta_r_deg": 0.0,
         "label": "lat400+15"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 36.5,
       "end_s": 45.5,
       "channels": {
@@ -924,7 +929,7 @@
         "theta_r_deg": 0.0,
         "label": "lat200+6"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 48.0,
       "end_s": 57.0,
       "channels": {
@@ -1111,7 +1116,7 @@
         "theta_r_deg": 0.0,
         "label": "lat200+9"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 59.5,
       "end_s": 68.5,
       "channels": {
@@ -1298,7 +1303,7 @@
         "theta_r_deg": 0.0,
         "label": "lat200+12"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 71.0,
       "end_s": 80.0,
       "channels": {
@@ -1485,7 +1490,7 @@
         "theta_r_deg": 0.0,
         "label": "lat200+15"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 82.5,
       "end_s": 91.5,
       "channels": {
@@ -1672,7 +1677,7 @@
         "theta_r_deg": 16.5,
         "label": "vert400+6"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 94.0,
       "end_s": 103.0,
       "channels": {
@@ -1859,7 +1864,7 @@
         "theta_r_deg": 16.5,
         "label": "vert400+9"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 105.5,
       "end_s": 114.5,
       "channels": {
@@ -2046,7 +2051,7 @@
         "theta_r_deg": 16.5,
         "label": "vert400+12"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 117.0,
       "end_s": 126.0,
       "channels": {
@@ -2233,7 +2238,7 @@
         "theta_r_deg": 16.5,
         "label": "vert200+6"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 128.5,
       "end_s": 137.5,
       "channels": {
@@ -2420,7 +2425,7 @@
         "theta_r_deg": 16.5,
         "label": "vert200+9"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 140.0,
       "end_s": 149.0,
       "channels": {
@@ -2607,7 +2612,7 @@
         "theta_r_deg": 16.5,
         "label": "vert200+12"
       },
-      "source": "demo_side_b.wav",
+      "source": "SYNTHETIC_demo_side_b.wav",
       "start_s": 151.5,
       "end_s": 160.5,
       "channels": {

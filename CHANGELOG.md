@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-13
+
+### Added
+- `--actions-only` (and `output.actions_only` in a config file): the ASCII and Markdown reports show only the findings and the corrective procedure. JSON stays complete.
+
+### Changed
+- `--demo` reports now say plainly that the input is a **synthetic signal generated in software, not a recording**, and list the planted errors. This covers the ASCII/Markdown header, the stderr notice, the `synthetic` key in the JSON, and the capture name `SYNTHETIC_demo_side_b.wav`. The demo's 18.00° VTA is θR 16.5° plus the planted 1.50°, not a cartridge measurement.
+- The README labels the demo excerpt as synthetic.
+
 ## 1.1.0 — 2026-12-13
 
 ### Added

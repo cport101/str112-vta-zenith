@@ -1,9 +1,14 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║         CBS STR-112 · VTA & ZENITH REPORT · str112-vta-zenith 1.1.0          ║
+║         CBS STR-112 · VTA & ZENITH REPORT · str112-vta-zenith 1.2.0          ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
-║  Run                        : 20261212T-DEMO  (2026-12-13T05:46:30Z)         ║
-║  Capture                    : demo_side_b.wav  48000 Hz, 162.5 s, peak -9.1  ║
-║                               dBFS                                           ║
+║  SYNTHETIC TEST SIGNAL (--demo): generated in software, not a recording.     ║
+║    Planted errors: zenith +0.80°, VTA error +1.50° (so VTA reads θR + error  ║
+║    = 18.00°). The numbers show the analyser recovering known errors, not a   ║
+║    real cartridge.                                                           ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Run                        : 20261212T-DEMO  (2026-12-13T12:30:04Z)         ║
+║  Capture                    : SYNTHETIC_demo_side_b.wav  48000 Hz, 162.5 s,  ║
+║                               peak -9.1 dBFS                                 ║
 ║  Arm geometry               : Kuzma Stogi REF 313, Baerwald (66/121 mm)      ║
 ║                               L 313.0 mm, offset 17.40°, overhang 13.00 mm,  ║
 ║                               nulls 65.5/121.7 mm                            ║
@@ -147,34 +152,34 @@
 ║  vert200+12 L   200.00  4000.00   +0.00        12.1   +26.47   +0.34    56   ║
 ║             R   200.00  4000.00   +0.00        12.1   +26.47   +0.35    56   ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
-║  lat400+6: demo_side_b.wav 2.0–11.0 s (auto); L/R phase -0°, balance +0.00   ║
-║      dB                                                                      ║
-║  lat400+9: demo_side_b.wav 13.5–22.5 s (auto); L/R phase -0°, balance -0.00  ║
-║      dB                                                                      ║
-║  lat400+12: demo_side_b.wav 25.0–34.0 s (auto); L/R phase +0°, balance -0.00 ║
-║      dB                                                                      ║
-║  lat400+15: demo_side_b.wav 36.5–45.5 s (auto); L/R phase +0°, balance +0.00 ║
-║      dB                                                                      ║
-║  lat200+6: demo_side_b.wav 48.0–57.0 s (auto); L/R phase -0°, balance -0.00  ║
-║      dB                                                                      ║
-║  lat200+9: demo_side_b.wav 59.5–68.5 s (auto); L/R phase -0°, balance -0.00  ║
-║      dB                                                                      ║
-║  lat200+12: demo_side_b.wav 71.0–80.0 s (auto); L/R phase +0°, balance +0.00 ║
-║      dB                                                                      ║
-║  lat200+15: demo_side_b.wav 82.5–91.5 s (auto); L/R phase +0°, balance -0.00 ║
-║      dB                                                                      ║
-║  vert400+6: demo_side_b.wav 94.0–103.0 s (auto); L/R phase +180°, balance    ║
-║      +0.00 dB                                                                ║
-║  vert400+9: demo_side_b.wav 105.5–114.5 s (auto); L/R phase +180°, balance   ║
-║      -0.00 dB                                                                ║
-║  vert400+12: demo_side_b.wav 117.0–126.0 s (auto); L/R phase +180°, balance  ║
-║      -0.00 dB                                                                ║
-║  vert200+6: demo_side_b.wav 128.5–137.5 s (auto); L/R phase -180°, balance   ║
-║      +0.00 dB                                                                ║
-║  vert200+9: demo_side_b.wav 140.0–149.0 s (auto); L/R phase +180°, balance   ║
-║      -0.00 dB                                                                ║
-║  vert200+12: demo_side_b.wav 151.5–160.5 s (auto); L/R phase +180°, balance  ║
-║      -0.00 dB                                                                ║
+║  lat400+6: SYNTHETIC_demo_side_b.wav 2.0–11.0 s (auto); L/R phase -0°,       ║
+║      balance +0.00 dB                                                        ║
+║  lat400+9: SYNTHETIC_demo_side_b.wav 13.5–22.5 s (auto); L/R phase -0°,      ║
+║      balance -0.00 dB                                                        ║
+║  lat400+12: SYNTHETIC_demo_side_b.wav 25.0–34.0 s (auto); L/R phase +0°,     ║
+║      balance -0.00 dB                                                        ║
+║  lat400+15: SYNTHETIC_demo_side_b.wav 36.5–45.5 s (auto); L/R phase +0°,     ║
+║      balance +0.00 dB                                                        ║
+║  lat200+6: SYNTHETIC_demo_side_b.wav 48.0–57.0 s (auto); L/R phase -0°,      ║
+║      balance -0.00 dB                                                        ║
+║  lat200+9: SYNTHETIC_demo_side_b.wav 59.5–68.5 s (auto); L/R phase -0°,      ║
+║      balance -0.00 dB                                                        ║
+║  lat200+12: SYNTHETIC_demo_side_b.wav 71.0–80.0 s (auto); L/R phase +0°,     ║
+║      balance +0.00 dB                                                        ║
+║  lat200+15: SYNTHETIC_demo_side_b.wav 82.5–91.5 s (auto); L/R phase +0°,     ║
+║      balance -0.00 dB                                                        ║
+║  vert400+6: SYNTHETIC_demo_side_b.wav 94.0–103.0 s (auto); L/R phase +180°,  ║
+║      balance +0.00 dB                                                        ║
+║  vert400+9: SYNTHETIC_demo_side_b.wav 105.5–114.5 s (auto); L/R phase +180°, ║
+║      balance -0.00 dB                                                        ║
+║  vert400+12: SYNTHETIC_demo_side_b.wav 117.0–126.0 s (auto); L/R phase       ║
+║      +180°, balance -0.00 dB                                                 ║
+║  vert200+6: SYNTHETIC_demo_side_b.wav 128.5–137.5 s (auto); L/R phase -180°, ║
+║      balance +0.00 dB                                                        ║
+║  vert200+9: SYNTHETIC_demo_side_b.wav 140.0–149.0 s (auto); L/R phase +180°, ║
+║      balance -0.00 dB                                                        ║
+║  vert200+12: SYNTHETIC_demo_side_b.wav 151.5–160.5 s (auto); L/R phase       ║
+║      +180°, balance -0.00 dB                                                 ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
 ╔══════════════════════════════════════════════════════════════════════════════╗

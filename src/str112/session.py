@@ -30,7 +30,7 @@ from .analysis import BandResult, analyse_band
 from .bands import THETA_R_VERTICAL_DEG, BandSpec
 from .diagnose import Diagnosis, diagnose
 from .dsp import inverse_riaa
-from .geometry import ArmGeometry
+from .geometry import ArmGeometry, CartridgeMount
 from .identify import Segment, find_bands
 
 
@@ -236,6 +236,7 @@ def analyse_captures(
     cartridge: dict | None = None,
     config_file: str | None = None,
     synthetic: dict | None = None,
+    mount: CartridgeMount | None = None,
 ) -> SessionReport:
     """Analyse one or more captures and diagnose the set-up.
 
@@ -257,6 +258,9 @@ def analyse_captures(
     synthetic : dict, optional
         For demo runs: the planted errors. Reports then say plainly that the
         input is a synthetic signal, not a recording.
+    mount : CartridgeMount, optional
+        Headshell screw spacing and stylus position; zenith corrections are
+        also given as screw moves (default ½-inch mount, inner screw fixed).
 
     Returns
     -------
@@ -302,7 +306,7 @@ def analyse_captures(
         options=options,
         captures=captures,
         bands=bands,
-        diagnosis=diagnose(bands, arm, notes, options.eq),
+        diagnosis=diagnose(bands, arm, notes, options.eq, mount),
         cartridge=dict(cartridge or {}),
         config_file=config_file,
         synthetic=synthetic,

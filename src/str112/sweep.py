@@ -76,11 +76,14 @@ import numpy as np
 from . import __version__
 from .bands import BandSpec
 from .diagnose import ZENITH_TOL_DEG, Finding
-from .geometry import ArmGeometry
+from .geometry import (  # noqa: F401  (CartridgeMount re-exported)
+    SCREW_SPACING_MM,
+    STYLUS_FORWARD_MM,
+    ArmGeometry,
+    CartridgeMount,
+)
 from .session import Options, SessionReport, analyse_captures
 
-SCREW_SPACING_MM = 12.7  # standard ½-inch mount
-STYLUS_FORWARD_MM = 9.5  # stylus ahead of the screw line; measure your cartridge
 SLOPE_MAX_SIGMA = 0.15  # use the fitted FM slope when it is this well determined
 SLOPE_TOL = 0.2  # |m + 1| beyond this (and 3σ) is reported as a scale problem
 STEP_TO_NOISE = 3.0  # a step should move zenith by at least 3× its repeatability
@@ -91,77 +94,6 @@ _STEP_RE = re.compile(
     r"(?P<signed>[+-]\d+(?:\.\d+)?))$",
     re.IGNORECASE,
 )
-
-
-@dataclass(frozen=True)
-class CartridgeMount:
-    """How the cartridge is pivoted in the headshell for a sweep.
-
-    Attributes
-    ----------
-    screw_spacing_mm : float
-        Distance between the two mounting screws (12.7 mm on a ½-inch mount).
-    fixed_screw : {'inner', 'outer'}
-        The screw that stays put and acts as the pivot. 'inner' is the
-        spindle side. Keeping the inner screw fixed moves the stylus least.
-    stylus_forward_mm : float
-        Distance from the line through the screws forward to the stylus tip.
-        It only sets the small overhang shift and a ~3 % scale term.
-    """
-
-    screw_spacing_mm: float = SCREW_SPACING_MM
-    fixed_screw: str = "inner"
-    stylus_forward_mm: float = STYLUS_FORWARD_MM
-
-    def __post_init__(self) -> None:
-        """Validate the values."""
-        if self.fixed_screw not in ("inner", "outer"):
-            raise ValueError(f"fixed_screw must be inner or outer: {self.fixed_screw}")
-        if self.screw_spacing_mm <= 0 or self.stylus_forward_mm < 0:
-            raise ValueError("screw spacing must be > 0 and stylus distance ≥ 0")
-
-    @property
-    def moving_screw(self) -> str:
-        """The screw that is moved."""
-        return "outer" if self.fixed_screw == "inner" else "inner"
-
-    def toe_deg(self, toe_mm: float) -> float:
-        """Cartridge rotation for a movement ``toe_mm`` at the moving screw."""
-        return math.degrees(math.atan(toe_mm / self.screw_spacing_mm))
-
-    def toe_mm(self, toe_deg: float) -> float:
-        """Movement at the moving screw for a cartridge rotation, mm."""
-        return self.screw_spacing_mm * math.tan(math.radians(toe_deg))
-
-    def _lever(self, arm: ArmGeometry) -> tuple[float, float]:
-        """Return (ΔL per radian, ∂(D·n) per radian) for this mount and arm."""
-        fy = self.screw_spacing_mm / 2 * (1 if self.fixed_screw == "inner" else -1)
-        a = self.stylus_forward_mm
-        b = math.radians(arm.offset_deg)
-        return (
-            fy * math.cos(b) - a * math.sin(b),
-            fy * math.sin(b) + a * math.cos(b),
-        )
-
-    def beta_per_toe(self, arm: ArmGeometry) -> float:
-        """Offset change per degree of cartridge rotation (≈ 0.96–0.97)."""
-        return 1.0 - self._lever(arm)[1] / arm.effective_length_mm
-
-    def step(self, toe_mm: float, arm: ArmGeometry) -> tuple[float, float, float]:
-        """Return (rotation φ °, offset change Δβ °, length change ΔL mm).
-
-        ``toe_mm`` > 0 is toe-in (front of the cartridge toward the spindle).
-        """
-        phi = self.toe_deg(toe_mm)
-        dl = self._lever(arm)[0] * math.radians(phi)
-        return phi, phi * self.beta_per_toe(arm), dl
-
-    def screw_direction(self, toe_mm: float) -> str:
-        """Plain words for moving the screw by ``toe_mm`` (+ = toe-in)."""
-        toe = "toe-in" if toe_mm > 0 else "toe-out"
-        fwd = (toe_mm > 0) == (self.moving_screw == "outer")
-        way = "forward (away from the arm pivot)" if fwd else "back (toward the pivot)"
-        return f"{toe}: move the {self.moving_screw} screw {way}"
 
 
 def parse_step(token: str) -> float:
@@ -731,7 +663,9 @@ def analyse_sweep(
             effective_length_mm=arm.effective_length_mm + dl,
             overhang_mm=arm.overhang_mm + dl,
         )
-        rep = analyse_captures(st.inputs, arm_i, options, tag=tag, run_id=run_id)
+        rep = analyse_captures(
+            st.inputs, arm_i, options, tag=tag, run_id=run_id, mount=mount
+        )
         reps.append(rep)
         points.append(_point(i, st, rep, arm, mount))
 
@@ -779,6 +713,14 @@ def analyse_sweep(
             f"{mount.screw_direction(toe_mm).split(': ', 1)[1]} by "
             f"{abs(toe_mm):.2f} mm ({'toe-in' if toe_mm > 0 else 'toe-out'} "
             f"{abs(toe_deg):.2f}°). Overhang changes by {dl:+.2f} mm as a result."
+        )
+        n = mount.screw_moves(fm.best_delta_beta_deg, arm)["overhang_neutral"]
+        rec["screws"] = mount.screw_moves(fm.best_delta_beta_deg, arm)
+        rec["text"] += (
+            " To keep overhang unchanged instead, move the inner screw "
+            f"{abs(n['inner_mm']):.2f} mm {'forward' if n['inner_mm'] > 0 else 'back'}"
+            f" and the outer screw {abs(n['outer_mm']):.2f} mm "
+            f"{'forward' if n['outer_mm'] > 0 else 'back'}."
         )
     findings = _findings(points, baseline, fm, imd, rec, mount)
     procedure = [

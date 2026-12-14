@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Run | 20261213T-SWEEP  (2026-12-13T20:45:08Z, str112-vta-zenith 1.5.0) |
+| Run | 20261213T-SWEEP  (2026-12-14T22:43:18Z, str112-vta-zenith 1.6.0) |
 | Arm | Kuzma Stogi REF 313, Baerwald (66/121 mm): L 313.0 mm, offset 17.40°, overhang 13.00 mm |
 | Mount | screws 12.7 mm apart, inner fixed (pivot), outer moved; stylus 9.5 mm ahead of the screws; Δβ/φ = 0.965 |
 | Capture EQ / speed | flat / 33.333 rpm |
@@ -11,14 +11,14 @@
 
 ## 1. What to adjust
 
-- **[ACTION] Set toe +0.14 mm from the mark (+0.62°)** (HIGH). From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result. Baseline zenith +0.60° ± 0.02° (fitted slope); Δβ per degree of toe 0.965.
+- **[ACTION] Set toe +0.14 mm from the mark (+0.62°)** (HIGH). From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result. To keep overhang unchanged instead, move the inner screw 0.04 mm back and the outer screw 0.10 mm forward. Baseline zenith +0.60° ± 0.02° (fitted slope); Δβ per degree of toe 0.965.
 - **[OK] IMD minimum agrees with the FM zenith** (MEDIUM). No action. FM +0.60°, IMD +0.60° ± 0.01° (geometry-corrected); uncorrected IMD minimum at Δβ +0.43°.
 - **[OK] Base captures repeat within 0.00°** (HIGH). No action. 3 base captures; largest step 0.44°; drift +0.00° first to last base.
 
 ## 2. Corrective procedure
 
 1. Lift the arm and stop the platter before moving the cartridge.
-2. From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result.
+2. From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result. To keep overhang unchanged instead, move the inner screw 0.04 mm back and the outer screw 0.10 mm forward.
 3. Tighten both screws, re-check VTF, then capture the same tracks once to confirm: zenith should read within ±0.25° (str112 CAPTURE.wav).
 
 ## 3. Sweep points

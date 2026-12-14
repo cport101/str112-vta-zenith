@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.0 — 2026-12-14
+
+### Added
+- **Zenith corrections as screw moves.** Every zenith finding and the corrective procedure now give the angle and the distance to move each headshell screw along its slot (forward = away from the arm pivot). This shows in ASCII, Markdown, `--actions-only` and JSON (`diagnosis.zenith_screws`).
+  - **Overhang-neutral moves:** rotate about the point `a·tan β` from the screws' midpoint. For +1.34° on the Kuzma 313, the inner screw goes 0.08 mm back and the outer screw 0.23 mm forward (0.006 and 0.017 mm per 0.1°).
+  - **One screw fixed** (the `--sweep` model): for +1.34°, the outer screw goes 0.31 mm forward and overhang grows 0.08 mm.
+  - **Equal moves** (±0.15 mm for +1.34°, overhang −0.07 mm) are in the JSON and the zenith section.
+- `CartridgeMount` moved to `str112.geometry`, with `screw_moves()` and `screw_text()`. It is still importable from `str112.sweep`. `analyse_captures(..., mount=)` and `diagnose(..., mount=)` take it; the CLI passes the config `mount`.
+- Sweep recommendations add the overhang-neutral moves (`recommendation.screws`).
+- `examples/20261214T222944Z-KUZMA-*`: a real whole Side B (Kuzma 313 / MC Anna, RIAA capture), zenith +1.34° ± 0.15°.
+- `tests/test_screws.py`; README "Screw moves for a zenith correction"; METHOD §12; OUTPUT.
+
 ## 1.5.0 — 2026-12-13
 
 ### Added

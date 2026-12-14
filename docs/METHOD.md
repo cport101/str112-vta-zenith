@@ -229,6 +229,21 @@ With `s = 12.7 mm` (½-inch mount), a 0.1 mm step is `φ = 0.45°`. On the Kuzma
 
 Each step is analysed with the arm at `L + ΔL` and overhang `+ ΔL` (the pivot-to-spindle distance does not change), so the overhang shift does not leak into the zenith reading. `a` only enters ΔL and a ~3 % scale term; measure it on your cartridge if you can (`--stylus-forward`).
 
+### Screw moves for any zenith correction
+
+The same frame gives the screw moves for a correction Δβ found by a single capture. A rotation θ about a point `P = (0, p)` on the screw line (`p` toward the inner screw) moves each screw along its slot by `−(F_y − p)·θ`, and gives:
+
+```text
+ΔL = θ (p cos β − a sin β)          overhang change
+Δβ = θ [1 − (p sin β + a cos β)/L]  offset change   →  θ = Δβ / [1 − (p sin β + a cos β)/L]
+
+p = a tan β     overhang-neutral (ΔL = 0): inner −(s/2 − a tan β)·θ, outer +(s/2 + a tan β)·θ
+p = 0           equal moves ±(s/2)·θ:      ΔL = −a θ sin β
+p = ±s/2        one screw fixed (the sweep model)
+```
+
+`CartridgeMount.screw_moves(Δβ, arm)` returns all three. The zenith finding gives the overhang-neutral moves and the one-screw-fixed alternative.
+
 ### FM fit
 
 Toe-in by Δβ removes Δβ of needed toe-in, so each step's zenith reading is `z = c − Δβ`. A weighted line `z = c + m · Δβ` gives:

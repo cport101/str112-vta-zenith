@@ -1,8 +1,8 @@
 {
   "schema": "str112-sweep/1",
   "tool": "str112-vta-zenith",
-  "version": "1.5.0",
-  "created_utc": "2026-12-13T20:45:08Z",
+  "version": "1.6.0",
+  "created_utc": "2026-12-14T22:43:18Z",
   "run_id": "20261213T-SWEEP",
   "tag": "demo-sweep",
   "arm": {
@@ -62,7 +62,7 @@
         }
       },
       "files": [
-        "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_1_base.wav"
+        "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_1_base.wav"
       ],
       "n_lateral": 2
     },
@@ -96,7 +96,7 @@
         }
       },
       "files": [
-        "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_2_in0.1.wav"
+        "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_2_in0.1.wav"
       ],
       "n_lateral": 2
     },
@@ -130,7 +130,7 @@
         }
       },
       "files": [
-        "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_3_base2.wav"
+        "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_3_base2.wav"
       ],
       "n_lateral": 2
     },
@@ -164,7 +164,7 @@
         }
       },
       "files": [
-        "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_4_out0.1.wav"
+        "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_4_out0.1.wav"
       ],
       "n_lateral": 2
     },
@@ -198,7 +198,7 @@
         }
       },
       "files": [
-        "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_5_base3.wav"
+        "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_5_base3.wav"
       ],
       "n_lateral": 2
     }
@@ -242,13 +242,43 @@
   "recommendation": {
     "beta_per_toe": 0.9649706321030965,
     "action": true,
-    "text": "From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result.",
+    "text": "From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result. To keep overhang unchanged instead, move the inner screw 0.04 mm back and the outer screw 0.10 mm forward.",
     "delta_beta_deg": 0.599061561036351,
     "sigma_deg": 0.037934589197021834,
     "toe_deg": 0.6208080755066417,
     "toe_mm": 0.13761172600959456,
     "toe_mm_sigma": 0.008713696737249975,
-    "overhang_change_mm": 0.03487333179054208
+    "overhang_change_mm": 0.03487333179054208,
+    "screws": {
+      "delta_beta_deg": 0.599061561036351,
+      "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+      "neutral_pivot_mm": 2.9771195384815106,
+      "overhang_neutral": {
+        "rotation_deg": 0.6187418276017357,
+        "inner_mm": -0.03642330509773722,
+        "outer_mm": 0.10072237202270494,
+        "overhang_change_mm": 4.7957558419830705e-18
+      },
+      "equal": {
+        "rotation_deg": 0.6169294200075456,
+        "inner_mm": -0.06837198399095372,
+        "outer_mm": 0.06837198399095372,
+        "overhang_change_mm": -0.03058911334976594
+      },
+      "one_fixed": {
+        "fixed_screw": "inner",
+        "rotation_deg": 0.6208080755066417,
+        "inner_mm": -0.0,
+        "outer_mm": 0.137603648255131,
+        "overhang_change_mm": 0.03487333179054208
+      },
+      "per_0p1_deg": {
+        "rotation_deg": 0.1032851826665925,
+        "inner_mm": -0.006080175343878628,
+        "outer_mm": 0.01681367688369024,
+        "overhang_change_mm": 8.005447442975004e-19
+      }
+    }
   },
   "findings": [
     {
@@ -256,7 +286,7 @@
       "area": "zenith",
       "status": "ACTION",
       "title": "Set toe +0.14 mm from the mark (+0.62°)",
-      "action": "From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result.",
+      "action": "From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result. To keep overhang unchanged instead, move the inner screw 0.04 mm back and the outer screw 0.10 mm forward.",
       "evidence": "Baseline zenith +0.60° ± 0.02° (fitted slope); Δβ per degree of toe 0.965.",
       "confidence": "HIGH"
     },
@@ -281,7 +311,7 @@
   ],
   "procedure": [
     "Lift the arm and stop the platter before moving the cartridge.",
-    "From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result.",
+    "From the marked position, pivot on the inner screw and move the outer screw forward (away from the arm pivot) by 0.14 mm (toe-in 0.62°). Overhang changes by +0.03 mm as a result. To keep overhang unchanged instead, move the inner screw 0.04 mm back and the outer screw 0.10 mm forward.",
     "Tighten both screws, re-check VTF, then capture the same tracks once to confirm: zenith should read within ±0.25° (str112 CAPTURE.wav)."
   ],
   "plan": [
@@ -300,8 +330,8 @@
     {
       "schema": "str112-vta-zenith/1",
       "tool": "str112-vta-zenith",
-      "version": "1.5.0",
-      "created_utc": "2026-12-13T20:45:05Z",
+      "version": "1.6.0",
+      "created_utc": "2026-12-14T22:43:15Z",
       "run_id": "20261213T-SWEEP",
       "tag": "demo-sweep",
       "arm": {
@@ -328,8 +358,8 @@
       },
       "captures": [
         {
-          "path": "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_1_base.wav",
-          "sha256": "0998012ff41ac336894015d4cd97a231eec75c460035d2b5064f71bbaefc8774",
+          "path": "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_1_base.wav",
+          "sha256": "4c86e24da402fe91e8487b58e38ff9d997cd452f44774b901b8637edda1c696e",
           "sample_rate_hz": 48000.0,
           "duration_s": 16.5,
           "channels": 2,
@@ -791,7 +821,7 @@
             "area": "zenith",
             "status": "ACTION",
             "title": "Zenith error +0.60° ± 0.04°",
-            "action": "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+            "action": "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.04 mm back and the outer screw 0.10 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.14 mm forward; overhang then changes by +0.03 mm. Align by the stylus/cantilever, not the body edges.",
             "evidence": "2 lateral band(s) over 38 mm; zenith only (overhang taken as set).",
             "confidence": "HIGH"
           },
@@ -808,7 +838,7 @@
         "procedure": [
           "Resolve the capture issues listed under Findings before adjusting anything.",
           "Lift the arm and stop the platter before every mechanical adjustment.",
-          "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+          "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.04 mm back and the outer screw 0.10 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.14 mm forward; overhang then changes by +0.03 mm. Align by the stylus/cantilever, not the body edges.",
           "Re-check VTF and azimuth after moving the cartridge or the tower.",
           "Capture the same bands again (lat400+6 lat200+6) and re-run this analysis.",
           "Stop when zenith is within ±0.25°, VTA within ±0.5° (or stable between runs) and lateral IMD no longer falls.",
@@ -821,14 +851,44 @@
           "Absolute angles depend on the record's θR and band data (White & Gust 1979); changes between runs are more reliable than absolute values.",
           "Toe-in/toe-out direction is only right if the capture polarity is right.",
           "L/R differences on lateral bands point to azimuth, stylus mounting or coil asymmetry, not to zenith."
-        ]
+        ],
+        "zenith_screws": {
+          "delta_beta_deg": 0.5979116508800844,
+          "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+          "neutral_pivot_mm": 2.9771195384815106,
+          "overhang_neutral": {
+            "rotation_deg": 0.6175541407963341,
+            "inner_mm": -0.036353392575054766,
+            "outer_mm": 0.10052904099193295,
+            "overhang_change_mm": 4.786550296662935e-18
+          },
+          "equal": {
+            "rotation_deg": 0.6157452121532825,
+            "inner_mm": -0.06824074771372116,
+            "outer_mm": 0.06824074771372116,
+            "overhang_change_mm": -0.030530396959999193
+          },
+          "one_fixed": {
+            "fixed_screw": "inner",
+            "rotation_deg": 0.6196164224987565,
+            "inner_mm": -0.0,
+            "outer_mm": 0.1373395257198695,
+            "overhang_change_mm": 0.03480639176130798
+          },
+          "per_0p1_deg": {
+            "rotation_deg": 0.1032851826665925,
+            "inner_mm": -0.006080175343878628,
+            "outer_mm": 0.01681367688369024,
+            "overhang_change_mm": 8.005447442975004e-19
+          }
+        }
       }
     },
     {
       "schema": "str112-vta-zenith/1",
       "tool": "str112-vta-zenith",
-      "version": "1.5.0",
-      "created_utc": "2026-12-13T20:45:06Z",
+      "version": "1.6.0",
+      "created_utc": "2026-12-14T22:43:16Z",
       "run_id": "20261213T-SWEEP",
       "tag": "demo-sweep",
       "arm": {
@@ -855,8 +915,8 @@
       },
       "captures": [
         {
-          "path": "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_2_in0.1.wav",
-          "sha256": "ffe44d3deab7857c3758e8ff42a10e59a36562dd2735ca5d240ff303e758b02d",
+          "path": "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_2_in0.1.wav",
+          "sha256": "cdfb9dc9c6b80c3bfcec76faf660d4e23d7388d2ba559d56c94d4f09e8a6d6f8",
           "sample_rate_hz": 48000.0,
           "duration_s": 16.5,
           "channels": 2,
@@ -1345,14 +1405,44 @@
           "Absolute angles depend on the record's θR and band data (White & Gust 1979); changes between runs are more reliable than absolute values.",
           "Toe-in/toe-out direction is only right if the capture polarity is right.",
           "L/R differences on lateral bands point to azimuth, stylus mounting or coil asymmetry, not to zenith."
-        ]
+        ],
+        "zenith_screws": {
+          "delta_beta_deg": 0.16341336180202007,
+          "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+          "neutral_pivot_mm": 2.9771195384815106,
+          "overhang_neutral": {
+            "rotation_deg": 0.16878134033793685,
+            "inner_mm": -0.009935783518364067,
+            "outer_mm": 0.02747569670540132,
+            "overhang_change_mm": 1.3081936000363633e-18
+          },
+          "equal": {
+            "rotation_deg": 0.16828699024674734,
+            "inner_mm": -0.018650952315548613,
+            "outer_mm": 0.018650952315548613,
+            "overhang_change_mm": -0.008344147082312509
+          },
+          "one_fixed": {
+            "fixed_screw": "inner",
+            "rotation_deg": 0.16934492730814601,
+            "inner_mm": -0.0,
+            "outer_mm": 0.03753640257272739,
+            "overhang_change_mm": 0.009512798028992494
+          },
+          "per_0p1_deg": {
+            "rotation_deg": 0.10328490796390337,
+            "inner_mm": -0.0060801591727428946,
+            "outer_mm": 0.01681363216520176,
+            "overhang_change_mm": 8.005426151267098e-19
+          }
+        }
       }
     },
     {
       "schema": "str112-vta-zenith/1",
       "tool": "str112-vta-zenith",
-      "version": "1.5.0",
-      "created_utc": "2026-12-13T20:45:07Z",
+      "version": "1.6.0",
+      "created_utc": "2026-12-14T22:43:16Z",
       "run_id": "20261213T-SWEEP",
       "tag": "demo-sweep",
       "arm": {
@@ -1379,8 +1469,8 @@
       },
       "captures": [
         {
-          "path": "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_3_base2.wav",
-          "sha256": "0998012ff41ac336894015d4cd97a231eec75c460035d2b5064f71bbaefc8774",
+          "path": "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_3_base2.wav",
+          "sha256": "4c86e24da402fe91e8487b58e38ff9d997cd452f44774b901b8637edda1c696e",
           "sample_rate_hz": 48000.0,
           "duration_s": 16.5,
           "channels": 2,
@@ -1842,7 +1932,7 @@
             "area": "zenith",
             "status": "ACTION",
             "title": "Zenith error +0.60° ± 0.04°",
-            "action": "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+            "action": "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.04 mm back and the outer screw 0.10 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.14 mm forward; overhang then changes by +0.03 mm. Align by the stylus/cantilever, not the body edges.",
             "evidence": "2 lateral band(s) over 38 mm; zenith only (overhang taken as set).",
             "confidence": "HIGH"
           },
@@ -1859,7 +1949,7 @@
         "procedure": [
           "Resolve the capture issues listed under Findings before adjusting anything.",
           "Lift the arm and stop the platter before every mechanical adjustment.",
-          "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+          "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.04 mm back and the outer screw 0.10 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.14 mm forward; overhang then changes by +0.03 mm. Align by the stylus/cantilever, not the body edges.",
           "Re-check VTF and azimuth after moving the cartridge or the tower.",
           "Capture the same bands again (lat400+6 lat200+6) and re-run this analysis.",
           "Stop when zenith is within ±0.25°, VTA within ±0.5° (or stable between runs) and lateral IMD no longer falls.",
@@ -1872,14 +1962,44 @@
           "Absolute angles depend on the record's θR and band data (White & Gust 1979); changes between runs are more reliable than absolute values.",
           "Toe-in/toe-out direction is only right if the capture polarity is right.",
           "L/R differences on lateral bands point to azimuth, stylus mounting or coil asymmetry, not to zenith."
-        ]
+        ],
+        "zenith_screws": {
+          "delta_beta_deg": 0.5979116508800844,
+          "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+          "neutral_pivot_mm": 2.9771195384815106,
+          "overhang_neutral": {
+            "rotation_deg": 0.6175541407963341,
+            "inner_mm": -0.036353392575054766,
+            "outer_mm": 0.10052904099193295,
+            "overhang_change_mm": 4.786550296662935e-18
+          },
+          "equal": {
+            "rotation_deg": 0.6157452121532825,
+            "inner_mm": -0.06824074771372116,
+            "outer_mm": 0.06824074771372116,
+            "overhang_change_mm": -0.030530396959999193
+          },
+          "one_fixed": {
+            "fixed_screw": "inner",
+            "rotation_deg": 0.6196164224987565,
+            "inner_mm": -0.0,
+            "outer_mm": 0.1373395257198695,
+            "overhang_change_mm": 0.03480639176130798
+          },
+          "per_0p1_deg": {
+            "rotation_deg": 0.1032851826665925,
+            "inner_mm": -0.006080175343878628,
+            "outer_mm": 0.01681367688369024,
+            "overhang_change_mm": 8.005447442975004e-19
+          }
+        }
       }
     },
     {
       "schema": "str112-vta-zenith/1",
       "tool": "str112-vta-zenith",
-      "version": "1.5.0",
-      "created_utc": "2026-12-13T20:45:07Z",
+      "version": "1.6.0",
+      "created_utc": "2026-12-14T22:43:17Z",
       "run_id": "20261213T-SWEEP",
       "tag": "demo-sweep",
       "arm": {
@@ -1906,8 +2026,8 @@
       },
       "captures": [
         {
-          "path": "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_4_out0.1.wav",
-          "sha256": "bd6e917e94b9d0d81d816eb2711bafabb39610ddbfedbf4d3ef02687307bc0a4",
+          "path": "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_4_out0.1.wav",
+          "sha256": "39b9921335665a05d1f806b8fe8608a468baf62274dc3cf6d22f22d0ff19032e",
           "sample_rate_hz": 48000.0,
           "duration_s": 16.5,
           "channels": 2,
@@ -2369,7 +2489,7 @@
             "area": "zenith",
             "status": "ACTION",
             "title": "Zenith error +1.03° ± 0.04°",
-            "action": "Rotate the cartridge 1.03° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+            "action": "Rotate the cartridge 1.03° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.06 mm back and the outer screw 0.17 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.24 mm forward; overhang then changes by +0.06 mm. Align by the stylus/cantilever, not the body edges.",
             "evidence": "2 lateral band(s) over 38 mm; zenith only (overhang taken as set).",
             "confidence": "HIGH"
           },
@@ -2386,7 +2506,7 @@
         "procedure": [
           "Resolve the capture issues listed under Findings before adjusting anything.",
           "Lift the arm and stop the platter before every mechanical adjustment.",
-          "Rotate the cartridge 1.03° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+          "Rotate the cartridge 1.03° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.06 mm back and the outer screw 0.17 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.24 mm forward; overhang then changes by +0.06 mm. Align by the stylus/cantilever, not the body edges.",
           "Re-check VTF and azimuth after moving the cartridge or the tower.",
           "Capture the same bands again (lat400+6 lat200+6) and re-run this analysis.",
           "Stop when zenith is within ±0.25°, VTA within ±0.5° (or stable between runs) and lateral IMD no longer falls.",
@@ -2399,14 +2519,44 @@
           "Absolute angles depend on the record's θR and band data (White & Gust 1979); changes between runs are more reliable than absolute values.",
           "Toe-in/toe-out direction is only right if the capture polarity is right.",
           "L/R differences on lateral bands point to azimuth, stylus mounting or coil asymmetry, not to zenith."
-        ]
+        ],
+        "zenith_screws": {
+          "delta_beta_deg": 1.0324142393837537,
+          "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+          "neutral_pivot_mm": 2.9771195384815106,
+          "overhang_neutral": {
+            "rotation_deg": 1.0663337695674762,
+            "inner_mm": -0.06276917329592954,
+            "outer_mm": 0.1735773293309129,
+            "overhang_change_mm": 8.264959918304879e-18
+          },
+          "equal": {
+            "rotation_deg": 1.0632100231301944,
+            "inner_mm": -0.11782711124987971,
+            "outer_mm": 0.11782711124987971,
+            "overhang_change_mm": -0.05271697354251481
+          },
+          "one_fixed": {
+            "fixed_screw": "inner",
+            "rotation_deg": 1.0698950203236486,
+            "inner_mm": -0.0,
+            "outer_mm": 0.23713574096553605,
+            "overhang_change_mm": 0.060100384477676114
+          },
+          "per_0p1_deg": {
+            "rotation_deg": 0.10328545741522988,
+            "inner_mm": -0.0060801915177192325,
+            "outer_mm": 0.016813721609658574,
+            "overhang_change_mm": 8.005468738244274e-19
+          }
+        }
       }
     },
     {
       "schema": "str112-vta-zenith/1",
       "tool": "str112-vta-zenith",
-      "version": "1.5.0",
-      "created_utc": "2026-12-13T20:45:08Z",
+      "version": "1.6.0",
+      "created_utc": "2026-12-14T22:43:18Z",
       "run_id": "20261213T-SWEEP",
       "tag": "demo-sweep",
       "arm": {
@@ -2433,8 +2583,8 @@
       },
       "captures": [
         {
-          "path": "/tmp/tmpwr6fce_h/SYNTHETIC_sweep_5_base3.wav",
-          "sha256": "0998012ff41ac336894015d4cd97a231eec75c460035d2b5064f71bbaefc8774",
+          "path": "/tmp/tmp04a7ha2s/SYNTHETIC_sweep_5_base3.wav",
+          "sha256": "4c86e24da402fe91e8487b58e38ff9d997cd452f44774b901b8637edda1c696e",
           "sample_rate_hz": 48000.0,
           "duration_s": 16.5,
           "channels": 2,
@@ -2896,7 +3046,7 @@
             "area": "zenith",
             "status": "ACTION",
             "title": "Zenith error +0.60° ± 0.04°",
-            "action": "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+            "action": "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.04 mm back and the outer screw 0.10 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.14 mm forward; overhang then changes by +0.03 mm. Align by the stylus/cantilever, not the body edges.",
             "evidence": "2 lateral band(s) over 38 mm; zenith only (overhang taken as set).",
             "confidence": "HIGH"
           },
@@ -2913,7 +3063,7 @@
         "procedure": [
           "Resolve the capture issues listed under Findings before adjusting anything.",
           "Lift the arm and stop the platter before every mechanical adjustment.",
-          "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.",
+          "Rotate the cartridge 0.60° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.04 mm back and the outer screw 0.10 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.14 mm forward; overhang then changes by +0.03 mm. Align by the stylus/cantilever, not the body edges.",
           "Re-check VTF and azimuth after moving the cartridge or the tower.",
           "Capture the same bands again (lat400+6 lat200+6) and re-run this analysis.",
           "Stop when zenith is within ±0.25°, VTA within ±0.5° (or stable between runs) and lateral IMD no longer falls.",
@@ -2926,7 +3076,37 @@
           "Absolute angles depend on the record's θR and band data (White & Gust 1979); changes between runs are more reliable than absolute values.",
           "Toe-in/toe-out direction is only right if the capture polarity is right.",
           "L/R differences on lateral bands point to azimuth, stylus mounting or coil asymmetry, not to zenith."
-        ]
+        ],
+        "zenith_screws": {
+          "delta_beta_deg": 0.5979116508800844,
+          "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+          "neutral_pivot_mm": 2.9771195384815106,
+          "overhang_neutral": {
+            "rotation_deg": 0.6175541407963341,
+            "inner_mm": -0.036353392575054766,
+            "outer_mm": 0.10052904099193295,
+            "overhang_change_mm": 4.786550296662935e-18
+          },
+          "equal": {
+            "rotation_deg": 0.6157452121532825,
+            "inner_mm": -0.06824074771372116,
+            "outer_mm": 0.06824074771372116,
+            "overhang_change_mm": -0.030530396959999193
+          },
+          "one_fixed": {
+            "fixed_screw": "inner",
+            "rotation_deg": 0.6196164224987565,
+            "inner_mm": -0.0,
+            "outer_mm": 0.1373395257198695,
+            "overhang_change_mm": 0.03480639176130798
+          },
+          "per_0p1_deg": {
+            "rotation_deg": 0.1032851826665925,
+            "inner_mm": -0.006080175343878628,
+            "outer_mm": 0.01681367688369024,
+            "overhang_change_mm": 8.005447442975004e-19
+          }
+        }
       }
     }
   ]

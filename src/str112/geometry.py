@@ -111,6 +111,167 @@ class ArmGeometry:
         return math.degrees(1.0 / self.effective_length_mm)
 
 
+SCREW_SPACING_MM = 12.7  # standard ½-inch mount
+STYLUS_FORWARD_MM = 9.5  # stylus ahead of the screw line; measure your cartridge
+
+
+@dataclass(frozen=True)
+class CartridgeMount:
+    """How the cartridge is pivoted in the headshell for a sweep.
+
+    Attributes
+    ----------
+    screw_spacing_mm : float
+        Distance between the two mounting screws (12.7 mm on a ½-inch mount).
+    fixed_screw : {'inner', 'outer'}
+        The screw that stays put and acts as the pivot. 'inner' is the
+        spindle side. Keeping the inner screw fixed moves the stylus least.
+    stylus_forward_mm : float
+        Distance from the line through the screws forward to the stylus tip.
+        It only sets the small overhang shift and a ~3 % scale term.
+    """
+
+    screw_spacing_mm: float = SCREW_SPACING_MM
+    fixed_screw: str = "inner"
+    stylus_forward_mm: float = STYLUS_FORWARD_MM
+
+    def __post_init__(self) -> None:
+        """Validate the values."""
+        if self.fixed_screw not in ("inner", "outer"):
+            raise ValueError(f"fixed_screw must be inner or outer: {self.fixed_screw}")
+        if self.screw_spacing_mm <= 0 or self.stylus_forward_mm < 0:
+            raise ValueError("screw spacing must be > 0 and stylus distance ≥ 0")
+
+    @property
+    def moving_screw(self) -> str:
+        """The screw that is moved."""
+        return "outer" if self.fixed_screw == "inner" else "inner"
+
+    def toe_deg(self, toe_mm: float) -> float:
+        """Cartridge rotation for a movement ``toe_mm`` at the moving screw."""
+        return math.degrees(math.atan(toe_mm / self.screw_spacing_mm))
+
+    def toe_mm(self, toe_deg: float) -> float:
+        """Movement at the moving screw for a cartridge rotation, mm."""
+        return self.screw_spacing_mm * math.tan(math.radians(toe_deg))
+
+    def _lever(self, arm: ArmGeometry) -> tuple[float, float]:
+        """Return (ΔL per radian, ∂(D·n) per radian) for this mount and arm."""
+        fy = self.screw_spacing_mm / 2 * (1 if self.fixed_screw == "inner" else -1)
+        a = self.stylus_forward_mm
+        b = math.radians(arm.offset_deg)
+        return (
+            fy * math.cos(b) - a * math.sin(b),
+            fy * math.sin(b) + a * math.cos(b),
+        )
+
+    def beta_per_toe(self, arm: ArmGeometry) -> float:
+        """Offset change per degree of cartridge rotation (≈ 0.96–0.97)."""
+        return 1.0 - self._lever(arm)[1] / arm.effective_length_mm
+
+    def step(self, toe_mm: float, arm: ArmGeometry) -> tuple[float, float, float]:
+        """Return (rotation φ °, offset change Δβ °, length change ΔL mm).
+
+        ``toe_mm`` > 0 is toe-in (front of the cartridge toward the spindle).
+        """
+        phi = self.toe_deg(toe_mm)
+        dl = self._lever(arm)[0] * math.radians(phi)
+        return phi, phi * self.beta_per_toe(arm), dl
+
+    def screw_direction(self, toe_mm: float) -> str:
+        """Plain words for moving the screw by ``toe_mm`` (+ = toe-in)."""
+        toe = "toe-in" if toe_mm > 0 else "toe-out"
+        fwd = (toe_mm > 0) == (self.moving_screw == "outer")
+        way = "forward (away from the arm pivot)" if fwd else "back (toward the pivot)"
+        return f"{toe}: move the {self.moving_screw} screw {way}"
+
+    def neutral_pivot_mm(self, arm: ArmGeometry) -> float:
+        """Point on the screw line to rotate about so overhang stays put, mm.
+
+        Measured from the midpoint between the screws toward the inner
+        (spindle-side) screw: ``a · tan β``.
+        """
+        return self.stylus_forward_mm * math.tan(math.radians(arm.offset_deg))
+
+    def _pivot_rotation(
+        self, pivot_mm: float, delta_beta_deg: float, arm: ArmGeometry
+    ) -> dict:
+        """Screw moves for an offset change Δβ about a pivot on the screw line.
+
+        ``pivot_mm`` is measured from the screws' midpoint toward the inner
+        screw. Screw moves are along the slots, + = forward (away from the arm
+        pivot), − = back (toward it).
+        """
+        a, s = self.stylus_forward_mm, self.screw_spacing_mm
+        b = math.radians(arm.offset_deg)
+        ratio = 1.0 - (pivot_mm * math.sin(b) + a * math.cos(b)) / (
+            arm.effective_length_mm
+        )
+        theta = math.radians(delta_beta_deg / ratio)
+        return {
+            "rotation_deg": math.degrees(theta),
+            "inner_mm": -(s / 2 - pivot_mm) * math.sin(theta),
+            "outer_mm": (s / 2 + pivot_mm) * math.sin(theta),
+            "overhang_change_mm": (pivot_mm * math.cos(b) - a * math.sin(b)) * theta,
+        }
+
+    def screw_moves(self, delta_beta_deg: float, arm: ArmGeometry) -> dict:
+        """Express an offset (zenith) correction as moves of the two screws.
+
+        Parameters
+        ----------
+        delta_beta_deg : float
+            Correction to make, degrees; + = toe-in (the zenith reading).
+        arm : ArmGeometry
+
+        Returns
+        -------
+        dict
+            ``overhang_neutral`` (rotate about the point that keeps the
+            stylus on its arc: both screws move, by different amounts),
+            ``equal`` (both screws move the same distance), ``one_fixed``
+            (the ``fixed_screw`` stays put, as in a sweep) and
+            ``per_0p1_deg`` (the overhang-neutral moves for 0.1°). Each gives
+            ``rotation_deg``, ``inner_mm``, ``outer_mm`` (+ = forward, away
+            from the arm pivot) and ``overhang_change_mm``.
+        """
+        p = self.neutral_pivot_mm(arm)
+        fixed = self.screw_spacing_mm / 2 * (1 if self.fixed_screw == "inner" else -1)
+        return {
+            "delta_beta_deg": delta_beta_deg,
+            "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+            "neutral_pivot_mm": p,
+            "overhang_neutral": self._pivot_rotation(p, delta_beta_deg, arm),
+            "equal": self._pivot_rotation(0.0, delta_beta_deg, arm),
+            "one_fixed": {
+                "fixed_screw": self.fixed_screw,
+                **self._pivot_rotation(fixed, delta_beta_deg, arm),
+            },
+            "per_0p1_deg": self._pivot_rotation(p, 0.1, arm),
+        }
+
+    def screw_text(self, delta_beta_deg: float, arm: ArmGeometry) -> str:
+        """Plain words for the screw moves that make a zenith correction."""
+        m = self.screw_moves(delta_beta_deg, arm)
+        n, o, per = m["overhang_neutral"], m["one_fixed"], m["per_0p1_deg"]
+
+        def way(x: float) -> str:
+            return "forward" if x > 0 else "back"
+
+        moving = self.moving_screw
+        mv = o[f"{moving}_mm"]
+        return (
+            f"At the headshell screws, keeping overhang unchanged: move the inner "
+            f"(spindle-side) screw {abs(n['inner_mm']):.2f} mm {way(n['inner_mm'])} "
+            f"and the outer screw {abs(n['outer_mm']):.2f} mm {way(n['outer_mm'])} "
+            f"(forward = away from the arm pivot; per 0.1°: "
+            f"{abs(per['inner_mm']):.3f} mm and {abs(per['outer_mm']):.3f} mm). "
+            f"Or, pivoting on the {self.fixed_screw} screw as in --sweep: move the "
+            f"{moving} screw {abs(mv):.2f} mm {way(mv)}; overhang then changes by "
+            f"{o['overhang_change_mm']:+.2f} mm."
+        )
+
+
 def geometry_from_nulls(
     effective_length_mm: float, r1_mm: float, r2_mm: float, name: str = ""
 ) -> ArmGeometry:

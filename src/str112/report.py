@@ -128,6 +128,19 @@ def _diagnosis_rows(box: ReportBox, dg) -> None:
         box.row(f"{i:>2}. {s}", hang=3)
 
 
+def _screw_line(m: dict) -> str:
+    """One line of screw moves (+ = forward, away from the arm pivot)."""
+    n, e, o = m["overhang_neutral"], m["equal"], m["one_fixed"]
+    moving = "outer" if o["fixed_screw"] == "inner" else "inner"
+    return (
+        f"overhang-neutral: inner {n['inner_mm']:+.3f} mm, outer {n['outer_mm']:+.3f} "
+        f"mm; equal: ±{abs(e['inner_mm']):.3f} mm (overhang "
+        f"{e['overhang_change_mm']:+.3f} mm); {o['fixed_screw']} fixed: {moving} "
+        f"{o[moving + '_mm']:+.3f} mm (overhang {o['overhang_change_mm']:+.3f} mm). "
+        "+ = forward, away from the arm pivot."
+    )
+
+
 def _cartridge_text(cart: dict) -> str:
     """One line from free-form cartridge attributes, name first."""
     name = str(cart.get("name", ""))
@@ -241,6 +254,8 @@ def render_ascii(
             "Zenith error",
             _pm(z.zenith_deg, z.zenith_sigma_deg) + "  (+ = rotate toe-in)",
         )
+        if dg.zenith_screws:
+            box.field("Screw moves", _screw_line(dg.zenith_screws))
         if z.overhang_error_mm is not None:
             box.field(
                 "Overhang check (joint)",
@@ -435,6 +450,8 @@ def render_markdown(rep: SessionReport, actions_only: bool = False) -> str:
             f"- **Zenith error:** {_pm(z.zenith_deg, z.zenith_sigma_deg)} (+ = "
             f"rotate toe-in), {z.method}.",
         ]
+        if dg.zenith_screws:
+            md.append(f"- **Screw moves:** {_screw_line(dg.zenith_screws)}")
         if z.overhang_error_mm is not None:
             md.append(
                 "- **Overhang check (joint fit):** "

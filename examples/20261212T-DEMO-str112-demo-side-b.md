@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Run ID | `20261212T-DEMO` |
-| Created | 2026-12-13T12:30:04Z |
-| Tool | str112-vta-zenith 1.2.0 |
+| Created | 2026-12-14T22:43:13Z |
+| Tool | str112-vta-zenith 1.6.0 |
 | Arm | Kuzma Stogi REF 313, Baerwald (66/121 mm): L 313.0 mm, offset 17.40°, overhang 13.00 mm, nulls 65.5/121.7 mm |
 | Capture EQ / speed | flat / 33.333 rpm |
 | Bands | lat400+6 lat400+9 lat400+12 lat400+15 lat200+6 lat200+9 lat200+12 lat200+15 vert400+6 vert400+9 vert400+12 vert200+6 vert200+9 vert200+12 |
@@ -13,13 +13,13 @@
 
 ## 1. Summary
 
-- **Zenith error +0.80° ± 0.02°** (HIGH). Rotate the cartridge 0.80° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.
+- **Zenith error +0.80° ± 0.02°** (HIGH). Rotate the cartridge 0.80° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.05 mm back and the outer screw 0.13 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.18 mm forward; overhang then changes by +0.05 mm. Align by the stylus/cantilever, not the body edges.
 - **VTA 18.00° (error +1.50° ± 0.02° vs θR 16.5°)** (HIGH). Lower the arm pivot (VTA tower) by 8.2 mm (0.183°/mm).
 
 ## 2. Corrective procedure
 
 1. Lift the arm and stop the platter before every mechanical adjustment.
-2. Rotate the cartridge 0.80° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges.
+2. Rotate the cartridge 0.80° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.05 mm back and the outer screw 0.13 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.18 mm forward; overhang then changes by +0.05 mm. Align by the stylus/cantilever, not the body edges.
 3. Lower the arm pivot (VTA tower) by 8.2 mm (0.183°/mm).
 4. Re-check VTF and azimuth after moving the cartridge or the tower.
 5. Capture the same bands again (all 14 bands) and re-run this analysis.
@@ -29,7 +29,7 @@
 
 | # | Status | Area | Finding | Action | Evidence | Confidence |
 |---|---|---|---|---|---|---|
-| 1 | ACTION | zenith | Zenith error +0.80° ± 0.02° | Rotate the cartridge 0.80° toe-in (front of the cartridge toward the spindle), keeping the stylus tip on the same arc (overhang unchanged). Align by the stylus/cantilever, not the body edges. | 8 lateral band(s) over 49 mm; zenith only (overhang taken as set); overhang check by joint fit. | HIGH |
+| 1 | ACTION | zenith | Zenith error +0.80° ± 0.02° | Rotate the cartridge 0.80° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.05 mm back and the outer screw 0.13 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.18 mm forward; overhang then changes by +0.05 mm. Align by the stylus/cantilever, not the body edges. | 8 lateral band(s) over 49 mm; zenith only (overhang taken as set); overhang check by joint fit. | HIGH |
 | 2 | ACTION | vta | VTA 18.00° (error +1.50° ± 0.02° vs θR 16.5°) | Lower the arm pivot (VTA tower) by 8.2 mm (0.183°/mm). | 6 vertical band(s); L−R -0.00°. | HIGH |
 
 ## 4. Zenith: lateral bands
@@ -46,6 +46,7 @@
 | lat200+15 | 89 | -0.83 | -0.03 | -0.03 | -0.03 ± 0.05 | +0.00 | 0.73 / 0.73 |
 
 - **Zenith error:** +0.80° ± 0.02° (+ = rotate toe-in), zenith only (overhang taken as set); overhang check by joint fit.
+- **Screw moves:** overhang-neutral: inner -0.049 mm, outer +0.134 mm; equal: ±0.091 mm (overhang -0.041 mm); inner fixed: outer +0.183 mm (overhang +0.046 mm). + = forward, away from the arm pivot.
 - **Overhang check (joint fit):** +0.02 mm ± 0.20 mm; zenith in that fit +0.79° ± 0.11°.
 - **Polarity check:** slope against arm geometry +1.00 ± 0.03 (consistent).
 - **L−R horizontal angle:** +0.00° ± 0.00°.

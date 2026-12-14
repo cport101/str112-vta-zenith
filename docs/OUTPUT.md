@@ -109,6 +109,16 @@ Tolerances: zenith 0.25°, overhang 0.5 mm, VTA 0.5°, L−R horizontal 0.3°.
 
 `n_bands`, `theta_r_deg`, `vta_deg`, `error_deg`, `sigma_deg`, `tower_change_mm` (negative = lower the pivot), `deg_per_mm`, `lr_diff_deg`.
 
+### diagnosis.zenith_screws
+
+The zenith correction as headshell screw moves (empty when no zenith was measured). Distances are along the slots: `+` is forward (away from the arm pivot) and `−` is back.
+
+- `delta_beta_deg`: the correction (the zenith reading).
+- `neutral_pivot_mm`: `a·tan β`, measured from the screws' midpoint toward the inner screw.
+- `overhang_neutral`, `equal`, `one_fixed` (plus `fixed_screw`) and `per_0p1_deg`: each has `rotation_deg` (body rotation), `inner_mm`, `outer_mm` and `overhang_change_mm`.
+
+The sweep's `recommendation.screws` has the same layout.
+
 ### Finding
 
 `priority` (1 first), `area` (`capture`, `zenith`, `overhang`, `vta`, `tracking`, `stylus`, `imd`), `status`, `title`, `action`, `evidence`, `confidence`.

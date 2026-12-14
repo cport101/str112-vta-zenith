@@ -23,8 +23,13 @@ The excerpt below is from the **synthetic demo** (`str112 --demo`), not from a r
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║  [ACTION] Zenith error +0.80° ± 0.02°  (HIGH)                                ║
 ║           → Rotate the cartridge 0.80° toe-in (front of the cartridge toward ║
-║             the spindle), keeping the stylus tip on the same arc (overhang   ║
-║             unchanged). Align by the stylus/cantilever, not the body edges.  ║
+║             the spindle). At the headshell screws, keeping overhang          ║
+║             unchanged: move the inner (spindle-side) screw 0.05 mm back and  ║
+║             the outer screw 0.13 mm forward (forward = away from the arm     ║
+║             pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the     ║
+║             inner screw as in --sweep: move the outer screw 0.18 mm forward; ║
+║             overhang then changes by +0.05 mm. Align by the                  ║
+║             stylus/cantilever, not the body edges.                           ║
 ║  [ACTION] VTA 18.00° (error +1.50° ± 0.02° vs θR 16.5°)  (HIGH)              ║
 ║           → Lower the arm pivot (VTA tower) by 8.2 mm (0.183°/mm).           ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
@@ -37,7 +42,9 @@ The excerpt below is from the **synthetic demo** (`str112 --demo`), not from a r
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
-The complete reports are in [`examples/`](examples/), including one from a real capture (the JICO vertical +6 dB band).
+Every zenith correction is also given as **moves of the two headshell screws along their slots**, in mm, using the `mount` settings (screw spacing 12.7 mm, stylus 9.5 mm ahead of the screws). See [Screw moves for a zenith correction](#screw-moves-for-a-zenith-correction).
+
+The complete reports are in [`examples/`](examples/), including two from real captures: a whole Side B on the Kuzma 313 / MC Anna (`20261214T222944Z-KUZMA-*`) and the JICO vertical +6 dB band.
 
 ---
 
@@ -54,6 +61,7 @@ The complete reports are in [`examples/`](examples/), including one from a real 
 - [LLM-assisted calibration](#llm-assisted-calibration)
 - [How it works](#how-it-works)
 - [Reading the report](#reading-the-report)
+- [Screw moves for a zenith correction](#screw-moves-for-a-zenith-correction)
 - [What one capture can and cannot tell](#what-one-capture-can-and-cannot-tell)
 - [Validation](#validation)
 - [Project layout](#project-layout)
@@ -487,11 +495,29 @@ Sign conventions:
 
 | Quantity | Positive means | Fix |
 |---|---|---|
-| Zenith `z` | Stylus needs more offset | Rotate toe-in (front toward the spindle) by `z` |
+| Zenith `z` | Stylus needs more offset | Rotate toe-in (front toward the spindle) by `z`: inner screw back, outer screw forward |
 | Overhang error | Overhang too long | Move the cartridge back toward the pivot |
 | VTA error | VTA steeper than θR | Lower the pivot by `error / (0.183°/mm)` on a 313 mm arm |
 
 Field-by-field definitions, including every JSON key, are in [docs/OUTPUT.md](docs/OUTPUT.md).
+
+## Screw moves for a zenith correction
+
+Turning a cartridge by a fraction of a degree is hard to judge by eye. The screws are easier, because each one slides along its slot by a distance you can measure with a feeler gauge. So every zenith finding also gives the move for each screw. Distances are along the slot: **forward** means away from the arm pivot, toward the stylus end, and **back** means toward the pivot.
+
+For toe-in (front toward the spindle), the inner (spindle-side) screw goes back and the outer screw goes forward. For toe-out, the directions reverse. On a ½-inch mount (12.7 mm), with the stylus 9.5 mm ahead of the screws, on the Kuzma 313:
+
+| Way to turn it | Inner screw | Outer screw | Overhang | For +1.34° | Per 0.1° |
+|---|---|---|---|---|---|
+| **Overhang-neutral** (recommended) | back | forward | unchanged | inner 0.08 mm back, outer 0.23 mm forward | 0.006 mm / 0.017 mm |
+| Equal moves | back | forward, same distance | −0.07 mm at 1.34° | 0.15 mm each | 0.011 mm each |
+| One screw fixed (as in `--sweep`) | stays put | forward | +0.08 mm at 1.34° | outer 0.31 mm forward | 0.023 mm |
+
+**Why the overhang-neutral moves are unequal.** The stylus sits about 9.5 mm ahead of the screws. Turning the body about the midpoint between the screws (equal moves) swings the stylus sideways by `a·θ`. Because the headshell is angled by the offset β, part of that swing (`−a·θ·sin β`) shortens the effective length, and so the overhang. Turning about a point `a·tan β` (3.0 mm) from the midpoint, toward the inner screw, keeps the stylus on its arc. The inner screw then moves `(s/2 − a·tan β)·θ` and the outer screw `(s/2 + a·tan β)·θ`.
+
+**Scale.** The stylus's sideways shift also turns the arm line slightly. That's why the body turns about 3 % more than the zenith correction (1.38° for 1.34°), and the screw distances include it. The overhang changes are small next to the 0.5 mm overhang tolerance, but they add up over several corrections. The overhang-neutral moves avoid them.
+
+Set your own mount in the config file (`"mount": {"screw_spacing_mm": 12.7, "fixed_screw": "inner", "stylus_forward_mm": 9.5}`), or with `--screw-spacing` and `--stylus-forward`. `stylus_forward_mm` is the distance from the line through the screws to the stylus tip; measure it on your cartridge if you can. All three variants are in the JSON under `diagnosis.zenith_screws`.
 
 ## What one capture can and cannot tell
 

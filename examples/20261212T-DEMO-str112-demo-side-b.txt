@@ -1,12 +1,12 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║         CBS STR-112 · VTA & ZENITH REPORT · str112-vta-zenith 1.2.0          ║
+║         CBS STR-112 · VTA & ZENITH REPORT · str112-vta-zenith 1.6.0          ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║  SYNTHETIC TEST SIGNAL (--demo): generated in software, not a recording.     ║
 ║    Planted errors: zenith +0.80°, VTA error +1.50° (so VTA reads θR + error  ║
 ║    = 18.00°). The numbers show the analyser recovering known errors, not a   ║
 ║    real cartridge.                                                           ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
-║  Run                        : 20261212T-DEMO  (2026-12-13T12:30:04Z)         ║
+║  Run                        : 20261212T-DEMO  (2026-12-14T22:43:13Z)         ║
 ║  Capture                    : SYNTHETIC_demo_side_b.wav  48000 Hz, 162.5 s,  ║
 ║                               peak -9.1 dBFS                                 ║
 ║  Arm geometry               : Kuzma Stogi REF 313, Baerwald (66/121 mm)      ║
@@ -24,8 +24,13 @@
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║  [ACTION] Zenith error +0.80° ± 0.02°  (HIGH)                                ║
 ║           → Rotate the cartridge 0.80° toe-in (front of the cartridge toward ║
-║             the spindle), keeping the stylus tip on the same arc (overhang   ║
-║             unchanged). Align by the stylus/cantilever, not the body edges.  ║
+║             the spindle). At the headshell screws, keeping overhang          ║
+║             unchanged: move the inner (spindle-side) screw 0.05 mm back and  ║
+║             the outer screw 0.13 mm forward (forward = away from the arm     ║
+║             pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the     ║
+║             inner screw as in --sweep: move the outer screw 0.18 mm forward; ║
+║             overhang then changes by +0.05 mm. Align by the                  ║
+║             stylus/cantilever, not the body edges.                           ║
 ║             8 lateral band(s) over 49 mm; zenith only (overhang taken as     ║
 ║             set); overhang check by joint fit.                               ║
 ║  [ACTION] VTA 18.00° (error +1.50° ± 0.02° vs θR 16.5°)  (HIGH)              ║
@@ -35,8 +40,12 @@
 ║  CORRECTIVE PROCEDURE                                                        ║
 ║   1. Lift the arm and stop the platter before every mechanical adjustment.   ║
 ║   2. Rotate the cartridge 0.80° toe-in (front of the cartridge toward the    ║
-║      spindle), keeping the stylus tip on the same arc (overhang unchanged).  ║
-║      Align by the stylus/cantilever, not the body edges.                     ║
+║      spindle). At the headshell screws, keeping overhang unchanged: move the ║
+║      inner (spindle-side) screw 0.05 mm back and the outer screw 0.13 mm     ║
+║      forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and      ║
+║      0.017 mm). Or, pivoting on the inner screw as in --sweep: move the      ║
+║      outer screw 0.18 mm forward; overhang then changes by +0.05 mm. Align   ║
+║      by the stylus/cantilever, not the body edges.                           ║
 ║   3. Lower the arm pivot (VTA tower) by 8.2 mm (0.183°/mm).                  ║
 ║   4. Re-check VTF and azimuth after moving the cartridge or the tower.       ║
 ║   5. Capture the same bands again (all 14 bands) and re-run this analysis.   ║
@@ -58,6 +67,11 @@
 ║  lat200+15     89    -0.83  -0.03  -0.03   -0.03 ± 0.05   +0.00  0.73/0.73   ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║  Zenith error               : +0.80° ± 0.02°  (+ = rotate toe-in)            ║
+║  Screw moves                : overhang-neutral: inner -0.049 mm, outer       ║
+║                               +0.134 mm; equal: ±0.091 mm (overhang -0.041   ║
+║                               mm); inner fixed: outer +0.183 mm (overhang    ║
+║                               +0.046 mm). + = forward, away from the arm     ║
+║                               pivot.                                         ║
 ║  Overhang check (joint)     : +0.02 mm ± 0.20 mm; zenith then +0.79° ± 0.11° ║
 ║  Fit                        : zenith only (overhang taken as set); overhang  ║
 ║                               check by joint fit; 8 band(s) over 49 mm       ║

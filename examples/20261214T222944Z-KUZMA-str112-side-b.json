@@ -1,0 +1,2934 @@
+{
+  "schema": "str112-vta-zenith/1",
+  "tool": "str112-vta-zenith",
+  "version": "1.6.0",
+  "created_utc": "2026-12-14T22:43:56Z",
+  "run_id": "20261214T222944Z-KUZMA",
+  "tag": "side-b",
+  "arm": {
+    "effective_length_mm": 313.0,
+    "offset_deg": 17.4,
+    "overhang_mm": 13.0,
+    "name": "Kuzma Stogi REF 313 VTA, Baerwald",
+    "null_radii_mm": [
+      65.45875581969435,
+      121.7407801326159
+    ],
+    "vta_deg_per_mm": 0.18305360866799464
+  },
+  "cartridge": {
+    "name": "Ortofon MC Anna Boron",
+    "vtf_g": 2.64,
+    "anti_skate": "7 mm",
+    "vta_tower": "-1 mm (outer ring zeroed)",
+    "phono_stage": "Plinius Koru, 66 dB, 100 ohm"
+  },
+  "config_file": "examples/config_kuzma313_anna.json",
+  "synthetic": null,
+  "options": {
+    "eq": "riaa",
+    "rpm": 33.333,
+    "swap_channels": false,
+    "hta_sign": 1.0,
+    "theta_r_vertical_deg": 16.5,
+    "min_band_seconds": 4.0
+  },
+  "captures": [
+    {
+      "path": "str112_side_b_complete_kuzma.wav",
+      "sha256": "e60c5cc774dea97039bc177f69462a341b058e7c35bff459571f81393a7f258c",
+      "sample_rate_hz": 44100.0,
+      "duration_s": 593.2269160997732,
+      "channels": 2,
+      "peak_dbfs": -1.5730284945582889,
+      "segments": [
+        {
+          "start_s": 52.0,
+          "end_s": 81.5,
+          "modulation": "lateral",
+          "tone_hz": 400,
+          "level_dbfs": -21.005107055521854,
+          "band": "lat400+6",
+          "reason": ""
+        },
+        {
+          "start_s": 86.0,
+          "end_s": 115.5,
+          "modulation": "lateral",
+          "tone_hz": 400,
+          "level_dbfs": -18.00472084336996,
+          "band": "lat400+9",
+          "reason": ""
+        },
+        {
+          "start_s": 120.0,
+          "end_s": 149.5,
+          "modulation": "lateral",
+          "tone_hz": 400,
+          "level_dbfs": -14.983744861079808,
+          "band": "lat400+12",
+          "reason": ""
+        },
+        {
+          "start_s": 154.0,
+          "end_s": 163.0,
+          "modulation": "lateral",
+          "tone_hz": 400,
+          "level_dbfs": -12.121642157255508,
+          "band": null,
+          "reason": "duplicate +15dB"
+        },
+        {
+          "start_s": 164.5,
+          "end_s": 183.5,
+          "modulation": "lateral",
+          "tone_hz": 400,
+          "level_dbfs": -12.157813602969547,
+          "band": "lat400+15",
+          "reason": ""
+        },
+        {
+          "start_s": 195.5,
+          "end_s": 225.0,
+          "modulation": "vertical",
+          "tone_hz": 400,
+          "level_dbfs": -19.813882040769375,
+          "band": "vert400+6",
+          "reason": ""
+        },
+        {
+          "start_s": 229.5,
+          "end_s": 259.5,
+          "modulation": "vertical",
+          "tone_hz": 400,
+          "level_dbfs": -16.719597374226954,
+          "band": "vert400+9",
+          "reason": ""
+        },
+        {
+          "start_s": 263.5,
+          "end_s": 293.0,
+          "modulation": "vertical",
+          "tone_hz": 400,
+          "level_dbfs": -13.592786353146838,
+          "band": "vert400+12",
+          "reason": ""
+        },
+        {
+          "start_s": 306.5,
+          "end_s": 336.0,
+          "modulation": "lateral",
+          "tone_hz": 200,
+          "level_dbfs": -26.291975770421345,
+          "band": "lat200+6",
+          "reason": ""
+        },
+        {
+          "start_s": 340.5,
+          "end_s": 370.0,
+          "modulation": "lateral",
+          "tone_hz": 200,
+          "level_dbfs": -23.235806209380968,
+          "band": "lat200+9",
+          "reason": ""
+        },
+        {
+          "start_s": 374.5,
+          "end_s": 404.0,
+          "modulation": "lateral",
+          "tone_hz": 200,
+          "level_dbfs": -20.23084444995574,
+          "band": "lat200+12",
+          "reason": ""
+        },
+        {
+          "start_s": 408.5,
+          "end_s": 438.0,
+          "modulation": "lateral",
+          "tone_hz": 200,
+          "level_dbfs": -17.309622613762365,
+          "band": "lat200+15",
+          "reason": ""
+        },
+        {
+          "start_s": 488.5,
+          "end_s": 518.0,
+          "modulation": "vertical",
+          "tone_hz": 200,
+          "level_dbfs": -24.747634656531506,
+          "band": "vert200+6",
+          "reason": ""
+        },
+        {
+          "start_s": 522.0,
+          "end_s": 551.5,
+          "modulation": "vertical",
+          "tone_hz": 200,
+          "level_dbfs": -21.664985831777216,
+          "band": "vert200+9",
+          "reason": ""
+        },
+        {
+          "start_s": 556.5,
+          "end_s": 582.0,
+          "modulation": "vertical",
+          "tone_hz": 200,
+          "level_dbfs": -18.5055991379855,
+          "band": "vert200+12",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+6dB",
+        "peak_vel": 0.0563,
+        "groove_radius_m": 0.138,
+        "theta_r_deg": 0.0,
+        "label": "lat400+6"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 52.0,
+      "end_s": 81.5,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 399.76180040172045,
+          "f_carrier_hz": 3950.1118034108285,
+          "speed_error_pct": -0.05954989956988843,
+          "low_tone_dbfs": -24.021496564505487,
+          "carrier_dbfs": -40.940218057764355,
+          "tone_ratio_db": 16.918721493258868,
+          "fm_inphase_hz": 17.663756130503682,
+          "fm_quadrature_hz": -59.9393115041526,
+          "fm_sigma_hz": 1.5417803530256293,
+          "angle_deg": 2.1637788960860376,
+          "angle_error_deg": 2.1637788960860376,
+          "angle_sigma_deg": 0.18868516616169306,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.9230204289114754,
+          "am_phase_deg": 76.00907755968359,
+          "fm_im_pct": 2.2098244884043026,
+          "am_im_pct": 0.4615102144557377,
+          "imd_pct": 11.15655827730783,
+          "sideband_asymmetry_db": -0.4371879981038873,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3549.798697379646,
+              "pct": 7.660917194337505,
+              "dbc": -22.314384637129336
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4352.04265147033,
+              "pct": 8.056384181238121,
+              "dbc": -21.87719663902545
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3150.552884167908,
+              "pct": 0.40928315678189386,
+              "dbc": -47.759522549908894
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4752.361756003626,
+              "pct": 0.802410754864731,
+              "dbc": -41.91206518033341
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2750.227317364671,
+              "pct": 0.12674585986958323,
+              "dbc": -57.941324358261014
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5147.953985836274,
+              "pct": 0.21534629280299178,
+              "dbc": -53.33725200475733
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -43.78142726615422,
+            "3": -55.96683551386203,
+            "4": -74.24934019553365,
+            "5": -65.51289875024482
+          },
+          "thd_pct": 0.6686952152322612,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 399.76179450413025,
+          "f_carrier_hz": 3950.111657599186,
+          "speed_error_pct": -0.05955137396743693,
+          "low_tone_dbfs": -26.020297517060882,
+          "carrier_dbfs": -42.906806401193904,
+          "tone_ratio_db": 16.886508884133022,
+          "fm_inphase_hz": 18.192855658636542,
+          "fm_quadrature_hz": 32.83412530433248,
+          "fm_sigma_hz": 0.891805246893492,
+          "angle_deg": 2.2285282531039035,
+          "angle_error_deg": 2.2285282531039035,
+          "angle_sigma_deg": 0.10913113511381556,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.7624111813246965,
+          "am_phase_deg": 15.834301308314584,
+          "fm_im_pct": 2.2760513157523015,
+          "am_im_pct": 0.38120559066234827,
+          "imd_pct": 6.796927684842016,
+          "sideband_asymmetry_db": 0.6628281028971479,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3549.799102720797,
+              "pct": 4.815109568980444,
+              "dbc": -26.34787651902493
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4352.041910172437,
+              "pct": 4.461334316105041,
+              "dbc": -27.010704621922077
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3153.347642806515,
+              "pct": 0.7606914054109797,
+              "dbc": -42.37582981092359
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4752.364922910593,
+              "pct": 1.526388361891986,
+              "dbc": -36.32669907902286
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2756.837474311489,
+              "pct": 0.21481878709283417,
+              "dbc": -53.35855479706994
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5152.692304908821,
+              "pct": 0.39342337850580794,
+              "dbc": -48.10279672898466
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -58.39397289421028,
+            "3": -59.880128157726745,
+            "4": -78.26836339745572,
+            "5": -64.95627822200052
+          },
+          "thd_pct": 0.16762337929802518,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": 0.6957903931316446,
+      "lr_balance_db": 1.9988009525553956,
+      "angle_error_deg": 2.2122977393777856,
+      "angle_sigma_deg": 0.0944683134047734,
+      "lr_angle_diff_deg": -0.06474935701786588,
+      "geometric_error_deg": 0.8216521975496924,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+9dB",
+        "peak_vel": 0.0796,
+        "groove_radius_m": 0.135,
+        "theta_r_deg": 0.0,
+        "label": "lat400+9"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 86.0,
+      "end_s": 115.5,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 399.69310488994716,
+          "f_carrier_hz": 3949.05978223218,
+          "speed_error_pct": -0.07672377751321013,
+          "low_tone_dbfs": -21.46557507047838,
+          "carrier_dbfs": -39.89363019516734,
+          "tone_ratio_db": 18.42805512468896,
+          "fm_inphase_hz": 22.81161007891013,
+          "fm_quadrature_hz": -77.10222310879126,
+          "fm_sigma_hz": 2.1671587967322017,
+          "angle_deg": 1.9336478122732221,
+          "angle_error_deg": 1.9336478122732221,
+          "angle_sigma_deg": 0.18356119539416527,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 1.1423766024384046,
+          "am_phase_deg": 67.09475460471984,
+          "fm_im_pct": 2.8548032095532876,
+          "am_im_pct": 0.5711883012192023,
+          "imd_pct": 15.81213272935957,
+          "sideband_asymmetry_db": -0.6132503629437629,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3549.9260205858245,
+              "pct": 10.738230677228252,
+              "dbc": -19.381345416337577
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4349.296049323073,
+              "pct": 11.523787661582917,
+              "dbc": -18.768095053393814
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3150.839354391181,
+              "pct": 0.6980554201398278,
+              "dbc": -43.12220192846926
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4748.434621571816,
+              "pct": 0.9515397265978134,
+              "dbc": -40.43146150577243
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2750.6016793578706,
+              "pct": 0.38476370601022225,
+              "dbc": -48.29611801661773
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5154.816814537366,
+              "pct": 0.6127878702490157,
+              "dbc": -44.253796797537
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -41.04393081594256,
+            "3": -55.59341936639859,
+            "4": -71.23215032412745,
+            "5": -67.80789501734647
+          },
+          "thd_pct": 0.9035083625506977,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 399.69312368995224,
+          "f_carrier_hz": 3949.059689458235,
+          "speed_error_pct": -0.07671907751194418,
+          "low_tone_dbfs": -23.396561053875256,
+          "carrier_dbfs": -41.88401859385864,
+          "tone_ratio_db": 18.487457539983385,
+          "fm_inphase_hz": 23.749529215557263,
+          "fm_quadrature_hz": 45.81200932105438,
+          "fm_sigma_hz": 1.381741557039157,
+          "angle_deg": 2.0130872958350716,
+          "angle_error_deg": 2.0130872958350716,
+          "angle_sigma_deg": 0.11702437946048228,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.816372342701332,
+          "am_phase_deg": 1.5442525857832803,
+          "fm_im_pct": 2.9722824132091814,
+          "am_im_pct": 0.408186171350666,
+          "imd_pct": 9.781921581653187,
+          "sideband_asymmetry_db": -0.2605236398544726,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3549.929655242681,
+              "pct": 6.702613670118519,
+              "dbc": -23.475116241010948
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4349.295073261036,
+              "pct": 6.906696462762821,
+              "dbc": -23.214592601156475
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3150.8414437474203,
+              "pct": 0.8956821331559449,
+              "dbc": -40.95692177794528
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4748.433896467558,
+              "pct": 1.4596212140223503,
+              "dbc": -36.71519666517911
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2757.8212732673455,
+              "pct": 0.15213792637957865,
+              "dbc": -56.35525014837479
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5145.832205624183,
+              "pct": 0.3203393033805562,
+              "dbc": -49.88779546374417
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -50.38007177800687,
+            "3": -58.269442987052656,
+            "4": -80.53286908476286,
+            "5": -65.85319392005013
+          },
+          "thd_pct": 0.3304584043344899,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": 0.5029843493648097,
+      "lr_balance_db": 1.9309859833968765,
+      "angle_error_deg": 1.9901306871007014,
+      "angle_sigma_deg": 0.09867713629132896,
+      "lr_angle_diff_deg": -0.07943948356184949,
+      "geometric_error_deg": 0.6563067788429287,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+12dB",
+        "peak_vel": 0.1126,
+        "groove_radius_m": 0.132,
+        "theta_r_deg": 0.0,
+        "label": "lat400+12"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 120.0,
+      "end_s": 149.5,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 399.6800805142515,
+          "f_carrier_hz": 3947.5605003536652,
+          "speed_error_pct": -0.07997987143713026,
+          "low_tone_dbfs": -18.25204134520165,
+          "carrier_dbfs": -39.061302987935186,
+          "tone_ratio_db": 20.809261642733535,
+          "fm_inphase_hz": 30.9002341447573,
+          "fm_quadrature_hz": -97.74307474081552,
+          "fm_sigma_hz": 3.4162738784250943,
+          "angle_deg": 1.8105827421683347,
+          "angle_error_deg": 1.8105827421683347,
+          "angle_sigma_deg": 0.20004069943677283,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 1.2299744662444243,
+          "am_phase_deg": 57.57101992404581,
+          "fm_im_pct": 3.868512070653392,
+          "am_im_pct": 0.6149872331222122,
+          "imd_pct": 18.237269656296096,
+          "sideband_asymmetry_db": -1.0164360387006717,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3548.458268129857,
+              "pct": 11.923087345799773,
+              "dbc": -18.47222548984348
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4346.678980613338,
+              "pct": 13.40326262979467,
+              "dbc": -17.45578945114281
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3147.674724216514,
+              "pct": 1.981405205941343,
+              "dbc": -34.06053400554476
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4746.34114330984,
+              "pct": 1.9919682167872181,
+              "dbc": -34.01435190643965
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2748.0007604398124,
+              "pct": 0.8731905445245327,
+              "dbc": -41.17781951521429
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5157.289564926733,
+              "pct": 1.4608825564597565,
+              "dbc": -36.707693930891246
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -38.21245983139467,
+            "3": -54.5265395870681,
+            "4": -63.4241934663477,
+            "5": -67.14424179856746
+          },
+          "thd_pct": 1.2453777892053932,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 399.68005471703316,
+          "f_carrier_hz": 3947.5601415435203,
+          "speed_error_pct": -0.07998632074170953,
+          "low_tone_dbfs": -20.222520976494497,
+          "carrier_dbfs": -41.5944454946665,
+          "tone_ratio_db": 21.371924518172005,
+          "fm_inphase_hz": 76.20249351018691,
+          "fm_quadrature_hz": 126.18697148767949,
+          "fm_sigma_hz": 6.901271063420081,
+          "angle_deg": 4.457516344335478,
+          "angle_error_deg": 4.457516344335478,
+          "angle_sigma_deg": 0.40206107592532536,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 1.7334994670076,
+          "am_phase_deg": 108.67406335913256,
+          "fm_im_pct": 9.57651699207896,
+          "am_im_pct": 0.8667497335038,
+          "imd_pct": 18.90756132487508,
+          "sideband_asymmetry_db": 3.491516495382136,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3548.45397513396,
+              "pct": 13.079873853362722,
+              "dbc": -17.6679288894287
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4349.453585399185,
+              "pct": 8.750396468543732,
+              "dbc": -21.159445384810837
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3147.672547803534,
+              "pct": 6.149796919649408,
+              "dbc": -24.222784507684697
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4747.985103922542,
+              "pct": 5.6190518679551245,
+              "dbc": -25.006739180622976
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2754.673675348196,
+              "pct": 3.3295485989723015,
+              "dbc": -29.552292832960134
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5145.46439701001,
+              "pct": 5.418828005824668,
+              "dbc": -25.321892666434913
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -47.56159637415028,
+            "3": -48.35479307182179,
+            "4": -52.159725433629745,
+            "5": -54.95728266321969
+          },
+          "thd_pct": 0.6435314490561767,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": 0.16309683157788932,
+      "lr_balance_db": 1.9704796312928465,
+      "angle_error_deg": 2.3358009711024605,
+      "angle_sigma_deg": 0.1790978623649982,
+      "lr_angle_diff_deg": -2.6469336021671435,
+      "geometric_error_deg": 0.49672687724291364,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+15dB",
+        "peak_vel": 0.1592,
+        "groove_radius_m": 0.128,
+        "theta_r_deg": 0.0,
+        "label": "lat400+15"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 164.5,
+      "end_s": 183.5,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 399.6432558501871,
+          "f_carrier_hz": 3947.1273109401436,
+          "speed_error_pct": -0.08918603745322606,
+          "low_tone_dbfs": -15.717411991436979,
+          "carrier_dbfs": -38.46074907606173,
+          "tone_ratio_db": 22.743337084624752,
+          "fm_inphase_hz": 27.234599923722723,
+          "fm_quadrature_hz": -174.88839636771124,
+          "fm_sigma_hz": 6.9935160387894975,
+          "angle_deg": 1.0947141107215765,
+          "angle_error_deg": 1.0947141107215765,
+          "angle_sigma_deg": 0.2810386906462488,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 2.6715487119820622,
+          "am_phase_deg": -21.208831130229314,
+          "fm_im_pct": 3.409343412153097,
+          "am_im_pct": 1.3357743559910311,
+          "imd_pct": 31.875688307592164,
+          "sideband_asymmetry_db": 2.801297834420147,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3547.4875618181827,
+              "pct": 21.61807959037666,
+              "dbc": -13.30365777134142
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4346.212119978704,
+              "pct": 15.658574384250748,
+              "dbc": -16.104955605761567
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3148.9495248678636,
+              "pct": 10.482270832256992,
+              "dbc": -19.590892470926047
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4745.469723360734,
+              "pct": 11.054694233784515,
+              "dbc": -19.12906530488328
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2748.210230694282,
+              "pct": 3.61434052527573,
+              "dbc": -28.8394186554169
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5160.118732705376,
+              "pct": 7.640645543662502,
+              "dbc": -22.337398943128235
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -34.00069275445999,
+            "3": -39.51853472089521,
+            "4": -43.41268223657539,
+            "5": -46.445199347272485
+          },
+          "thd_pct": 2.4041936507112345,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 399.6433218461334,
+          "f_carrier_hz": 3947.1233167659852,
+          "speed_error_pct": -0.0891695384666491,
+          "low_tone_dbfs": -18.13136170913425,
+          "carrier_dbfs": -45.261857493737025,
+          "tone_ratio_db": 27.130495784602775,
+          "fm_inphase_hz": 124.95207705151694,
+          "fm_quadrature_hz": 315.94944776879964,
+          "fm_sigma_hz": 10.945095698886647,
+          "angle_deg": 5.010338372952526,
+          "angle_error_deg": 5.010338372952526,
+          "angle_sigma_deg": 0.4366350985978986,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 3.9699258955047148,
+          "am_phase_deg": 159.84574873370713,
+          "fm_im_pct": 15.827141093830328,
+          "am_im_pct": 1.9849629477523574,
+          "imd_pct": 147.83341704630286,
+          "sideband_asymmetry_db": 3.918910734076596,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3548.048702364629,
+              "pct": 95.25803969375809,
+              "dbc": -0.4219672007555347
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4346.210339649126,
+              "pct": 60.667500621687104,
+              "dbc": -4.340877934832131
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3148.4028203281196,
+              "pct": 56.28579804296765,
+              "dbc": -4.992023438545164
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4745.299569010485,
+              "pct": 58.27485173274725,
+              "dbc": -4.690376455412108
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2749.320063199529,
+              "pct": 32.29830250673648,
+              "dbc": -9.816406043365436
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5157.318735151431,
+              "pct": 38.6374130472271,
+              "dbc": -8.259839185982386
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -24.32520040444285,
+            "3": -25.03441854112714,
+            "4": -28.11943258049197,
+            "5": -36.00601771305113
+          },
+          "thd_pct": 9.286503031477732,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -1.2003780309680836,
+      "lr_balance_db": 2.413949717697271,
+      "angle_error_deg": 2.2417057874741584,
+      "angle_sigma_deg": 0.23631879909401904,
+      "lr_angle_diff_deg": -3.915624262230949,
+      "geometric_error_deg": 0.2935742796827654,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 200.0,
+        "f_carrier": 4000.0,
+        "level": "+6dB",
+        "peak_vel": 0.02815,
+        "groove_radius_m": 0.1,
+        "theta_r_deg": 0.0,
+        "label": "lat200+6"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 306.5,
+      "end_s": 336.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 196.9748951433193,
+          "f_carrier_hz": 3946.2007722009303,
+          "speed_error_pct": -1.5125524283403524,
+          "low_tone_dbfs": -28.14140455348387,
+          "carrier_dbfs": -41.39088157360379,
+          "tone_ratio_db": 13.249477020119922,
+          "fm_inphase_hz": 2.30199937965139,
+          "fm_quadrature_hz": -30.043943714030274,
+          "fm_sigma_hz": 0.6010217063475043,
+          "angle_deg": 0.40886985506690676,
+          "angle_error_deg": 0.40886985506690676,
+          "angle_sigma_deg": 0.10674678421093342,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.766740248381072,
+          "am_phase_deg": 138.10897340101923,
+          "fm_im_pct": 0.5843482439462292,
+          "am_im_pct": 0.383370124190536,
+          "imd_pct": 10.735240759678527,
+          "sideband_asymmetry_db": 0.9769342808112143,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3749.7944453836153,
+              "pct": 7.991418651378046,
+              "dbc": -21.94752234169193
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4142.620360682315,
+              "pct": 7.141298208837171,
+              "dbc": -22.924456622503143
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3549.4945705397554,
+              "pct": 0.2657779172217164,
+              "dbc": -51.509622125289674
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4335.629701912874,
+              "pct": 0.5017536889892316,
+              "dbc": -45.99018851625039
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3358.107346376083,
+              "pct": 0.15803155322760368,
+              "dbc": -56.02512382742981
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4532.61235127551,
+              "pct": 0.1926482847490044,
+              "dbc": -54.30469706780898
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -44.301646716718615,
+            "3": -50.53166372935397,
+            "4": -64.84715537673175,
+            "5": -71.50221283189535
+          },
+          "thd_pct": 0.6810691427846818,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 196.97490306670076,
+          "f_carrier_hz": 3946.2005092176937,
+          "speed_error_pct": -1.5125484666496214,
+          "low_tone_dbfs": -30.625626537975673,
+          "carrier_dbfs": -43.74790830491036,
+          "tone_ratio_db": 13.122281766934687,
+          "fm_inphase_hz": 2.677313207818958,
+          "fm_quadrature_hz": 18.567294771558693,
+          "fm_sigma_hz": 0.3447460681519101,
+          "angle_deg": 0.4755284124067939,
+          "angle_error_deg": 0.4755284124067939,
+          "angle_sigma_deg": 0.061228906460650157,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.6142427715971988,
+          "am_phase_deg": 76.21300603603785,
+          "fm_im_pct": 0.6796233926554157,
+          "am_im_pct": 0.3071213857985994,
+          "imd_pct": 6.789717379154505,
+          "sideband_asymmetry_db": 3.5220355775127317,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3749.79523245766,
+              "pct": 5.61316889994821,
+              "dbc": -25.015837793725538
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4142.627028245765,
+              "pct": 3.742021956690766,
+              "dbc": -28.53787337123827
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3552.8274030092653,
+              "pct": 0.4819094309688327,
+              "dbc": -46.340691489429446
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4343.717340030589,
+              "pct": 0.5119094129029548,
+              "dbc": -45.81613769286978
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3359.2487300599632,
+              "pct": 0.17632898707762598,
+              "dbc": -55.07352574572732
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4552.453061124007,
+              "pct": 0.25394646430294254,
+              "dbc": -51.90515658952211
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -47.29155208967378,
+            "3": -49.19468231700751,
+            "4": -63.173619396655695,
+            "5": -69.54893248757219
+          },
+          "thd_pct": 0.5593477759665849,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": 0.6028328645006888,
+      "lr_balance_db": 2.4842219844918034,
+      "angle_error_deg": 0.45902656846057527,
+      "angle_sigma_deg": 0.05311205231269096,
+      "lr_angle_diff_deg": -0.06665855733988713,
+      "geometric_error_deg": -0.7188893254870159,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 200.0,
+        "f_carrier": 4000.0,
+        "level": "+9dB",
+        "peak_vel": 0.0398,
+        "groove_radius_m": 0.097,
+        "theta_r_deg": 0.0,
+        "label": "lat200+9"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 340.5,
+      "end_s": 370.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 196.9838800988284,
+          "f_carrier_hz": 3960.2064889833787,
+          "speed_error_pct": -1.508059950585805,
+          "low_tone_dbfs": -24.213652444365984,
+          "carrier_dbfs": -42.29803483352235,
+          "tone_ratio_db": 18.084382389156367,
+          "fm_inphase_hz": 2.4983280146414644,
+          "fm_quadrature_hz": -41.07030624971038,
+          "fm_sigma_hz": 0.7087845581145252,
+          "angle_deg": 0.30443858471685104,
+          "angle_error_deg": 0.30443858471685104,
+          "angle_sigma_deg": 0.08636861999972736,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.7560384500364901,
+          "am_phase_deg": 130.12197655089076,
+          "fm_im_pct": 0.6341580459903698,
+          "am_im_pct": 0.37801922501824503,
+          "imd_pct": 14.730152744842805,
+          "sideband_asymmetry_db": 0.04771906394643821,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3762.670543689662,
+              "pct": 10.412899634203773,
+              "dbc": -19.6485663516091
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4157.7435001397735,
+              "pct": 10.355849474957207,
+              "dbc": -19.69628541555554
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3556.78502316899,
+              "pct": 0.4304761717341663,
+              "dbc": -47.32101766333642
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4355.279184009984,
+              "pct": 0.8884852520194236,
+              "dbc": -41.026995533194786
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3359.803232229686,
+              "pct": 0.34217658070866597,
+              "dbc": -49.314994356275136
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4552.817392545181,
+              "pct": 0.46206293570806883,
+              "dbc": -46.70597733869518
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -42.630365083545065,
+            "3": -50.788484927337976,
+            "4": -74.46861878171732,
+            "5": -71.61577470716216
+          },
+          "thd_pct": 0.7938235956154149,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 196.98390324757293,
+          "f_carrier_hz": 3960.2065323087163,
+          "speed_error_pct": -1.5080483762135333,
+          "low_tone_dbfs": -26.706005699235305,
+          "carrier_dbfs": -44.57834166511573,
+          "tone_ratio_db": 17.872335965880424,
+          "fm_inphase_hz": 2.597152475009463,
+          "fm_quadrature_hz": 26.54423522170516,
+          "fm_sigma_hz": 0.42831487489595593,
+          "angle_deg": 0.3164807898879371,
+          "angle_error_deg": 0.3164807898879371,
+          "angle_sigma_deg": 0.052192020513726345,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.545582812378985,
+          "am_phase_deg": 72.54620105022153,
+          "fm_im_pct": 0.659243945274533,
+          "am_im_pct": 0.2727914061894925,
+          "imd_pct": 9.623866740684015,
+          "sideband_asymmetry_db": 1.3453539006613688,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3762.6719748666765,
+              "pct": 7.211587678110909,
+              "dbc": -22.83938223976984
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4157.7405573146725,
+              "pct": 6.176795072324246,
+              "dbc": -24.18473614043121
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3556.783019828342,
+              "pct": 0.9771206500520769,
+              "dbc": -40.20103616847361
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4343.629441803231,
+              "pct": 1.2109997234756478,
+              "dbc": -38.337119120508305
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3355.9078320447948,
+              "pct": 0.11152457781234137,
+              "dbc": -59.05258824298538
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4540.706235974899,
+              "pct": 0.15904091109293778,
+              "dbc": -55.96982290019505
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -49.91449604936669,
+            "3": -52.0125492053942,
+            "4": -70.99516902114452,
+            "5": -75.18829685577413
+          },
+          "thd_pct": 0.40743098916213244,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": 0.5093224363805776,
+      "lr_balance_db": 2.4923532548693217,
+      "angle_error_deg": 0.3132596081136983,
+      "angle_sigma_deg": 0.05,
+      "lr_angle_diff_deg": -0.012042205171086062,
+      "geometric_error_deg": -0.7700349990004121,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 200.0,
+        "f_carrier": 4000.0,
+        "level": "+12dB",
+        "peak_vel": 0.0563,
+        "groove_radius_m": 0.094,
+        "theta_r_deg": 0.0,
+        "label": "lat200+12"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 374.5,
+      "end_s": 404.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 197.02834955817437,
+          "f_carrier_hz": 3945.3239545134256,
+          "speed_error_pct": -1.4858252209128175,
+          "low_tone_dbfs": -21.116660629853392,
+          "carrier_dbfs": -43.392825201022774,
+          "tone_ratio_db": 22.27616457116938,
+          "fm_inphase_hz": 5.022538918251597,
+          "fm_quadrature_hz": -56.08889489610465,
+          "fm_sigma_hz": 1.1136715616054038,
+          "angle_deg": 0.4192766518035928,
+          "angle_error_deg": 0.4192766518035928,
+          "angle_sigma_deg": 0.09296481563523898,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 0.8269692386230916,
+          "am_phase_deg": 115.6520979288017,
+          "fm_im_pct": 1.2746761921135488,
+          "am_im_pct": 0.4134846193115458,
+          "imd_pct": 22.534871593744306,
+          "sideband_asymmetry_db": 1.1195963358601198,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3748.3032181738663,
+              "pct": 16.820484637135525,
+              "dbc": -15.483229906551056
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4152.301824962465,
+              "pct": 14.78627189465189,
+              "dbc": -16.602826242411176
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3551.825539312912,
+              "pct": 1.1880103736639769,
+              "dbc": -38.50359534188855
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4343.104463076182,
+              "pct": 1.5697172182457948,
+              "dbc": -36.083571558399036
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3355.349565357081,
+              "pct": 0.9355801068357094,
+              "dbc": -40.57838042266446
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4541.094620468207,
+              "pct": 1.2276835285863654,
+              "dbc": -38.21827141800003
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -40.5644414789903,
+            "3": -50.05088238207003,
+            "4": -74.91906481700569,
+            "5": -69.40917162712482
+          },
+          "thd_pct": 0.9891547626485306,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 197.02833499489049,
+          "f_carrier_hz": 3945.323981710071,
+          "speed_error_pct": -1.4858325025547625,
+          "low_tone_dbfs": -23.5846751254361,
+          "carrier_dbfs": -45.60366356205674,
+          "tone_ratio_db": 22.01898843662064,
+          "fm_inphase_hz": 10.510012171696635,
+          "fm_quadrature_hz": 45.83294713564159,
+          "fm_sigma_hz": 1.4554029606088839,
+          "angle_deg": 0.8773126592629994,
+          "angle_error_deg": 0.8773126592629994,
+          "angle_sigma_deg": 0.12146912316875597,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 1.0555178856865433,
+          "am_phase_deg": 84.66777699580929,
+          "fm_im_pct": 2.6680812543006214,
+          "am_im_pct": 0.5277589428432716,
+          "imd_pct": 14.40707394629198,
+          "sideband_asymmetry_db": 2.5234161676215123,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3748.300165793731,
+              "pct": 10.791739626577684,
+              "dbc": -19.338170829556006
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4152.293276732487,
+              "pct": 8.070875539692407,
+              "dbc": -21.86158699717752
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3566.8476906554265,
+              "pct": 2.8763177590230957,
+              "dbc": -30.82326274570488
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4349.868009490508,
+              "pct": 3.3091329052710554,
+              "dbc": -29.605715796925573
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3368.699854987905,
+              "pct": 1.5736908447331766,
+              "dbc": -36.06161163539487
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4551.288043858675,
+              "pct": 2.0647121442120207,
+              "dbc": -33.70280975564258
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -50.66807532988899,
+            "3": -51.39759530477431,
+            "4": -65.10977351353277,
+            "5": -65.37117041756032
+          },
+          "thd_pct": 0.40523090028879055,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": 0.5292887575445036,
+      "lr_balance_db": 2.4680144955827075,
+      "angle_error_deg": 0.5884659418525021,
+      "angle_sigma_deg": 0.07382484100939833,
+      "lr_angle_diff_deg": -0.4580360074594066,
+      "geometric_error_deg": -0.8061431465240823,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "lateral",
+        "f_low": 200.0,
+        "f_carrier": 4000.0,
+        "level": "+15dB",
+        "peak_vel": 0.0796,
+        "groove_radius_m": 0.089,
+        "theta_r_deg": 0.0,
+        "label": "lat200+15"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 408.5,
+      "end_s": 438.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 197.04527591465055,
+          "f_carrier_hz": 3960.531206269112,
+          "speed_error_pct": -1.4773620426747236,
+          "low_tone_dbfs": -23.114002171016025,
+          "carrier_dbfs": -42.15674663980285,
+          "tone_ratio_db": 19.04274446878682,
+          "fm_inphase_hz": 28.43524339409409,
+          "fm_quadrature_hz": -79.40174236256516,
+          "fm_sigma_hz": 2.017650245764707,
+          "angle_deg": 1.589235119285996,
+          "angle_error_deg": 1.589235119285996,
+          "angle_sigma_deg": 0.1127077430671527,
+          "confidence": "HIGH",
+          "sign_stability": 1.0,
+          "am_index_pct": 1.8994216262897898,
+          "am_phase_deg": -73.16359716883458,
+          "fm_im_pct": 7.2342564538164496,
+          "am_im_pct": 0.9497108131448949,
+          "imd_pct": 33.467279764254855,
+          "sideband_asymmetry_db": 6.0940479800039284,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3752.4074988549396,
+              "pct": 26.718271123827204,
+              "dbc": -11.46383294913478
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4147.0163204134315,
+              "pct": 13.246646703061804,
+              "dbc": -17.557880929138708
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3561.4906074378787,
+              "pct": 9.404935770460353,
+              "dbc": -20.532883320995904
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4355.702932715886,
+              "pct": 8.355543152949227,
+              "dbc": -21.560506269902426
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3364.2513067751015,
+              "pct": 4.800096644477066,
+              "dbc": -26.37500037023591
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4537.197999753185,
+              "pct": 7.029246622023172,
+              "dbc": -23.061824382764566
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -39.48160169156279,
+            "3": -42.957346700266726,
+            "4": -41.957638616575785,
+            "5": -45.026435897319445
+          },
+          "thd_pct": 1.6075963955594208,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 197.04495068346088,
+          "f_carrier_hz": 3956.630593185474,
+          "speed_error_pct": -1.4775246582695578,
+          "low_tone_dbfs": -25.69639586582438,
+          "carrier_dbfs": -47.00691182640984,
+          "tone_ratio_db": 21.310515960585462,
+          "fm_inphase_hz": 73.81174753361788,
+          "fm_quadrature_hz": 186.92173350959447,
+          "fm_sigma_hz": 5.720755849546595,
+          "angle_deg": 4.119257288248186,
+          "angle_error_deg": 4.119257288248186,
+          "angle_sigma_deg": 0.3181594935692946,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 6.212566714851273,
+          "am_phase_deg": 114.6430706692655,
+          "fm_im_pct": 19.066064330883187,
+          "am_im_pct": 3.1062833574256365,
+          "imd_pct": 77.18001754915913,
+          "sideband_asymmetry_db": 5.383454994254972,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3762.9125293402826,
+              "pct": 52.12919406080489,
+              "dbc": -5.658379787916884
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4145.905677257316,
+              "pct": 28.048410888612562,
+              "dbc": -11.041834782171856
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3561.490940021724,
+              "pct": 28.551452760544407,
+              "dbc": -10.88743578000102
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4347.928289831356,
+              "pct": 29.316929358375138,
+              "dbc": -10.657630389042145
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3358.3357380066236,
+              "pct": 14.958335473867802,
+              "dbc": -16.502334619716777
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4545.506734337741,
+              "pct": 23.54080033033471,
+              "dbc": -12.56357552556997
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -32.00136138034811,
+            "3": -34.181318463583196,
+            "4": -34.49666150030163,
+            "5": -40.81794775061364
+          },
+          "thd_pct": 3.8085529009962498,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": 0.13144381176514114,
+      "lr_balance_db": 2.582393694808353,
+      "angle_error_deg": 1.871332763069039,
+      "angle_sigma_deg": 0.106238627827889,
+      "lr_angle_diff_deg": -2.5300221689621907,
+      "geometric_error_deg": -0.8288020961610805,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "vertical",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+6dB",
+        "peak_vel": 0.0563,
+        "groove_radius_m": 0.114,
+        "theta_r_deg": 16.5,
+        "label": "vert400+6"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 195.5,
+      "end_s": 225.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 400.3349493928352,
+          "f_carrier_hz": 3948.067885025811,
+          "speed_error_pct": 0.08373734820878997,
+          "low_tone_dbfs": -24.897667195619757,
+          "carrier_dbfs": -42.11112253993483,
+          "tone_ratio_db": 17.213455344315076,
+          "fm_inphase_hz": 162.2515427926012,
+          "fm_quadrature_hz": 89.32911839458693,
+          "fm_sigma_hz": 9.325781918943783,
+          "angle_deg": 30.76226622324812,
+          "angle_error_deg": 14.262266223248119,
+          "angle_sigma_deg": 0.7271071114419971,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 4.613900576657112,
+          "am_phase_deg": 179.75003506067043,
+          "fm_im_pct": 20.692274924375532,
+          "am_im_pct": 2.306950288328556,
+          "imd_pct": 34.687913191596905,
+          "sideband_asymmetry_db": -2.155519778619732,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3545.7913867304333,
+              "pct": 21.12587723559923,
+              "dbc": -13.503704965274235
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4343.086130469275,
+              "pct": 27.076388737671834,
+              "dbc": -11.348185186654502
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3146.566081251188,
+              "pct": 3.429083578866188,
+              "dbc": -29.296438589342806
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4745.593016566598,
+              "pct": 3.3539337104931493,
+              "dbc": -29.48891050693937
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2759.0103461019653,
+              "pct": 0.3959553360912401,
+              "dbc": -48.047075997807134
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5144.815095566156,
+              "pct": 0.808417829602667,
+              "dbc": -41.84728233429095
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -29.99845806769038,
+            "3": -50.65149742897816,
+            "4": -65.44439236179048,
+            "5": -63.99741631384157
+          },
+          "thd_pct": 3.1774925487008447,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 400.3349997870839,
+          "f_carrier_hz": 3948.0679030404262,
+          "speed_error_pct": 0.08374994677098346,
+          "low_tone_dbfs": -26.031746571184673,
+          "carrier_dbfs": -43.52799399047562,
+          "tone_ratio_db": 17.49624741929095,
+          "fm_inphase_hz": 163.21656284049112,
+          "fm_quadrature_hz": 68.57352172647406,
+          "fm_sigma_hz": 8.85888307144071,
+          "angle_deg": 30.83744728088985,
+          "angle_error_deg": 14.337447280889851,
+          "angle_sigma_deg": 0.6896245038575319,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 5.040447342639812,
+          "am_phase_deg": 1.0410630718181364,
+          "fm_im_pct": 20.820624077860327,
+          "am_im_pct": 2.520223671319906,
+          "imd_pct": 33.12354584107379,
+          "sideband_asymmetry_db": -2.6299724405268936,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3545.791524020855,
+              "pct": 19.52903121985566,
+              "dbc": -14.186386006036514
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4343.086121294349,
+              "pct": 26.43500042507075,
+              "dbc": -11.55641356550962
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3146.5671669186995,
+              "pct": 2.4386559619970685,
+              "dbc": -32.25698928560862
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4745.5916744577025,
+              "pct": 3.2845704684487007,
+              "dbc": -29.670428323480426
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2758.6775319984395,
+              "pct": 0.23002866256912305,
+              "dbc": -52.76436091268832
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5144.819126842505,
+              "pct": 0.4343063174032105,
+              "dbc": -47.24407706721547
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -29.13071657868088,
+            "3": -50.492302786584105,
+            "4": -74.55686058010122,
+            "5": -64.09284238481774
+          },
+          "thd_pct": 3.5084912826271615,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -178.60848507124638,
+      "lr_balance_db": 1.134079375564916,
+      "angle_error_deg": 14.301844433366641,
+      "angle_sigma_deg": 0.5003645624877809,
+      "lr_angle_diff_deg": -0.075181057641732,
+      "geometric_error_deg": null,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "vertical",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+9dB",
+        "peak_vel": 0.0796,
+        "groove_radius_m": 0.11,
+        "theta_r_deg": 16.5,
+        "label": "vert400+9"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 229.5,
+      "end_s": 259.5,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 400.33530003810074,
+          "f_carrier_hz": 3958.627026587313,
+          "speed_error_pct": 0.08382500952519578,
+          "low_tone_dbfs": -21.251560653980775,
+          "carrier_dbfs": -42.29895770935659,
+          "tone_ratio_db": 21.047397055375818,
+          "fm_inphase_hz": 246.73449642999634,
+          "fm_quadrature_hz": 117.87132402828766,
+          "fm_sigma_hz": 13.29590063825338,
+          "angle_deg": 31.238387818530878,
+          "angle_error_deg": 14.738387818530878,
+          "angle_sigma_deg": 0.7004510764079921,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 6.532817012880539,
+          "am_phase_deg": -178.22313854699354,
+          "fm_im_pct": 32.37826508395351,
+          "am_im_pct": 3.2664085064402695,
+          "imd_pct": 58.45657055673046,
+          "sideband_asymmetry_db": -2.1677770159724936,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3548.8930233697165,
+              "pct": 35.34671821790648,
+              "dbc": -9.033018045271723
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4359.517609954883,
+              "pct": 45.36677928071018,
+              "dbc": -6.865241029299229
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3149.6755592978184,
+              "pct": 6.005474999811143,
+              "dbc": -24.429052732287353
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4759.848248773237,
+              "pct": 8.473529604351643,
+              "dbc": -21.438712977823368
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2747.7019192810476,
+              "pct": 0.8120689418219021,
+              "dbc": -41.80814198212617
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5144.061621478955,
+              "pct": 1.053375658441839,
+              "dbc": -39.54833443205475
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -26.67277848937802,
+            "3": -48.27839431228537,
+            "4": -64.43311812963421,
+            "5": -68.96787878658589
+          },
+          "thd_pct": 4.654843591914299,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 400.33527332985943,
+          "f_carrier_hz": 3958.627103555138,
+          "speed_error_pct": 0.08381833246486892,
+          "low_tone_dbfs": -22.26867107091345,
+          "carrier_dbfs": -43.58519298143986,
+          "tone_ratio_db": 21.31652191052641,
+          "fm_inphase_hz": 249.07190489408512,
+          "fm_quadrature_hz": 98.19042234074504,
+          "fm_sigma_hz": 12.888301087557632,
+          "angle_deg": 31.361365413910647,
+          "angle_error_deg": 14.861365413910647,
+          "angle_sigma_deg": 0.677208309137427,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 7.3815210082440625,
+          "am_phase_deg": 0.6809015327811468,
+          "fm_im_pct": 32.71710024222631,
+          "am_im_pct": 3.6907605041220313,
+          "imd_pct": 56.94707173697968,
+          "sideband_asymmetry_db": -2.7259265167786113,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3548.893399706319,
+              "pct": 33.17695334101147,
+              "dbc": -9.583269959926827
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4359.517899315459,
+              "pct": 45.408047475168715,
+              "dbc": -6.857343443148216
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3149.6762151562657,
+              "pct": 4.855378149512895,
+              "dbc": -26.275538809037727
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4759.848494817451,
+              "pct": 7.444846156994803,
+              "dbc": -22.5628854447601
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2747.7030720554103,
+              "pct": 0.5621443620864965,
+              "dbc": -45.00304281294051
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5144.0643923256675,
+              "pct": 1.0254430057145458,
+              "dbc": -39.78176945562519
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -26.033461084639757,
+            "3": -48.24000467465039,
+            "4": -67.86996488147862,
+            "5": -67.00820070694648
+          },
+          "thd_pct": 5.0079604178707,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -178.87312984992627,
+      "lr_balance_db": 1.017110416932674,
+      "angle_error_deg": 14.801950805457995,
+      "angle_sigma_deg": 0.48686822123516216,
+      "lr_angle_diff_deg": -0.12297759537976916,
+      "geometric_error_deg": null,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "vertical",
+        "f_low": 400.0,
+        "f_carrier": 4000.0,
+        "level": "+12dB",
+        "peak_vel": 0.1126,
+        "groove_radius_m": 0.105,
+        "theta_r_deg": 16.5,
+        "label": "vert400+12"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 263.5,
+      "end_s": 293.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 399.2136378033725,
+          "f_carrier_hz": 3946.816502750653,
+          "speed_error_pct": -0.19659054915688312,
+          "low_tone_dbfs": -18.595467253366557,
+          "carrier_dbfs": -44.350221337610506,
+          "tone_ratio_db": 25.75475408424395,
+          "fm_inphase_hz": 370.3477871771946,
+          "fm_quadrature_hz": 158.65855044435526,
+          "fm_sigma_hz": 19.421697290579264,
+          "angle_deg": 31.405303557616662,
+          "angle_error_deg": 14.905303557616662,
+          "angle_sigma_deg": 0.6879849114584644,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 10.582551781931391,
+          "am_phase_deg": -173.49305382161097,
+          "fm_im_pct": 52.21466736383991,
+          "am_im_pct": 5.291275890965696,
+          "imd_pct": 98.64275327009796,
+          "sideband_asymmetry_db": -1.8655606341928075,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3560.988204966077,
+              "pct": 59.33544286397136,
+              "dbc": -4.533716236565008
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4346.013559050308,
+              "pct": 73.55161614294612,
+              "dbc": -2.6681556023722
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3160.667887038538,
+              "pct": 15.111896371889303,
+              "dbc": -16.413620664020584
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4745.214696835739,
+              "pct": 23.598591532831808,
+              "dbc": -12.54227833701556
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2759.8204277855016,
+              "pct": 1.4075826976700743,
+              "dbc": -37.03052160503181
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5149.0431552491855,
+              "pct": 3.5515535000305696,
+              "dbc": -28.991632776008846
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -26.127481542602105,
+            "3": -47.96163693402996,
+            "4": -65.4552039442224,
+            "5": -65.44623480191595
+          },
+          "thd_pct": 4.955587318975957,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 399.21373720534285,
+          "f_carrier_hz": 3946.81639001353,
+          "speed_error_pct": -0.19656569866428608,
+          "low_tone_dbfs": -19.56965688510049,
+          "carrier_dbfs": -45.67099872610788,
+          "tone_ratio_db": 26.101341841007393,
+          "fm_inphase_hz": 375.04572383613873,
+          "fm_quadrature_hz": 139.80677079128444,
+          "fm_sigma_hz": 19.220917281379098,
+          "angle_deg": 31.57142502516752,
+          "angle_error_deg": 15.071425025167521,
+          "angle_sigma_deg": 0.6784588664538234,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 11.70416374353762,
+          "am_phase_deg": 4.73434211391833,
+          "fm_im_pct": 53.05400540972256,
+          "am_im_pct": 5.85208187176881,
+          "imd_pct": 98.16597064696931,
+          "sideband_asymmetry_db": -2.2998229588756063,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3560.9878795636596,
+              "pct": 57.551858762200894,
+              "dbc": -4.798812906494065
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4346.012265026865,
+              "pct": 74.99814170342484,
+              "dbc": -2.4989899476184583
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3160.666357782717,
+              "pct": 12.924527185815476,
+              "dbc": -17.77170671221961
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4745.213982344877,
+              "pct": 22.5855042453092,
+              "dbc": -12.923404178199014
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 2759.821405179569,
+              "pct": 1.7364610753639171,
+              "dbc": -35.20669894840764
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 5144.029024703702,
+              "pct": 4.4109392483135395,
+              "dbc": -27.109378474011944
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -25.76425681002345,
+            "3": -48.55510655952286,
+            "4": -64.73125090040935,
+            "5": -64.75211107925388
+          },
+          "thd_pct": 5.163935875231854,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -178.7076748955845,
+      "lr_balance_db": 0.9741896317339318,
+      "angle_error_deg": 14.989522336601063,
+      "angle_sigma_deg": 0.48307561251257686,
+      "lr_angle_diff_deg": -0.16612146755085888,
+      "geometric_error_deg": null,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "vertical",
+        "f_low": 200.0,
+        "f_carrier": 4000.0,
+        "level": "+6dB",
+        "peak_vel": 0.02815,
+        "groove_radius_m": 0.077,
+        "theta_r_deg": 16.5,
+        "label": "vert200+6"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 488.5,
+      "end_s": 518.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 197.12712479095254,
+          "f_carrier_hz": 3959.7872695068277,
+          "speed_error_pct": -1.4364376045237326,
+          "low_tone_dbfs": -28.322787866705276,
+          "carrier_dbfs": -44.91458752919333,
+          "tone_ratio_db": 16.59179966248805,
+          "fm_inphase_hz": 135.07638329551358,
+          "fm_quadrature_hz": 55.65291459820526,
+          "fm_sigma_hz": 3.248222274371479,
+          "angle_deg": 32.31298469214769,
+          "angle_error_deg": 15.812984692147687,
+          "angle_sigma_deg": 0.3309373440617964,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 5.340867685458747,
+          "am_phase_deg": -171.20683194374985,
+          "fm_im_pct": 36.44326442211456,
+          "am_im_pct": 2.6704338427293735,
+          "imd_pct": 60.55895577560651,
+          "sideband_asymmetry_db": 0.1955430071451172,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3764.7731907466177,
+              "pct": 42.29159056711276,
+              "dbc": -7.47491961863676
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4157.894883940633,
+              "pct": 41.35012899540175,
+              "dbc": -7.6704626257818775
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3567.0837647512067,
+              "pct": 8.740966706805922,
+              "dbc": -21.16881067862834
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4339.1850549397,
+              "pct": 9.530233450940909,
+              "dbc": -20.41792921658573
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3369.3991631535328,
+              "pct": 1.1346014358200196,
+              "dbc": -38.90313342356458
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4535.759106144793,
+              "pct": 0.6768714664625339,
+              "dbc": -43.389875864282004
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -31.664352993301637,
+            "3": -48.52149809879732,
+            "4": -73.04482492061906,
+            "5": -70.60039788247407
+          },
+          "thd_pct": 2.637892032877749,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 197.12710759634035,
+          "f_carrier_hz": 3959.787384245323,
+          "speed_error_pct": -1.4364462018298219,
+          "low_tone_dbfs": -29.53575669274228,
+          "carrier_dbfs": -46.05829696371528,
+          "tone_ratio_db": 16.522540270973,
+          "fm_inphase_hz": 134.96455364457015,
+          "fm_quadrature_hz": 40.7233343075767,
+          "fm_sigma_hz": 3.1536150593340864,
+          "angle_deg": 32.30158978842164,
+          "angle_error_deg": 15.801589788421637,
+          "angle_sigma_deg": 0.3213792943216909,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 5.344702463040937,
+          "am_phase_deg": -4.475647146409328,
+          "fm_im_pct": 36.409180737083624,
+          "am_im_pct": 2.6723512315204685,
+          "imd_pct": 57.92861923352325,
+          "sideband_asymmetry_db": -0.08174757303646984,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3764.7730573763943,
+              "pct": 39.981361871383115,
+              "dbc": -7.962848334846582
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4157.89481658586,
+              "pct": 40.35942422738983,
+              "dbc": -7.881100761810112
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3567.0832390157666,
+              "pct": 7.38438661146124,
+              "dbc": -22.633711475751035
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4339.185209018695,
+              "pct": 8.48783253487021,
+              "dbc": -21.424063953244705
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3369.399751747526,
+              "pct": 1.0364591407077606,
+              "dbc": -39.6889562797945
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4535.7583413176735,
+              "pct": 0.8281249469287393,
+              "dbc": -41.638082644306344
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -29.913375224330395,
+            "3": -48.66076252280919,
+            "4": -73.07832539476566,
+            "5": -69.91085960971422
+          },
+          "thd_pct": 3.2154466214228115,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -179.31321224325586,
+      "lr_balance_db": 1.2129688260370024,
+      "angle_error_deg": 15.807120312642267,
+      "angle_sigma_deg": 0.23055449632503305,
+      "lr_angle_diff_deg": 0.011394903726049677,
+      "geometric_error_deg": null,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "vertical",
+        "f_low": 200.0,
+        "f_carrier": 4000.0,
+        "level": "+9dB",
+        "peak_vel": 0.0398,
+        "groove_radius_m": 0.072,
+        "theta_r_deg": 16.5,
+        "label": "vert200+9"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 522.0,
+      "end_s": 551.5,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 197.14699388054885,
+          "f_carrier_hz": 3961.0814092135097,
+          "speed_error_pct": -1.4265030597255812,
+          "low_tone_dbfs": -25.97056541730349,
+          "carrier_dbfs": -47.254608279493,
+          "tone_ratio_db": 21.28404286218951,
+          "fm_inphase_hz": 206.1730757439074,
+          "fm_quadrature_hz": 80.80569488115839,
+          "fm_sigma_hz": 5.275480099336384,
+          "angle_deg": 32.44300150396111,
+          "angle_error_deg": 15.943001503961113,
+          "angle_sigma_deg": 0.35444556515189873,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 7.0352714535142535,
+          "am_phase_deg": 177.26018639013202,
+          "fm_im_pct": 61.04247994147124,
+          "am_im_pct": 3.5176357267571268,
+          "imd_pct": 122.88058579552272,
+          "sideband_asymmetry_db": -1.8763065133260683,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3762.819116598147,
+              "pct": 73.18108426848589,
+              "dbc": -2.7120232038119823
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4158.778858737913,
+              "pct": 90.8268317958606,
+              "dbc": -0.8357166904859139
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3565.120043327941,
+              "pct": 24.119992071581517,
+              "dbc": -12.352456785752953
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4356.47825720174,
+              "pct": 29.63590933266599,
+              "dbc": -10.563634851137856
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3367.4225642786755,
+              "pct": 4.095105470944226,
+              "dbc": -27.754698166915187
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4554.175262202286,
+              "pct": 4.22171391033564,
+              "dbc": -27.49022401067785
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -26.887417921444285,
+            "3": -44.230076452098714,
+            "4": -70.42684102141186,
+            "5": -69.03884166261949
+          },
+          "thd_pct": 4.566873841350637,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 197.14699651242495,
+          "f_carrier_hz": 3961.0814432425345,
+          "speed_error_pct": -1.4265017437875227,
+          "low_tone_dbfs": -27.154438175580676,
+          "carrier_dbfs": -48.25838550224498,
+          "tone_ratio_db": 21.1039473266643,
+          "fm_inphase_hz": 203.69606315343043,
+          "fm_quadrature_hz": 63.3868950489008,
+          "fm_sigma_hz": 5.122217714846291,
+          "angle_deg": 32.27627064319614,
+          "angle_error_deg": 15.776270643196142,
+          "angle_sigma_deg": 0.3454196318458198,
+          "confidence": "MEDIUM",
+          "sign_stability": 1.0,
+          "am_index_pct": 7.519638346063731,
+          "am_phase_deg": -16.905492374665602,
+          "fm_im_pct": 60.0572533866518,
+          "am_im_pct": 3.7598191730318655,
+          "imd_pct": 117.31198313967452,
+          "sideband_asymmetry_db": -2.1934559616486964,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3762.81912023713,
+              "pct": 69.07595466238296,
+              "dbc": -3.2134620842941777
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4158.778935288581,
+              "pct": 88.92004910642044,
+              "dbc": -1.0200061226454813
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3565.1200556199356,
+              "pct": 20.242853994351357,
+              "dbc": -13.874565146310038
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4356.478747670442,
+              "pct": 25.279050509243273,
+              "dbc": -11.944784846986359
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3367.4227816647704,
+              "pct": 3.5871522000823424,
+              "dbc": -28.90500392310956
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4554.174898026973,
+              "pct": 4.708242683148624,
+              "dbc": -26.54282319679308
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -25.464857035710786,
+            "3": -44.450039580556194,
+            "4": -66.41691819198908,
+            "5": -72.04771970802922
+          },
+          "thd_pct": 5.364200018218005,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -179.6202148175897,
+      "lr_balance_db": 1.183872758277186,
+      "angle_error_deg": 15.857486157600741,
+      "angle_sigma_deg": 0.24737798652657875,
+      "lr_angle_diff_deg": 0.16673086076497157,
+      "geometric_error_deg": null,
+      "identified_by": "auto",
+      "notes": []
+    },
+    {
+      "spec": {
+        "modulation": "vertical",
+        "f_low": 200.0,
+        "f_carrier": 4000.0,
+        "level": "+12dB",
+        "peak_vel": 0.0563,
+        "groove_radius_m": 0.067,
+        "theta_r_deg": 16.5,
+        "label": "vert200+12"
+      },
+      "source": "str112_side_b_complete_kuzma.wav",
+      "start_s": 556.5,
+      "end_s": 582.0,
+      "channels": {
+        "L": {
+          "channel": "L",
+          "f_low_hz": 196.5888415417353,
+          "f_carrier_hz": 4133.68933911377,
+          "speed_error_pct": -1.705579229132359,
+          "low_tone_dbfs": -22.733955719421594,
+          "carrier_dbfs": -46.81443705214956,
+          "tone_ratio_db": 24.080481332727963,
+          "fm_inphase_hz": 305.7788504744227,
+          "fm_quadrature_hz": 112.57340934181589,
+          "fm_sigma_hz": 19.600349437440183,
+          "angle_deg": 32.10438843630974,
+          "angle_error_deg": 15.60438843630974,
+          "angle_sigma_deg": 0.872800709367823,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 9.526846492794718,
+          "am_phase_deg": 173.18795029838,
+          "fm_im_pct": 117.55049686535463,
+          "am_im_pct": 4.763423246397359,
+          "imd_pct": 129.87782402061134,
+          "sideband_asymmetry_db": 3.688283030771156,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3937.1030274939594,
+              "pct": 69.10804039575272,
+              "dbc": -3.20942843128107
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4330.276751123239,
+              "pct": 45.19750140108988,
+              "dbc": -6.897711462052226
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3741.069831913455,
+              "pct": 89.90612143547567,
+              "dbc": -0.9242147492861357
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4526.864116719307,
+              "pct": 12.413148859653031,
+              "dbc": -18.12236072956598
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3544.4864659682685,
+              "pct": 42.429875624460394,
+              "dbc": -7.446564825751682
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4737.130088915679,
+              "pct": 3.4673491887606316,
+              "dbc": -29.200048386858054
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -23.18757602259896,
+            "3": -43.346558992746694,
+            "4": -57.0774651148826,
+            "5": -68.502803806457
+          },
+          "thd_pct": 6.963037216516588,
+          "clipped": false
+        },
+        "R": {
+          "channel": "R",
+          "f_low_hz": 196.58886071685885,
+          "f_carrier_hz": 4133.689420413113,
+          "speed_error_pct": -1.7055696415705812,
+          "low_tone_dbfs": -23.892698364937914,
+          "carrier_dbfs": -47.95521567361956,
+          "tone_ratio_db": 24.06251730868165,
+          "fm_inphase_hz": 300.39817700124627,
+          "fm_quadrature_hz": 94.72050340450893,
+          "fm_sigma_hz": 18.961240807070645,
+          "angle_deg": 31.86416230867249,
+          "angle_error_deg": 15.36416230867249,
+          "angle_sigma_deg": 0.8487724026779855,
+          "confidence": "LOW",
+          "sign_stability": 1.0,
+          "am_index_pct": 9.838516592030539,
+          "am_phase_deg": -11.093551162815313,
+          "fm_im_pct": 113.21829972927185,
+          "am_im_pct": 4.919258296015269,
+          "imd_pct": 127.36156434461657,
+          "sideband_asymmetry_db": 4.984184892213772,
+          "sidebands": [
+            {
+              "name": "d2L",
+              "order": 1,
+              "side": "L",
+              "freq_hz": 3937.1036187065743,
+              "pct": 72.98052617725804,
+              "dbc": -2.7358601954055173
+            },
+            {
+              "name": "d2H",
+              "order": 1,
+              "side": "H",
+              "freq_hz": 4330.276872437929,
+              "pct": 41.114758687132856,
+              "dbc": -7.720045087619289
+            },
+            {
+              "name": "d3L",
+              "order": 2,
+              "side": "L",
+              "freq_hz": 3741.070108660119,
+              "pct": 87.38341724751949,
+              "dbc": -1.1714195123454592
+            },
+            {
+              "name": "d3H",
+              "order": 2,
+              "side": "H",
+              "freq_hz": 4540.542137001461,
+              "pct": 12.955819039543332,
+              "dbc": -17.75070253258983
+            },
+            {
+              "name": "d4L",
+              "order": 3,
+              "side": "L",
+              "freq_hz": 3544.487210753611,
+              "pct": 37.28855044011585,
+              "dbc": -8.56848998259689
+            },
+            {
+              "name": "d4H",
+              "order": 3,
+              "side": "H",
+              "freq_hz": 4737.134194436328,
+              "pct": 3.1994747276305793,
+              "dbc": -29.898426318705
+            }
+          ],
+          "harmonics_dbc": {
+            "2": -22.151824157784826,
+            "3": -42.484061113762486,
+            "4": -54.84773936557925,
+            "5": -62.96920708024964
+          },
+          "thd_pct": 7.844125218654979,
+          "clipped": false
+        }
+      },
+      "lr_phase_deg": -179.56286921722523,
+      "lr_balance_db": 1.1587426455163197,
+      "angle_error_deg": 15.480923146087312,
+      "angle_sigma_deg": 0.6084901756961173,
+      "lr_angle_diff_deg": 0.24022612763724993,
+      "geometric_error_deg": null,
+      "identified_by": "auto",
+      "notes": []
+    }
+  ],
+  "diagnosis": {
+    "zenith": {
+      "n_bands": 8,
+      "radius_span_mm": 49.000000000000014,
+      "zenith_deg": 1.3414543140081625,
+      "zenith_sigma_deg": 0.1542076920234409,
+      "overhang_error_mm": 0.4565177291463059,
+      "overhang_sigma_mm": 2.3912874223401652,
+      "slope_vs_geometry": 1.0637062045541577,
+      "slope_sigma": 0.2818351584647247,
+      "polarity_ok": true,
+      "residuals_deg": {
+        "lat400+6": 0.04919122781993068,
+        "lat400+9": -0.007630405750389757,
+        "lat400+12": 0.4976197798513844,
+        "lat400+15": 0.6066771937832305,
+        "lat200+6": -0.1635384200605714,
+        "lat200+9": -0.2581597068940522,
+        "lat200+12": 0.05315477436842175,
+        "lat200+15": 1.3586805452219568
+      },
+      "zenith_joint_deg": 1.0863674743989395,
+      "zenith_joint_sigma_deg": 1.3464508743165065,
+      "lr_fm_diff_deg": -0.29281443876481195,
+      "lr_fm_diff_sigma_deg": 0.5157533163692153,
+      "method": "zenith only (overhang taken as set); overhang check by joint fit"
+    },
+    "vta": {
+      "n_bands": 6,
+      "theta_r_deg": 16.5,
+      "vta_deg": 32.032767925226935,
+      "error_deg": 15.532767925226935,
+      "sigma_deg": 0.22906675688919292,
+      "tower_change_mm": -84.85365592217744,
+      "deg_per_mm": 0.18305360866799464,
+      "lr_diff_deg": 0.00901196192598519
+    },
+    "findings": [
+      {
+        "priority": 1,
+        "area": "capture",
+        "status": "CHECK",
+        "title": "FM is far from the in-phase axis (capture EQ?)",
+        "action": "The capture is analysed as RIAA-equalised; check that it really went through a RIAA stage, or re-run with --eq flat.",
+        "evidence": "Quadrature FM above 70% of in-phase FM on lat400+6 L, lat400+6 R, lat400+9 L, lat400+9 R, lat400+12 L, lat400+12 R, lat400+15 L, lat400+15 R, lat200+6 L, lat200+6 R, lat200+9 L, lat200+9 R, lat200+12 L, lat200+12 R, lat200+15 L, lat200+15 R",
+        "confidence": "MEDIUM"
+      },
+      {
+        "priority": 2,
+        "area": "zenith",
+        "status": "ACTION",
+        "title": "Zenith error +1.34° ± 0.15°",
+        "action": "Rotate the cartridge 1.34° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.08 mm back and the outer screw 0.23 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.31 mm forward; overhang then changes by +0.08 mm. Align by the stylus/cantilever, not the body edges.",
+        "evidence": "8 lateral band(s) over 49 mm; zenith only (overhang taken as set); overhang check by joint fit.",
+        "confidence": "MEDIUM"
+      },
+      {
+        "priority": 2,
+        "area": "vta",
+        "status": "CHECK",
+        "title": "VTA 32.03° (error +15.53° ± 0.23° vs θR 16.5°)",
+        "action": "The reading implies lowering the pivot 85 mm, beyond any tower range (±10 mm). Do not chase it: either the cartridge's built-in angle differs from the record's θR = 16.5°, or the capture EQ/phase is off. Keep this run as the baseline and use small tower steps (lower first) to minimise vertical FM-IM between runs.",
+        "evidence": "6 vertical band(s); L−R +0.01°.",
+        "confidence": "HIGH"
+      },
+      {
+        "priority": 3,
+        "area": "tracking",
+        "status": "CHECK",
+        "title": "Mistracking onset at lat400+15, channel L",
+        "action": "Check VTF and anti-skate. Left channel first usually means too much anti-skate. Re-run the lateral 400 Hz bands after a change.",
+        "evidence": "L IMD 18.24% → 31.88% (1.7×, expected 1.41×); H3 -54.5 → -39.5 dBc; inner (left) groove wall.",
+        "confidence": "MEDIUM"
+      },
+      {
+        "priority": 3,
+        "area": "tracking",
+        "status": "CHECK",
+        "title": "Mistracking onset at lat200+15, channel R",
+        "action": "Check VTF and anti-skate. Right channel first usually means too little anti-skate (or a right-wall/stylus issue). Re-run the lateral 200 Hz bands after a change.",
+        "evidence": "R IMD 14.41% → 77.18% (5.4×, expected 1.41×); H3 -51.4 → -34.2 dBc; outer (right) groove wall.",
+        "confidence": "MEDIUM"
+      }
+    ],
+    "procedure": [
+      "Resolve the capture issues listed under Findings before adjusting anything.",
+      "Lift the arm and stop the platter before every mechanical adjustment.",
+      "Rotate the cartridge 1.34° toe-in (front of the cartridge toward the spindle). At the headshell screws, keeping overhang unchanged: move the inner (spindle-side) screw 0.08 mm back and the outer screw 0.23 mm forward (forward = away from the arm pivot; per 0.1°: 0.006 mm and 0.017 mm). Or, pivoting on the inner screw as in --sweep: move the outer screw 0.31 mm forward; overhang then changes by +0.08 mm. Align by the stylus/cantilever, not the body edges.",
+      "The reading implies lowering the pivot 85 mm, beyond any tower range (±10 mm). Do not chase it: either the cartridge's built-in angle differs from the record's θR = 16.5°, or the capture EQ/phase is off. Keep this run as the baseline and use small tower steps (lower first) to minimise vertical FM-IM between runs.",
+      "Re-check VTF and azimuth after moving the cartridge or the tower.",
+      "Capture the same bands again (all 14 bands) and re-run this analysis.",
+      "Stop when zenith is within ±0.25°, VTA within ±0.5° (or stable between runs) and lateral IMD no longer falls."
+    ],
+    "limits": [
+      "Zenith and overhang both appear as a horizontal angle; they separate only with lateral bands at several radii.",
+      "VTA is the effective vertical angle (SRA, cantilever and arm together); it cannot be split into its parts.",
+      "Absolute angles depend on the record's θR and band data (White & Gust 1979); changes between runs are more reliable than absolute values.",
+      "Toe-in/toe-out direction is only right if the capture polarity is right.",
+      "L/R differences on lateral bands point to azimuth, stylus mounting or coil asymmetry, not to zenith."
+    ],
+    "zenith_screws": {
+      "delta_beta_deg": 1.3414543140081625,
+      "sign": "+ = forward (away from the arm pivot), - = back (toward it)",
+      "neutral_pivot_mm": 2.9771195384815106,
+      "overhang_neutral": {
+        "rotation_deg": 1.385523538612216,
+        "inner_mm": -0.0815548696547519,
+        "outer_mm": 0.22552593455170672,
+        "overhang_change_mm": 1.0738942007944432e-17
+      },
+      "equal": {
+        "rotation_deg": 1.381465087621367,
+        "inner_mm": -0.15309074156334151,
+        "outer_mm": 0.15309074156334151,
+        "overhang_change_mm": -0.0684969638074279
+      },
+      "one_fixed": {
+        "fixed_screw": "inner",
+        "rotation_deg": 1.3901504039397987,
+        "inner_mm": -0.0,
+        "outer_mm": 0.30810607958928954,
+        "overhang_change_mm": 0.07809044081101041
+      },
+      "per_0p1_deg": {
+        "rotation_deg": 0.1032851826665925,
+        "inner_mm": -0.006080175343878628,
+        "outer_mm": 0.01681367688369024,
+        "overhang_change_mm": 8.005447442975004e-19
+      }
+    }
+  }
+}

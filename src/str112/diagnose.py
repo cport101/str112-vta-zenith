@@ -31,7 +31,7 @@ from dataclasses import asdict, dataclass, field
 import numpy as np
 
 from .analysis import BandResult
-from .geometry import ArmGeometry
+from .geometry import ArmGeometry, CartridgeMount
 
 # Decision thresholds.
 ZENITH_TOL_DEG = 0.25  # below this a rotation is not worth making
@@ -120,6 +120,7 @@ class Diagnosis:
     findings: list
     procedure: list
     limits: list
+    zenith_screws: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         """Return a JSON-ready dict."""
@@ -299,6 +300,7 @@ def diagnose(
     arm: ArmGeometry,
     capture_notes: list[str] | None = None,
     eq: str = "flat",
+    mount: CartridgeMount | None = None,
 ) -> Diagnosis:
     """Estimate zenith and VTA, list findings, and build the corrective procedure.
 
@@ -311,13 +313,20 @@ def diagnose(
         Capture-level problems found while loading.
     eq : {'flat', 'riaa'}
         Equalisation of the capture, as given by the user.
+    mount : CartridgeMount, optional
+        Headshell screw spacing and stylus position, used to express a zenith
+        correction as screw moves (default ½-inch mount).
 
     Returns
     -------
     Diagnosis
     """
+    mount = mount or CartridgeMount()
     zen = estimate_zenith(bands, arm)
     vta = estimate_vta(bands, arm)
+    screws = (
+        mount.screw_moves(zen.zenith_deg, arm) if zen.zenith_deg is not None else {}
+    )
     f: list[Finding] = []
 
     # ── Capture problems first ───────────────────────────────────────────
@@ -398,9 +407,9 @@ def diagnose(
                 "ACTION" if sig_ok else "OK",
                 f"Zenith error {z:+.2f}° ± {dz:.2f}°",
                 (
-                    f"Rotate the cartridge {abs(z):.2f}° {direction}, keeping the "
-                    "stylus tip on the same arc (overhang unchanged). Align by the "
-                    "stylus/cantilever, not the body edges."
+                    f"Rotate the cartridge {abs(z):.2f}° {direction}. "
+                    + mount.screw_text(z, arm)
+                    + " Align by the stylus/cantilever, not the body edges."
                     if sig_ok
                     else f"No rotation needed (|z| within {z_tol:.2f}°)."
                 ),
@@ -520,7 +529,14 @@ def diagnose(
                 break
 
     f.sort(key=lambda x: (x.priority, x.status != "ACTION"))
-    return Diagnosis(zen, vta, f, build_procedure(f, zen, vta, bands), limits(zen, vta))
+    return Diagnosis(
+        zen,
+        vta,
+        f,
+        build_procedure(f, zen, vta, bands),
+        limits(zen, vta),
+        zenith_screws=screws,
+    )
 
 
 def build_procedure(

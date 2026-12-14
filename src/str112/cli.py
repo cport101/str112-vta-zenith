@@ -518,6 +518,7 @@ def main(argv: list[str] | None = None) -> int:
                 if args.demo
                 else None
             ),
+            mount=cfg.mount,
         )
     except (FileNotFoundError, ValueError) as exc:
         print(f"str112: {exc}", file=sys.stderr)
